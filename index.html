@@ -10,7 +10,7 @@
     <meta property="og:type" content="website">
     <meta property="og:title" content="მოარგე - Premium EVA საავტომობილო ხალიჩები">
     <meta property="og:description" content="ეკოლოგიურად უსაფრთხო მასალა, იდეალური თავსებადობა და ინდივიდუალური დიზაინი 30-40 წუთში.">
-    <meta property="og:image" content="logo.png">
+    <meta property="og:image" content="https://www.moarge.ge/eva1.jpg">
 
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@300;400;600;700;900&display=swap" rel="stylesheet">
     <style>
@@ -197,6 +197,13 @@
             flex-wrap: wrap;
         }
 
+        .hero-buttons a {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            min-width: 210px;
+        }
+
         .btn-primary {
             background: var(--yellow);
             color: var(--black);
@@ -300,7 +307,7 @@
 
         /* CATALOG */
         .catalog { background: var(--white); }
-        .catalog-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; max-width: 1200px; margin: 0 auto; }
+        .catalog-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 30px; max-width: 1200px; margin: 0 auto; }
         .catalog-item { background: var(--white); border-radius: 15px; overflow: hidden; box-shadow: 0 5px 20px rgba(0,0,0,0.07); transition: transform 0.3s ease; }
         .catalog-item:hover { transform: translateY(-5px); }
         .catalog-img-wrapper { width: 100%; height: 240px; background: #e2e8f0; position: relative; }
@@ -342,7 +349,7 @@
 
         /* REVIEWS */
         .reviews { background: var(--light-blue); }
-        .reviews-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; max-width: 1100px; margin: 0 auto; }
+        .reviews-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 30px; max-width: 1100px; margin: 0 auto; }
         .review-card { background: var(--white); padding: 30px; border-radius: 16px; box-shadow: 0 5px 15px rgba(0,0,0,0.04); position: relative; }
         .stars { color: #FFC107; font-size: 1.2rem; margin-bottom: 15px; }
         .review-text { font-size: 0.98rem; color: #444; line-height: 1.6; margin-bottom: 20px; font-style: italic; }
@@ -391,6 +398,7 @@
         .pulse { position: absolute; width: 65px; height: 65px; border-radius: 50%; background: rgba(0,132,255,0.4); animation: pulse 2s infinite; }
         @keyframes pulse { 0% { transform: scale(1); opacity: 1; } 100% { transform: scale(1.8); opacity: 0; } }
 
+        @media (max-width: 440px) { .about-features { grid-template-columns: 1fr; } }
         @media (max-width: 768px) {
             nav { padding: 15px 20px; }
             .burger-menu { display: flex; }
@@ -408,17 +416,55 @@
             .burger-menu.toggle .line3 { transform: rotate(45deg) translate(-6px, -6px); }
             .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 40px; }
             .about-logo { order: 2; }
-            .hero h1 { font-size: 2.1rem; }
+            .chat-widget { display: none; }
+            .hero > div, .about-grid > *, .contact-grid > * { min-width: 0; }
+            .hero h1 { font-size: clamp(1.65rem, 8.6vw, 2.1rem); }
+            .hero-buttons a { width: min(100%, 310px); padding: 15px 10px; font-size: 1rem; }
+            .contact-item { overflow-wrap: anywhere; }
             .hero p { font-size: 1.05rem; }
             .lang-btn { margin-top: 20px; padding: 10px 30px; font-size: 16px; }
         }
     </style>
-</head>
+<style>
+        .social-section {
+            padding: 60px 20px;
+            background: #f8f9fa;
+            border-radius: 16px;
+            text-align: center;
+            max-width: 800px;
+            margin: 40px auto;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+        }
+        .social-section h2 { font-size: 28px; color: #1a1a1a; margin-bottom: 12px; font-weight: 700; }
+        .social-section p { font-size: 16px; color: #666; margin-bottom: 30px; }
+        .social-links { display: flex; flex-wrap: wrap; gap: 15px; justify-content: center; }
+        .social-link { display: inline-flex; align-items: center; gap: 10px; padding: 12px 24px; border-radius: 12px; color: white; text-decoration: none; font-weight: 600; font-size: 15px; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); }
+        .social-link:hover { transform: translateY(-4px); box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15); filter: brightness(1.1); }
+        .social-link svg { flex-shrink: 0; transition: transform 0.3s ease; }
+        .social-link:hover svg { transform: scale(1.1); }
+        .social-fb { background: #1877F2; }
+        .social-ig { background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); }
+        .social-tt { background: #000000; border: 1px solid rgba(255, 255, 255, 0.1); }
+        .social-wa { background: #25D366; }
+        @media (max-width: 576px) { .social-links { flex-direction: column; align-items: stretch; max-width: 280px; margin: 0 auto; } .social-link { justify-content: center; } }
+
+    </style><link rel="canonical" href="https://www.moarge.ge/"><meta property="og:url" content="https://www.moarge.ge/"><style>
+#quote{scroll-margin-top:90px;background:#142d6d;color:#fff;padding:46px max(6vw,20px)}
+#quote form{max-width:1050px;margin:auto;display:grid;grid-template-columns:2fr 1fr 1fr auto;align-items:end;gap:16px}
+#quote h2,#quote p{grid-column:1/-1;color:white;text-align:left;margin:0}
+#quote h2{font-size:clamp(22px,3vw,32px)}
+#quote p{font-size:14px;color:#dbe5ff}
+#quote input,#quote select,#quote button{display:block;width:100%;min-width:0;min-height:52px;padding:10px;border-radius:9px;border:0;font:inherit;color:#13234b;margin-top:7px}
+#quote button{background:#f5d800;cursor:pointer;font-weight:bold;padding:10px 20px}
+#quote label{min-width:0;font-size:14px}
+@media(max-width:850px){#quote form{grid-template-columns:1fr 1fr}#quote label:first-of-type,#quote button{grid-column:1/-1}}
+@media(max-width:440px){#quote form{grid-template-columns:1fr}}
+</style></head>
 <body>
 
 <nav>
     <a href="#" class="nav-logo" style="text-decoration: none;">
-        <img src="logo.png" alt="მოარგე" onerror="this.style.display='none'">
+        <img src="logo-small.png" alt="მოარგე">
         <span style="color:var(--white); font-weight:900; font-size:24px;">მოარგე</span>
     </a>
     <ul class="nav-links" id="navLinks">
@@ -453,13 +499,13 @@
             <span class="en-text">Premium quality, eco-friendly EVA mats — 100% precision, 2-year factory warranty, and fast delivery across Georgia.</span>
         </p>
         <div class="hero-buttons">
-            <a href="https://m.me/moargeauto" target="_blank" class="btn-primary">
+            <a href="#quote" class="btn-primary">
+                <span class="ge-text">გაიგე ფასი</span>
+                <span class="en-text">Get a quote</span>
+            </a>
+            <a href="https://m.me/moargeauto" target="_blank" class="btn-secondary">
                 <span class="ge-text">💬 შეკვეთა Messenger-ით</span>
                 <span class="en-text">💬 Order via Messenger</span>
-            </a>
-            <a href="#catalog" class="btn-secondary">
-                <span class="ge-text">ნახე კატალოგი</span>
-                <span class="en-text">View Catalog</span>
             </a>
         </div>
     </div>
@@ -489,7 +535,7 @@
 <section class="about" id="about">
     <div class="about-grid">
         <div class="about-logo">
-            <img src="logo.png" alt="მოარგე ლოგო" onerror="this.style.display='none'">
+            <img src="logo-small.png" alt="მოარგე ლოგო">
         </div>
         <div class="about-text">
             <h3><span class="ge-text">ვინ ვართ ჩვენ?</span><span class="en-text">Who Are We?</span></h3>
@@ -528,6 +574,14 @@
     </div>
 </section>
 
+<section id="quote"><form id="price-request">
+<h2><span class="ge-text">რა ღირს ხალიჩები შენი მანქანისთვის?</span><span class="en-text">Get a quote for your car</span></h2>
+<label><span class="ge-text">მარკა და მოდელი</span><span class="en-text">Make and model</span><input required maxlength="80" name="car" placeholder="Toyota Prius"></label>
+<label><span class="ge-text">გამოშვების წელი</span><span class="en-text">Year</span><input required name="year" type="number" min="1900" max="2100" placeholder="2019"></label>
+<label><span class="ge-text">კომპლექტი</span><span class="en-text">Coverage</span><select name="kit"><option data-ka="სალონი" data-en="Cabin">სალონი</option><option data-ka="საბარგული" data-en="Trunk">საბარგული</option><option data-ka="ორივე" data-en="Both">ორივე</option></select></label>
+<button type="submit"><span class="ge-text">ფასის კითხვა WhatsApp-ში</span><span class="en-text">Ask via WhatsApp</span></button>
+<p><span class="ge-text">გაიხსნება გამზადებული ტექსტი. გაგზავნამდე შეგიძლია შეცვალო.</span><span class="en-text">Review the message in WhatsApp before sending.</span></p>
+</form></section>
 <section class="catalog" id="catalog">
     <div class="section-title">
         <h2><span class="ge-text">ჩვენი <span>კატალოგი</span></span><span class="en-text">Our <span>Catalog</span></span></h2>
@@ -537,7 +591,7 @@
     <div class="catalog-grid">
         <div class="catalog-item">
             <div class="catalog-img-wrapper">
-                <img src="eva1.jpg" alt="EVA ხალიჩა შავი წითელი კანტით" onerror="this.src='https://via.placeholder.com/400x300?text=Moarge+Mat'">
+                <img decoding="async" loading="lazy" src="eva1.jpg" alt="EVA ხალიჩა შავი წითელი კანტით">
             </div>
             <div class="catalog-info">
                 <h3><span class="ge-text">შავი ხალიჩა წითელი კანტით</span><span class="en-text">Black Mat with Red Edging</span></h3>
@@ -546,7 +600,7 @@
         </div>
         <div class="catalog-item">
             <div class="catalog-img-wrapper">
-                <img src="eva2.jpg" alt="EVA საბარგულის ხალიჩა" onerror="this.src='https://via.placeholder.com/400x300?text=Trunk+Mat'">
+                <img decoding="async" loading="lazy" src="eva2.jpg" alt="EVA საბარგულის ხალიჩა">
             </div>
             <div class="catalog-info">
                 <h3><span class="ge-text">საბარგულის ხალიჩა</span><span class="en-text">Trunk Mat</span></h3>
@@ -555,7 +609,7 @@
         </div>
         <div class="catalog-item">
             <div class="catalog-img-wrapper">
-                <img src="eva3.jpg" alt="EVA ხალიჩა წითელი შავი კანტით" onerror="this.src='https://via.placeholder.com/400x300?text=Custom+Design'">
+                <img decoding="async" loading="lazy" src="eva3.jpg" alt="EVA ხალიჩა წითელი შავი კანტით">
             </div>
             <div class="catalog-info">
                 <h3><span class="ge-text">წითელი ხალიჩა შავი კანტით</span><span class="en-text">Red Mat with Black Edging</span></h3>
@@ -755,40 +809,7 @@
 </section>
 
     <div class="social-section">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>მოარგე - პრემიუმ EVA ხალიჩები</title>
-    
-    <style>
-        /* ... აქ წერია თქვენი ძველი CSS სტილები ... */
-        /* ... აქაც ძველი სტილებია ... */
 
-        /* ზუსტად აქ, ბოლოში ჩაამატეთ ახალი სტილი: */
-        .social-section {
-            padding: 60px 20px;
-            background: #f8f9fa;
-            border-radius: 16px;
-            text-align: center;
-            max-width: 800px;
-            margin: 40px auto;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
-        }
-        .social-section h2 { font-size: 28px; color: #1a1a1a; margin-bottom: 12px; font-weight: 700; }
-        .social-section p { font-size: 16px; color: #666; margin-bottom: 30px; }
-        .social-links { display: flex; flex-wrap: wrap; gap: 15px; justify-content: center; }
-        .social-link { display: inline-flex; align-items: center; gap: 10px; padding: 12px 24px; border-radius: 12px; color: white; text-decoration: none; font-weight: 600; font-size: 15px; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); }
-        .social-link:hover { transform: translateY(-4px); box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15); filter: brightness(1.1); }
-        .social-link svg { flex-shrink: 0; transition: transform 0.3s ease; }
-        .social-link:hover svg { transform: scale(1.1); }
-        .social-fb { background: #1877F2; }
-        .social-ig { background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); }
-        .social-tt { background: #000000; border: 1px solid rgba(255, 255, 255, 0.1); }
-        .social-wa { background: #25D366; }
-        @media (max-width: 576px) { .social-links { flex-direction: column; align-items: stretch; max-width: 280px; margin: 0 auto; } .social-link { justify-content: center; } }
-
-    </style> <!-- ტეგის დახურვამდე -->
-</head>
     <h2>გამოგვყევით სოციალურ ქსელებში</h2>
     <p>ნახეთ ჩვენი ნამუშევრები, მიმდინარე აქციები და სიახლეები ყოველდღე!</p>
     <div class="social-links">
@@ -828,6 +849,17 @@
 </a>
 
 <script>
+document.querySelector('#price-request [name=year]').max = new Date().getFullYear()+1;
+document.getElementById('price-request').addEventListener('submit',e=>{
+ e.preventDefault();
+ const data=new FormData(e.currentTarget);
+ const en=document.documentElement.lang==='en';
+ const car=data.get('car').trim();
+ if(!car){e.currentTarget.elements.car.focus();return}
+ const kit=data.get('kit');
+ const message=(en?'Hi, please quote EVA mats for ':'გამარჯობა, მაინტერესებს EVA ხალიჩების ფასი. ')+car+', '+data.get('year')+' · '+kit;
+ window.open('https://wa.me/995599979565?text='+encodeURIComponent(message),'_blank','noopener,noreferrer');
+});
     // 1. მობილურის მენიუს ლოგიკა (Burger Menu)
     const burgerBtn = document.getElementById('burgerBtn');
     const navLinks = document.getElementById('navLinks');
@@ -852,9 +884,12 @@
         document.body.classList.toggle('en-mode');
         
         if(document.body.classList.contains('en-mode')) {
-            langBtn.textContent = 'GE';
+            document.documentElement.lang='en';langBtn.textContent = 'GE';
         } else {
-            langBtn.textContent = 'EN';
+            document.documentElement.lang='ka';langBtn.textContent = 'EN';
+        }
+        for (const option of document.querySelectorAll('#price-request select option')) {
+            option.textContent = option.dataset[document.documentElement.lang];
         }
     });
 </script>
