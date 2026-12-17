@@ -455,6 +455,28 @@ nav{background:#0a1528;box-shadow:0 1px 0 #ffffff18}
 #corporate .corp-banner p{margin-left:0;max-width:640px}
 @media(min-width:1281px){.nav-links{gap:clamp(14px,1.5vw,26px)}}
 @media(max-width:1280px){nav .nav-links{background:#0a1528;overflow-y:auto;gap:14px;padding:20px 0 100px}}
+
+.home-range{padding:clamp(26px,4vw,60px) max(5vw,(100vw - 1190px)/2);background:radial-gradient(ellipse at top,#1d3961,#0a1528 74%);color:#fff}
+.home-range h1{max-width:820px;font-size:clamp(26px,4vw,52px);line-height:1.22;text-wrap:balance;margin:0 0 24px}
+.range-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.range-card{isolation:isolate;position:relative;overflow:hidden;display:flex;align-items:end;justify-content:space-between;gap:8px;min-height:210px;padding:20px;border-radius:18px;border:1px solid #ffffff38;color:white;text-decoration:none}
+.range-card:hover,.range-card:focus-visible{border-color:#ffdc19}
+.range-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 68%;z-index:-2}
+.range-eva::before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#190c11f5,#190c1120 86%)}
+.range-classic{background:repeating-radial-gradient(ellipse at 102% -25%,transparent 0 10px,#ffdbab31 11px,transparent 12px 16px),linear-gradient(135deg,#282025,#6a422d)}
+.range-rubber{background:repeating-linear-gradient(128deg,#78e5c522 0 2px,transparent 3px 15px),linear-gradient(135deg,#0a2027,#185548)}
+.range-card strong,.range-card small{display:block}
+.range-card strong{font-size:clamp(17px,2vw,24px)}
+.range-card small{margin-top:3px;color:#fff;font-size:14px}
+.range-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.range-actions a{padding:12px 20px;font-size:15px;text-align:center;justify-content:center}
+#quote .studio h2{font-size:clamp(26px,3.4vw,52px);line-height:1.22;margin:12px 0}
+@media(max-width:650px){
+  .range-grid{grid-template-columns:1fr;gap:8px}
+  .range-card{min-height:78px;padding:12px 15px;align-items:center}
+  .range-eva::before{background:linear-gradient(90deg,#1b1015fa 15%,#1b101560)}
+  .range-actions a{flex:1 1 100%;padding:10px 14px}
+}
 </style></head>
 <body>
 
@@ -481,10 +503,23 @@ nav{background:#0a1528;box-shadow:0 1px 0 #ffffff18}
     </div>
 </nav>
 
+<section class="home-range" aria-labelledby="range-title">
+  <h1 id="range-title"><span class="ge-text">შენს ავტომობილზე მორგებული ხალიჩები</span><span class="en-text">Mats tailored to your car</span></h1>
+  <div class="range-grid">
+    <a class="range-card range-eva" href="/business#eva" data-catalog><img src="/business/eva.jpg" alt="" fetchpriority="high"><div><strong>MOARGE EVA</strong><small><span class="ge-text">ფიჭისებრი უჯრედები</span><span class="en-text">Honeycomb surface</span></small></div><span aria-hidden="true">↗</span></a>
+    <a class="range-card range-classic" href="/business#classic" data-catalog><div><strong>MOARGE Classic</strong><small><span class="ge-text">რბილი ტექსტილის ზედაპირი</span><span class="en-text">Soft textile surface</span></small></div><span aria-hidden="true">↗</span></a>
+    <a class="range-card range-rubber" href="/business#rubber" data-catalog><div><strong>MOARGE Rubber</strong><small><span class="ge-text">რელიეფური ზედაპირი</span><span class="en-text">Textured surface</span></small></div><span aria-hidden="true">↗</span></a>
+  </div>
+  <div class="range-actions">
+    <a class="btn-primary" href="/business" data-catalog><span class="ge-text">სამივე პროდუქტის კატალოგი</span><span class="en-text">Browse all three products</span> →</a>
+    <a class="btn-secondary" href="#quote"><span class="ge-text">EVA კონფიგურატორი</span><span class="en-text">EVA configurator</span> ↓</a>
+  </div>
+</section>
+
 <section id="quote">
 <div class="studio">
     <strong>MOARGE &nbsp; / &nbsp; EVA</strong>
-    <h1><span class="ge-text">შექმენი შენი EVA ხალიჩა</span><span class="en-text">Design your EVA mat</span></h1>
+    <h2><span class="ge-text">შექმენი შენი EVA ხალიჩა</span><span class="en-text">Design your EVA mat</span></h2>
     <p><span class="ge-text">დამზადება 30–40 წუთში · 2 წლიანი გარანტია</span><span class="en-text">Made in 30–40 minutes · 2-year warranty</span></p>
     <svg viewBox="0 0 480 310" aria-hidden="true">
         <defs>
@@ -1015,6 +1050,12 @@ document.getElementById('price-request').addEventListener('submit',e=>{
         document.body.classList.toggle('en-mode');
         document.getElementById('catalogLink').href = document.getElementById('businessLink').href = document.body.classList.contains('en-mode') ? '/business?lang=en' : '/business';
         
+        document.querySelectorAll('[data-catalog]').forEach(link => {
+            const url = new URL(link.href);
+            if (document.body.classList.contains('en-mode')) url.searchParams.set('lang','en');
+            else url.searchParams.delete('lang');
+            link.href = url.pathname + url.search + url.hash;
+        });
         if(document.body.classList.contains('en-mode')) {
             document.documentElement.lang='en';langBtn.textContent = 'GE';
         } else {
