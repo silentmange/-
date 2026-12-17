@@ -722,6 +722,30 @@ nav{background:#0a1528;box-shadow:0 1px 0 #ffffff18}
             <button class="catalog-img-wrapper" aria-haspopup="dialog"><img loading="lazy" src="works/15.jpg" data-gallery="works/passat-trunk.jpg works/passat-passenger.jpg works/passat-rear.jpg" alt="Volkswagen Passat · EVA"></button>
             <div class="catalog-info"><h3>Volkswagen Passat</h3><a href="#quote"><span class="ge-text">მინდა ასეთი</span><span class="en-text">Choose this design</span> →</a></div>
         </article>
+        <article class="catalog-item">
+            <button class="catalog-img-wrapper" aria-haspopup="dialog"><img loading="lazy" src="works/toyota-camry-3.jpg" data-gallery="works/toyota-camry-1.jpg works/toyota-camry-2.jpg" alt="Toyota Camry · EVA"></button>
+            <div class="catalog-info"><h3>Toyota Camry</h3><a href="#quote"><span class="ge-text">მინდა ასეთი</span><span class="en-text">Choose this design</span> →</a></div>
+        </article>
+        <article class="catalog-item">
+            <button class="catalog-img-wrapper" aria-haspopup="dialog"><img loading="lazy" src="works/honda-civic-3.jpg" data-gallery="works/honda-civic-1.jpg works/honda-civic-2.jpg" alt="Honda Civic · EVA"></button>
+            <div class="catalog-info"><h3>Honda Civic</h3><a href="#quote"><span class="ge-text">მინდა ასეთი</span><span class="en-text">Choose this design</span> →</a></div>
+        </article>
+        <article class="catalog-item">
+            <button class="catalog-img-wrapper" aria-haspopup="dialog"><img loading="lazy" src="works/toyota-rav4-2.jpg" data-gallery="works/toyota-rav4-1.jpg works/toyota-rav4-3.jpg" alt="Toyota RAV4 · EVA"></button>
+            <div class="catalog-info"><h3>Toyota RAV4</h3><a href="#quote"><span class="ge-text">მინდა ასეთი</span><span class="en-text">Choose this design</span> →</a></div>
+        </article>
+        <article class="catalog-item">
+            <button class="catalog-img-wrapper" aria-haspopup="dialog"><img loading="lazy" src="works/tesla-model-s-2.jpg" data-gallery="works/tesla-model-s-1.jpg works/tesla-model-s-3.jpg" alt="Tesla Model S · EVA"></button>
+            <div class="catalog-info"><h3>Tesla Model S</h3><a href="#quote"><span class="ge-text">მინდა ასეთი</span><span class="en-text">Choose this design</span> →</a></div>
+        </article>
+        <article class="catalog-item">
+            <button class="catalog-img-wrapper" aria-haspopup="dialog"><img loading="lazy" src="works/subaru-forester-3.jpg" data-gallery="works/subaru-forester-1.jpg works/subaru-forester-2.jpg" alt="Subaru Forester · EVA"></button>
+            <div class="catalog-info"><h3>Subaru Forester</h3><a href="#quote"><span class="ge-text">მინდა ასეთი</span><span class="en-text">Choose this design</span> →</a></div>
+        </article>
+        <article class="catalog-item">
+            <button class="catalog-img-wrapper" aria-haspopup="dialog"><img loading="lazy" src="works/ford-fusion-2.jpg" data-gallery="works/ford-fusion-1.jpg works/ford-fusion-3.jpg" alt="Ford Fusion · EVA"></button>
+            <div class="catalog-info"><h3>Ford Fusion</h3><a href="#quote"><span class="ge-text">მინდა ასეთი</span><span class="en-text">Choose this design</span> →</a></div>
+        </article>
     </div>
     <dialog id="preview" aria-label="MOARGE EVA">
         <button type="button" aria-label="დახურვა / Close">×</button>
@@ -960,7 +984,7 @@ let currentWork;
 function selectWork(photo) {
     const colours = {
         '7.jpg':['Black','Red'], '0.jpg':['Black','Black'], '17.jpg':['Red','Black'],
-        '25.jpg':['Black','Blue'], 'lexus-ct200-driver.jpg':['Black','Red'], '15.jpg':['Black','Beige']
+        '25.jpg':['Black','Blue'], 'lexus-ct200-driver.jpg':['Black','Red'], '15.jpg':['Black','Beige'], 'toyota-camry-3.jpg':['Black','Black'], 'honda-civic-3.jpg':['Red','Black'], 'toyota-rav4-2.jpg':['Black','Black'], 'tesla-model-s-2.jpg':['Black','Black'], 'subaru-forester-3.jpg':['Black','Grey'], 'ford-fusion-2.jpg':['Black','Blue']
     };
     const palette = colours[photo.src.split('/').pop()];
     if (palette) {
