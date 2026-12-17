@@ -703,19 +703,19 @@ nav{background:#0a1528;box-shadow:0 1px 0 #ffffff18}
             <div class="catalog-info"><h3>BMW F30</h3><a href="#quote"><span class="ge-text">მინდა ასეთი</span><span class="en-text">Choose this design</span> →</a></div>
         </article>
         <article class="catalog-item">
-            <button class="catalog-img-wrapper" aria-haspopup="dialog"><img loading="lazy" src="works/0.jpg" alt="Toyota Prius C · EVA"></button>
+            <button class="catalog-img-wrapper" aria-haspopup="dialog"><img loading="lazy" src="works/0.jpg" data-gallery="works/prius-c-passenger.jpg works/prius-c-rear.jpg" alt="Toyota Prius C · EVA"></button>
             <div class="catalog-info"><h3>Toyota Prius C</h3><a href="#quote"><span class="ge-text">მინდა ასეთი</span><span class="en-text">Choose this design</span> →</a></div>
         </article>
         <article class="catalog-item">
-            <button class="catalog-img-wrapper" aria-haspopup="dialog"><img loading="lazy" src="works/17.jpg" alt="Porsche · EVA"></button>
-            <div class="catalog-info"><h3>Porsche</h3><a href="#quote"><span class="ge-text">მინდა ასეთი</span><span class="en-text">Choose this design</span> →</a></div>
+            <button class="catalog-img-wrapper" aria-haspopup="dialog"><img loading="lazy" src="works/17.jpg" data-gallery="works/porsche-cayenne-passenger.jpg works/porsche-cayenne-rear.jpg" alt="Porsche Cayenne · EVA"></button>
+            <div class="catalog-info"><h3>Porsche Cayenne</h3><a href="#quote"><span class="ge-text">მინდა ასეთი</span><span class="en-text">Choose this design</span> →</a></div>
         </article>
         <article class="catalog-item">
             <button class="catalog-img-wrapper" aria-haspopup="dialog"><img loading="lazy" src="works/25.jpg" alt="BMW X5 · EVA"></button>
             <div class="catalog-info"><h3>BMW X5</h3><a href="#quote"><span class="ge-text">მინდა ასეთი</span><span class="en-text">Choose this design</span> →</a></div>
         </article>
         <article class="catalog-item">
-            <button class="catalog-img-wrapper" aria-haspopup="dialog"><img loading="lazy" src="works/6.jpg" alt="Lexus CT 200 · EVA"></button>
+            <button class="catalog-img-wrapper" aria-haspopup="dialog"><img loading="lazy" src="works/lexus-ct200-driver.jpg" data-gallery="works/lexus-ct200-passenger.jpg works/lexus-ct200-rear-right.jpg works/lexus-ct200-rear-left.jpg" alt="Lexus CT 200 · EVA"></button>
             <div class="catalog-info"><h3>Lexus CT 200</h3><a href="#quote"><span class="ge-text">მინდა ასეთი</span><span class="en-text">Choose this design</span> →</a></div>
         </article>
         <article class="catalog-item">
@@ -960,7 +960,7 @@ let currentWork;
 function selectWork(photo) {
     const colours = {
         '7.jpg':['Black','Red'], '0.jpg':['Black','Black'], '17.jpg':['Red','Black'],
-        '25.jpg':['Black','Blue'], '6.jpg':['Black','Red'], '15.jpg':['Black','Beige']
+        '25.jpg':['Black','Blue'], 'lexus-ct200-driver.jpg':['Black','Red'], '15.jpg':['Black','Beige']
     };
     const palette = colours[photo.src.split('/').pop()];
     if (palette) {
