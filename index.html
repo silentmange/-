@@ -513,9 +513,11 @@ nav{background:#0a1528;box-shadow:0 1px 0 #ffffff18}
 
 .burger-menu{border:0;background:transparent;color:#fff;padding:10px 8px;min-width:44px;min-height:44px;align-items:center;justify-content:center}
 .burger-menu:focus-visible,.nav-links a:focus-visible{outline:2px solid var(--yellow);outline-offset:4px;border-radius:5px}
-#quote.quote-both .studio svg{height:auto;aspect-ratio:960/310;max-height:none}
+#quote .studio svg{height:auto;aspect-ratio:480/310;max-height:none}
+#quote.quote-cabin .studio svg{aspect-ratio:480/430}
+#quote.quote-both .studio svg{aspect-ratio:960/430}
 @media(max-width:1280px){nav .nav-links:not(.active){visibility:hidden;pointer-events:none}nav .nav-links.active{visibility:visible}}
-@media(max-width:680px){#quote.quote-both .studio svg{aspect-ratio:480/550}#quote .studio p,.studio small{font-size:14px;line-height:1.55}#price-request h2{font-size:22px}#price-request legend{font-size:16px}}
+@media(max-width:680px){#quote.quote-both .studio svg{aspect-ratio:480/690}#quote .studio p,.studio small{font-size:14px;line-height:1.55}#price-request h2{font-size:22px}#price-request legend{font-size:16px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.nav-links,.burger-menu span{transition:none}}
 
 #products,#reviews,#corporate,#contact,.home-faq,.home-faq details,.home-faq__anchor{scroll-margin-top:104px}
@@ -617,11 +619,13 @@ nav{background:#0a1528;box-shadow:0 1px 0 #ffffff18}
     <strong>MOARGE &nbsp; / &nbsp; EVA</strong>
     <h2><span class="ge-text">შექმენი შენი EVA ხალიჩა</span><span class="en-text">Design your EVA mat</span></h2>
     <p><span class="ge-text">დამზადება 30–40 წუთში · 2 წლიანი გარანტია</span><span class="en-text">Made in 30–40 minutes · 2-year warranty</span></p>
-    <svg id="quote-preview" viewBox="0 0 480 310" aria-hidden="true">
+    <svg id="quote-preview" viewBox="0 0 480 430" aria-hidden="true">
         <defs>
             <!-- Photo samples are clipped to the repeating EVA and binding patterns. -->
-            <pattern id="cells" patternUnits="userSpaceOnUse" width="8" height="13" viewBox="32 122 16 26" preserveAspectRatio="none">
-                <image href="materials/eva.jpg" width="300" height="225"/>
+            <path id="eva-cell" d="M0-3.7 3.2-1.85 3.2 1.85 0 3.7-3.2 1.85-3.2-1.85Z" fill="#000" fill-opacity=".28" stroke="#eaf3ff" stroke-opacity=".31" stroke-width=".60"/>
+            <pattern id="cells" patternUnits="userSpaceOnUse" width="7" height="12">
+                <use href="#eva-cell" x="3.5" y="3"/><use href="#eva-cell" x="0" y="9"/><use href="#eva-cell" x="7" y="9"/>
+                <use href="#eva-cell" x="3.5" y="15"/><use href="#eva-cell" x="0" y="-3"/><use href="#eva-cell" x="7" y="-3"/>
             </pattern>
             <pattern id="weave" patternUnits="userSpaceOnUse" width="27" height="18" viewBox="94 67 36 24">
                 <image href="materials/edge.jpg" width="300" height="225" style="filter:grayscale(1) brightness(1.04) contrast(4)"/>
@@ -632,6 +636,7 @@ nav{background:#0a1528;box-shadow:0 1px 0 #ffffff18}
             </linearGradient>
             <path id="driver" d="M-88 126Q-101 126 -100 112L-96 -40Q-96 -53 -87 -57L-66 -65L-55 -123Q-54 -132 -43 -132H49Q62 -132 63 -121L66 -68Q66 -58 74 -53L84 -47L96 110Q97 126 82 126Z"/>
             <path id="passenger" d="M-83 126Q-96 126 -96 112L-86 -62L-72 -119Q-70 -130 -57 -130H65Q78 -130 78 -118L85 -58L97 109Q98 126 82 126Z"/>
+            <path id="rear-shape" d="M-169 33Q-180 33-179 45L-177 75Q-175 86-161 86L-97 87Q-83 87-76 80L-67 70Q-62 64-54 64H55Q64 64 70 71L78 81Q85 88 98 88L160 86Q173 85 176 75L180 45Q181 33 168 30L134 23Q125 21 123 14L121 8Q119 2 109 2L70 4Q61 4 55 11L42 25Q38 29 29 29H-28Q-36 29-41 24L-53 11Q-59 4-68 4L-111 2Q-121 2-124 9L-127 16Q-129 21-138 24Z"/>
             <path id="trunk" d="M-176 103Q-193 103 -193 86V40H-157V-61H-178V-94Q-178 -108 -160 -108H160Q178 -108 178 -94V-61H157V40H193V86Q193 103 176 103Z"/>
             <g id="emblem">
                 <rect x="-33" y="-10" width="66" height="21" rx="5" fill="#0a0e16" stroke="#bdc3ca" stroke-width="1.6"/>
@@ -640,11 +645,20 @@ nav{background:#0a1528;box-shadow:0 1px 0 #ffffff18}
             <g id="clip"><circle r="8" fill="#15171b" stroke="#6a6b6c"/><circle r="4" fill="#050608" stroke="#444"/></g>
             <clipPath id="padCrop"><path d="M4 68L197 20L290 93L58 214Z"/></clipPath>
         </defs>
-        <g id="front" transform="translate(240 157) skewX(-4)">
-            <g transform="translate(-113 0)" style="isolation:isolate">
+        <g id="front">
+            <rect x="25" y="9" width="430" height="415" rx="26" fill="#0a1629" stroke="#7290b4" stroke-opacity=".30"/>
+            <path d="M57 271H423" stroke="#8294ae" stroke-opacity=".27" stroke-dasharray="3 6"/>
+            <g fill="#c6d9f2" font-size="16" font-weight="700" text-anchor="middle">
+                <text x="127" y="40" class="ge-text">მძღოლი</text><text x="127" y="40" class="en-text">Driver</text>
+                <text x="353" y="40" class="ge-text">მგზავრი</text><text x="353" y="40" class="en-text">Passenger</text>
+                <text x="240" y="300" class="ge-text">უკანა რიგი</text><text x="240" y="300" class="en-text">Rear row</text>
+            </g>
+            <g transform="translate(240 156)">
+            <g transform="translate(-113 0) scale(.76)" style="isolation:isolate">
             <use href="#driver" transform="translate(0 4)" stroke="#060b14" stroke-width="11"/>
             <use href="#driver" fill="var(--mat)" stroke="var(--trim)" stroke-width="11"/>
-            <use href="#driver" fill="url(#cells)" stroke="url(#weave)" stroke-width="10" style="mix-blend-mode:multiply"/>
+            <use href="#driver" fill="url(#cells)"/>
+            <use href="#driver" fill="none" stroke="url(#weave)" stroke-width="10" style="mix-blend-mode:multiply"/>
             <use href="#driver" fill="url(#light)" stroke="#0005" stroke-width="2"/>
             <use href="#driver" fill="none" stroke="#fff9" stroke-dasharray="2.8 1.8" stroke-width=".85"/>
                 <g id="pad" transform="translate(-74 -25) scale(.50 .42) skewX(-4) rotate(21 150 112)">
@@ -653,20 +667,31 @@ nav{background:#0a1528;box-shadow:0 1px 0 #ffffff18}
                 <use href="#clip" x="-68" y="99"/><use href="#clip" x="64" y="99"/>
                 <use id="leftBadge" href="#emblem" y="92"/>
             </g>
-            <g transform="translate(113 0)" style="isolation:isolate">
+            <g transform="translate(113 0) scale(.76)" style="isolation:isolate">
             <use href="#passenger" transform="translate(0 4)" stroke="#060b14" stroke-width="11"/>
             <use href="#passenger" fill="var(--mat)" stroke="var(--trim)" stroke-width="11"/>
-            <use href="#passenger" fill="url(#cells)" stroke="url(#weave)" stroke-width="10" style="mix-blend-mode:multiply"/>
+            <use href="#passenger" fill="url(#cells)"/>
+            <use href="#passenger" fill="none" stroke="url(#weave)" stroke-width="10" style="mix-blend-mode:multiply"/>
             <use href="#passenger" fill="url(#light)" stroke="#0005" stroke-width="2"/>
             <use href="#passenger" fill="none" stroke="#fff9" stroke-dasharray="2.8 1.8" stroke-width=".85"/>
                 <use href="#clip" x="-64" y="99"/><use href="#clip" x="64" y="99"/>
                 <use id="rightBadge" href="#emblem" y="92"/>
             </g>
+            </g>
+            <g id="rear-mat" transform="translate(240 312)" style="isolation:isolate">
+                <use href="#rear-shape" transform="translate(0 5)" fill="#030812" stroke="#030812" stroke-width="10"/>
+                <use href="#rear-shape" fill="var(--mat)" stroke="var(--trim)" stroke-width="9"/>
+                <use href="#rear-shape" fill="url(#cells)"/>
+                <use href="#rear-shape" fill="none" stroke="url(#weave)" stroke-width="8" style="mix-blend-mode:multiply"/>
+                <use href="#rear-shape" fill="url(#light)" stroke="#0005" stroke-width="2"/>
+                <use href="#rear-shape" fill="none" stroke="#fff9" stroke-opacity=".67" stroke-dasharray="2.6 1.8" stroke-width=".8"/>
+            </g>
         </g>
         <g id="cargo" transform="translate(240 154) rotate(-6)" style="isolation:isolate">
             <use href="#trunk" transform="translate(0 4)" stroke="#060b14" stroke-width="11"/>
             <use href="#trunk" fill="var(--mat)" stroke="var(--trim)" stroke-width="11"/>
-            <use href="#trunk" fill="url(#cells)" stroke="url(#weave)" stroke-width="10" style="mix-blend-mode:multiply"/>
+            <use href="#trunk" fill="url(#cells)"/>
+            <use href="#trunk" fill="none" stroke="url(#weave)" stroke-width="10" style="mix-blend-mode:multiply"/>
             <use href="#trunk" fill="url(#light)" stroke="#0005" stroke-width="2"/>
             <use href="#trunk" fill="none" stroke="#fff9" stroke-dasharray="2.8 1.8" stroke-width=".85"/>
         </g>
@@ -994,8 +1019,9 @@ function refreshDesign() {
     const front = kitIndex !== 1;
     const narrow = quotePreviewNarrow.matches;
     document.getElementById('quote').classList.toggle('quote-both', both);
-    document.getElementById('quote-preview').setAttribute('viewBox', both ? (narrow ? '0 0 480 550' : '0 0 960 310') : '0 0 480 310');
-    document.getElementById('cargo').setAttribute('transform', both ? (narrow ? 'translate(240 414) rotate(-6)' : 'translate(720 154) rotate(-6)') : 'translate(240 154) rotate(-6)');
+    document.getElementById('quote').classList.toggle('quote-cabin', front && !both);
+    document.getElementById('quote-preview').setAttribute('viewBox', both ? (narrow ? '0 0 480 690' : '0 0 960 430') : (front ? '0 0 480 430' : '0 0 480 310'));
+    document.getElementById('cargo').setAttribute('transform', both ? (narrow ? 'translate(240 551) rotate(-6)' : 'translate(720 215) rotate(-6)') : 'translate(240 154) rotate(-6)');
     controls.heel.disabled = controls.logo.disabled = !front;
     showPart('front', front);
     showPart('cargo', !front || both);
