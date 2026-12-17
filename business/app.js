@@ -36,3 +36,65 @@ form.onsubmit=e=>{
   review.hidden=false
   review.scrollIntoView({block:'nearest'})
 }
+
+const photos=[
+  ['/business/eva.jpg','წითელი EVA','Red EVA'],
+  ['/business/light.jpg','ღია EVA','Light EVA'],
+  ['/works/7.jpg','BMW F30','BMW F30'],
+  ['/works/25.jpg','BMW X5','BMW X5'],
+  ['/works/6.jpg','Lexus CT 200','Lexus CT 200'],
+  ['/works/15.jpg','Volkswagen Passat','Volkswagen Passat']
+]
+const modal=document.querySelector('#eva dialog')
+const thumbs=document.querySelector('.thumbs')
+const viewers=document.querySelectorAll('.viewer')
+let current=0
+function displayPhoto(index){
+  current=(index+photos.length)%photos.length
+  const [src,ka,english]=photos[current]
+  for(const viewer of viewers){
+    const image=viewer.querySelector('img')
+    image.src=src
+    image.alt=en?english:ka
+    viewer.querySelector('output').textContent=(current+1)+' / '+photos.length
+  }
+  Array.from(thumbs.children).forEach((button,i)=>{
+    button.setAttribute('aria-pressed',i===current)
+    button.firstChild.alt=photos[i][en?2:1]
+  })
+}
+photos.forEach(([src],i)=>{
+  const button=document.createElement('button')
+  const image=new Image()
+  image.src=src
+  button.append(image)
+  button.onclick=()=>displayPhoto(i)
+  thumbs.append(button)
+})
+for(const viewer of viewers){
+  viewer.querySelector('.prev').onclick=()=>displayPhoto(current-1)
+  viewer.querySelector('.next').onclick=()=>displayPhoto(current+1)
+  let x,y
+  viewer.addEventListener('touchstart',e=>{
+    x=e.touches[0].clientX
+    y=e.touches[0].clientY
+  },{passive:true})
+  viewer.addEventListener('touchend',e=>{
+    const dx=e.changedTouches[0].clientX-x
+    if(Math.abs(dx)>45 && Math.abs(dx)>Math.abs(e.changedTouches[0].clientY-y)){
+      if(e.cancelable)e.preventDefault()
+      displayPhoto(current+(dx<0?1:-1))
+    }
+  },{passive:false})
+}
+document.querySelector('.zoom').onclick=()=>modal.showModal()
+modal.querySelector('.close').onclick=()=>modal.close()
+modal.onclick=e=>{if(e.target===modal)modal.close()}
+document.querySelector('#eva').onkeydown=e=>{
+  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+    e.preventDefault()
+    displayPhoto(current+(e.key==='ArrowRight'?1:-1))
+  }
+}
+document.querySelector('#lang').addEventListener('click',()=>displayPhoto(current))
+displayPhoto(0)
