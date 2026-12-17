@@ -505,6 +505,21 @@ nav{background:#0a1528;box-shadow:0 1px 0 #ffffff18}
 @media(max-width:1280px){nav .nav-links:not(.active){visibility:hidden;pointer-events:none}nav .nav-links.active{visibility:visible}}
 @media(max-width:680px){#quote.quote-both .studio svg{aspect-ratio:480/550}#quote .studio p,.studio small{font-size:14px;line-height:1.55}#price-request h2{font-size:22px}#price-request legend{font-size:16px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.nav-links,.burger-menu span{transition:none}}
+
+#products,#reviews,#corporate,#contact,.home-faq,.home-faq details,.home-faq__anchor{scroll-margin-top:104px}
+#catalog,#reviews{padding-block:clamp(37px,6vw,72px)}
+#catalog .section-title,#reviews .section-title{margin-bottom:clamp(22px,3.5vw,40px)}
+#catalog .catalog-grid{row-gap:20px}
+.home-faq{padding:clamp(35px,6vw,70px) 20px;background:#fff;color:#142344}
+.home-faq__inner{width:min(100%,840px);margin:0 auto}
+.home-faq__anchor{display:block;height:0}
+.home-faq h2{font-size:clamp(23px,4vw,35px);line-height:1.3;margin:0 0 16px;font-weight:900;text-wrap:balance}
+.home-faq details{border-bottom:1px solid #dce4f2;padding:0 2px}
+.home-faq summary{display:list-item;cursor:pointer;font-size:clamp(16px,2.1vw,18px);font-weight:800;line-height:1.45;padding:14px 2px}
+.home-faq summary::marker{color:#4169c8}
+.home-faq summary:focus-visible,.home-faq__quote:focus-visible{outline:3px solid #4169c8;outline-offset:3px;border-radius:6px}
+.home-faq p{color:#425377;font-size:16px;line-height:1.65;padding:0 0 15px}
+.home-faq__quote{display:inline-flex;align-items:center;min-height:44px;margin-top:15px;color:#1e3a8a;font-weight:800;text-underline-offset:3px}
 </style><script src="/site-metrics.js" defer></script></head>
 <body>
 
@@ -514,11 +529,8 @@ nav{background:#0a1528;box-shadow:0 1px 0 #ffffff18}
         <span style="color:var(--white); font-weight:900; font-size:24px;">მოარგე</span>
     </a>
     <ul class="nav-links" id="navLinks">
-        <li><a href="#about"><span class="ge-text">ჩვენ შესახებ</span><span class="en-text">About Us</span></a></li>
+        <li><a href="#products"><span class="ge-text">პროდუქტები</span><span class="en-text">Products</span></a></li>
         <li><a href="#catalog"><span class="ge-text">ნამუშევრები</span><span class="en-text">Gallery</span></a></li>
-        <li><a href="#process"><span class="ge-text">პროცესი</span><span class="en-text">Process</span></a></li>
-        <li><a href="#why"><span class="ge-text">უპირატესობები</span><span class="en-text">Advantages</span></a></li>
-        <li><a href="#reviews"><span class="ge-text">შეფასებები</span><span class="en-text">Reviews</span></a></li>
         <li><a id="businessLink" href="/business"><span class="ge-text">კორპორატიული</span><span class="en-text">For Business</span></a></li>
         <li><a href="#contact"><span class="ge-text">კონტაქტი</span><span class="en-text">Contact</span></a></li>
         <li><a href="#quote" class="nav-cta"><span class="ge-text">შეკვეთა</span><span class="en-text">Order Now</span></a></li>
@@ -531,7 +543,7 @@ nav{background:#0a1528;box-shadow:0 1px 0 #ffffff18}
     </button>
 </nav>
 
-<section class="home-range" aria-labelledby="range-title">
+<section class="home-range" id="products" aria-labelledby="range-title">
   <h1 id="range-title"><span class="ge-text">EVA ხალიჩები შენი მანქანისთვის</span><span class="en-text">EVA mats tailored to your car</span></h1>
   <p class="range-intro"><span class="ge-text">თბილისში ვამზადებთ შენი მანქანის მოდელზე მორგებულ EVA ხალიჩებს სალონისა და საბარგულისთვის. აირჩიე ფერი, კანტი და საქუსლე და მოითხოვე ფასი WhatsApp-ში.</span><span class="en-text">We make model-specific EVA mats for your cabin and boot in Tbilisi. Choose the colour, edging and heel pad, then request a quote on WhatsApp.</span></p>
   <div class="range-actions">
@@ -658,138 +670,6 @@ nav{background:#0a1528;box-shadow:0 1px 0 #ffffff18}
 </form>
 </section>
 
-<div class="stats">
-    <div class="stats-grid">
-        <div class="stat-item">
-            <h3>30-40'</h3>
-            <p><span class="ge-text">წუთი დამზადება</span><span class="en-text">Minutes to Make</span></p>
-        </div>
-        <div class="stat-item">
-            <h3>2 <span class="ge-text">წ.</span><span class="en-text">Yr.</span></h3>
-            <p><span class="ge-text">ქარხნული გარანტია</span><span class="en-text">Factory Warranty</span></p>
-        </div>
-        <div class="stat-item">
-            <h3>100%</h3>
-            <p><span class="ge-text">მილიმეტრული სიზუსტე</span><span class="en-text">Millimeter Precision</span></p>
-        </div>
-        <div class="stat-item">
-            <h3>EVA</h3>
-            <p><span class="ge-text">ფიჭისებრი ზედაპირი</span><span class="en-text">Honeycomb surface</span></p>
-        </div>
-    </div>
-</div>
-
-
-<section class="about" id="about">
-    <div class="about-grid">
-        <div class="about-logo">
-            <img src="logo-small.png" alt="მოარგე ლოგო">
-        </div>
-        <div class="about-text">
-            <h3><span class="ge-text">ვინ ვართ ჩვენ?</span><span class="en-text">Who Are We?</span></h3>
-            <p class="ge-text">„მოარგე“ თბილისში ამზადებს ავტომობილის მოდელზე მორგებულ ხალიჩებს. EVA-ს გარდა გვაქვს ტექსტილის Classic და რეზინის Rubber.</p>
-            <p class="en-text">Moarge makes model-specific car mats in Tbilisi. Choose from EVA, textile Classic and Rubber.</p>
-            <p class="ge-text">მოგვწერე მანქანის მარკა, მოდელი და გამოშვების წელი. ფორმას, სამაგრებს და სასურველ დიზაინს შეკვეთამდე დავაზუსტებთ.</p>
-            <p class="en-text">Tell us your car’s make, model and year. We’ll confirm the fit, fasteners and design before you order.</p>
-
-            <div class="about-features">
-                <div class="feature-item">
-                    <div class="icon">🎯</div>
-                    <h4><span class="ge-text">ზუსტი თავსებადობა</span><span class="en-text">Exact Fit</span></h4>
-                    <p style="font-size: 12px; color: #666; margin-top: 4px;"><span class="ge-text">თავსდება ქარხნული სამაგრებით</span><span class="en-text">Fits with factory fasteners</span></p>
-                </div>
-                <div class="feature-item">
-                    <div class="icon">⚡</div>
-                    <h4><span class="ge-text">ექსპრეს წარმოება</span><span class="en-text">Express Production</span></h4>
-                    <p style="font-size: 12px; color: #666; margin-top: 4px;"><span class="ge-text">დამზადება 30-40 წუთში</span><span class="en-text">Made in 30-40 minutes</span></p>
-                </div>
-                <div class="feature-item">
-                    <div class="icon">🛡️</div>
-                    <h4><span class="ge-text">ქარხნული გარანტია</span><span class="en-text">Factory Warranty</span></h4>
-                    <p style="font-size: 12px; color: #666; margin-top: 4px;"><span class="ge-text">2 წლიანი გარანტია</span><span class="en-text">2-year warranty</span></p>
-                </div>
-                <div class="feature-item">
-                    <div class="icon">🌿</div>
-                    <h4><span class="ge-text">მარტივი მოვლა</span><span class="en-text">Easy care</span></h4>
-                    <p style="font-size: 12px; color: #666; margin-top: 4px;"><span class="ge-text">ამოიღე და ჩამორეცხე</span><span class="en-text">Remove and rinse</span></p>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-
-
-
-
-<section class="process" id="process">
-    <div class="section-title">
-        <h2><span class="ge-text">როგორ <span>მუშაობს</span>?</span><span class="en-text">How it <span>Works</span>?</span></h2>
-        <div class="title-line"></div>
-        <p><span class="ge-text">მარტივი 4 ნაბიჯი — შენი ხალიჩა მზადაა!</span><span class="en-text">Simple 4 steps — your mat is ready!</span></p>
-    </div>
-    <div class="process-grid">
-        <div class="process-card">
-            <div class="process-number">1</div>
-            <h3><span class="ge-text">დაგვიკავშირდით</span><span class="en-text">Contact Us</span></h3>
-            <p><span class="ge-text">მოგვწერეთ Messenger-ში, WhatsApp-ში ან დაგვირეკეთ ნომერზე</span><span class="en-text">Message us on Messenger, WhatsApp or call our number</span></p>
-        </div>
-        <div class="process-card">
-            <div class="process-number">2</div>
-            <h3><span class="ge-text">მონაცემების დაზუსტება</span><span class="en-text">Clarify Details</span></h3>
-            <p><span class="ge-text">გვეუბნებით თქვენი ავტომობილის მარკას, მოდელსა და გამოშვების წელს</span><span class="en-text">Tell us your car's make, model, and year of manufacture</span></p>
-        </div>
-        <div class="process-card">
-            <div class="process-number">3</div>
-            <h3><span class="ge-text">სწრაფი წარმოება</span><span class="en-text">Fast Production</span></h3>
-            <p><span class="ge-text">სულ რაღაც 30-40 წუთში ვამზადებთ თქვენზე მორგებულ კომპლექტს</span><span class="en-text">In just 30-40 minutes we prepare your custom set</span></p>
-        </div>
-        <div class="process-card">
-            <div class="process-number">4</div>
-            <h3><span class="ge-text">მიწოდება / მიღება</span><span class="en-text">Delivery / Pickup</span></h3>
-            <p><span class="ge-text">შეგიძლიათ გაიტანოთ ადგილზე ან ისარგებლოთ სწრაფი მიწოდებით მთელ საქართველოში</span><span class="en-text">You can pick it up on-site or use fast delivery across Georgia</span></p>
-        </div>
-    </div>
-</section>
-
-<section class="why-us" id="why">
-    <div class="section-title">
-        <h2><span class="ge-text">რატომ ტექნოლოგია <span style="color:var(--yellow)">მოარგე</span>?</span><span class="en-text">Why <span style="color:var(--yellow)">Moarge</span> Technology?</span></h2>
-        <div class="title-line"></div>
-    </div>
-    <div class="why-grid">
-        <div class="why-card">
-            <div class="why-icon">🛡️</div>
-            <h3><span class="ge-text">ქარხნული ფიქსაცია</span><span class="en-text">Factory Fixation</span></h3>
-            <p><span class="ge-text">ხალიჩები მაგრდება ორიგინალი ქარხნული სამაგრებით, რაც გამორიცხავს მათ ცურვას და უზრუნველყოფს სიმყარეს.</span><span class="en-text">Mats are fastened with original factory clips, which prevents sliding and ensures stability.</span></p>
-        </div>
-        <div class="why-card">
-            <div class="why-icon">🦶</div>
-            <h3><span class="ge-text">დამატებითი საქუსლე</span><span class="en-text">Additional Heel Pad</span></h3>
-            <p><span class="ge-text">მძღოლის მხარეს დამონტაჟებული სპეციალური საქუსლე იცავს ხალიჩას ცვეთისგან და უნარჩუნებს პირვანდელ სახეს წლების მანძილზე.</span><span class="en-text">A special heel pad installed on the driver's side protects the mat from wear and tear.</span></p>
-        </div>
-        <div class="why-card">
-            <div class="why-icon">🧽</div>
-            <h3><span class="ge-text">უჯრედოვანი სტრუქტურა</span><span class="en-text">Cellular Structure</span></h3>
-            <p><span class="ge-text">სალონში არსებული ნებისმიერი ჭუჭყი, მტვერი და წყალი გროვდება ფორებში, რაც უზრუნველყოფს სალონის სისუფთავეს ხანგრძლივი დროით.</span><span class="en-text">Any dirt, dust, and water gather in the cells, keeping the interior clean for a long time.</span></p>
-        </div>
-        <div class="why-card">
-            <div class="why-icon">💧</div>
-            <h3><span class="ge-text">მარტივად რეცხვადი</span><span class="en-text">Easy to Wash</span></h3>
-            <p><span class="ge-text">ჩვენი ხალიჩები საერთოდ არ იწოვს სითხეს, რის გამოც იდეალურად და სწრაფად ირეცხება და შრება უმოკლეს დროში.</span><span class="en-text">Our mats do not absorb liquid at all, making them perfectly easy to wash and dry in no time.</span></p>
-        </div>
-        <div class="why-card">
-            <div class="why-icon">🌿</div>
-            <h3><span class="ge-text">სალონისა და საბარგულისთვის</span><span class="en-text">For cabin and boot</span></h3>
-            <p><span class="ge-text">შეგიძლია აირჩიო სალონის კომპლექტი, საბარგულის ხალიჩა ან ორივე ერთად.</span><span class="en-text">Choose a cabin set, a boot mat, or both.</span></p>
-        </div>
-        <div class="why-card">
-            <div class="why-icon">📦</div>
-            <h3><span class="ge-text">რეგიონული მიწოდება</span><span class="en-text">Regional Delivery</span></h3>
-            <p><span class="ge-text">არ აქვს მნიშვნელობა სად იმყოფებით, ჩვენი გუნდი უზრუნველყოფს შეკვეთის უსაფრთხო ტრანსპორტირებას ქვეყნის ნებისმიერ წერტილში.</span><span class="en-text">No matter where you are, our team ensures the safe transportation of your order anywhere in the country.</span></p>
-        </div>
-    </div>
-</section>
-
 <section class="catalog" id="catalog">
     <div class="section-title">
         <h2><span class="ge-text">ჩვენი ნამუშევრები</span><span class="en-text">Our work</span></h2>
@@ -872,6 +752,19 @@ nav{background:#0a1528;box-shadow:0 1px 0 #ffffff18}
             </div>
         </div>
     </div>
+</section>
+
+<section id="faq" class="home-faq" aria-labelledby="faq-title">
+  <span id="about" class="home-faq__anchor" aria-hidden="true"></span>
+  <div class="home-faq__inner">
+    <h2 id="faq-title"><span class="ge-text">შეკვეთამდე რაც უნდა იცოდე</span><span class="en-text">What to know before ordering</span></h2>
+    <details id="price-faq" open><summary><span class="ge-text">როგორ გავიგო ფასი?</span><span class="en-text">How do I get a price?</span></summary><p><span class="ge-text">ფასი დამოკიდებულია მანქანის მოდელზე, კომპლექტსა და არჩეულ დეტალებზე. აირჩიე დიზაინი და მოგვწერე WhatsApp-ში, რომ ზუსტი ფასი დაგიდასტუროთ.</span><span class="en-text">The price depends on your car, coverage and selected options. Choose a design and send us a WhatsApp request for an exact quote.</span></p></details>
+    <details id="process"><summary><span class="ge-text">რამდენ ხანში მზადდება?</span><span class="en-text">How long does it take?</span></summary><p><span class="ge-text">EVA კომპლექტის დამზადებას ჩვეულებრივ 30–40 წუთი სჭირდება. ზუსტ დროს შეკვეთამდე დაგიდასტურებთ.</span><span class="en-text">An EVA set usually takes 30–40 minutes to make. We’ll confirm your timing before you order.</span></p></details>
+    <details id="pickup-faq"><summary><span class="ge-text">როგორ მივიღო შეკვეთა?</span><span class="en-text">How can I get my order?</span></summary><p><span class="ge-text">შეგიძლია გაიტანო თბილისში, აღმაშენებლის ხეივანში N172, ან მოითხოვო მიწოდება საქართველოს მასშტაბით.</span><span class="en-text">Pick up in Tbilisi at 172 Aghmashenebeli Alley, or ask us about delivery across Georgia.</span></p></details>
+    <details id="why"><summary><span class="ge-text">როგორ ერგება და როგორ გავწმინდო?</span><span class="en-text">How do the mats fit, and how do I clean them?</span></summary><p><span class="ge-text">ფორმას და სამაგრებს შენი მანქანის მოდელის მიხედვით ვაზუსტებთ. EVA ხალიჩის გასაწმენდად ამოიღე, ჩამორეცხე და გააშრე.</span><span class="en-text">We confirm the shape and fasteners for your specific vehicle. To clean EVA mats, take them out, rinse and dry them.</span></p></details>
+    <details id="warranty-faq"><summary><span class="ge-text">რა გარანტია აქვს?</span><span class="en-text">What’s the warranty?</span></summary><p><span class="ge-text">EVA ხალიჩებზე გვაქვს 2-წლიანი გარანტია. პირობები და გამონაკლისები შეკვეთამდე დაგიზუსტდება.</span><span class="en-text">EVA mats come with a two-year warranty. We’ll confirm terms and exclusions before you order.</span></p></details>
+    <a class="home-faq__quote" href="#quote"><span class="ge-text">მოარგე ჩემს მანქანას</span><span class="en-text">Design mats for my car</span> →</a>
+  </div>
 </section>
 
 <section class="corporate" id="corporate">
