@@ -443,6 +443,18 @@
  #price-request fieldset{gap:0;justify-content:space-between}
  #price-request input[type=radio]{width:clamp(28px,9vw,42px)}
 }
+
+nav{background:#0a1528;box-shadow:0 1px 0 #ffffff18}
+#businessLink{color:#ffe158}
+#quote{background:radial-gradient(ellipse at 25% 56%,#244b82 0%,#102645 38%,#0a1528 78%)}
+.studio strong{letter-spacing:4px}
+.studio svg{filter:drop-shadow(0 18px 14px #0007)}
+#price-request{box-shadow:0 18px 54px #030a1844}
+#price-request button[type=submit]{border-radius:28px}
+#corporate .corp-banner{background:linear-gradient(90deg,#09162bf7,#09162bd9 55%,#09162b80),url('/works/7.jpg') center 60%/cover;text-align:left}
+#corporate .corp-banner p{margin-left:0;max-width:640px}
+@media(min-width:1281px){.nav-links{gap:clamp(14px,1.5vw,26px)}}
+@media(max-width:1280px){nav .nav-links{background:#0a1528;overflow-y:auto;gap:14px;padding:20px 0 100px}}
 </style></head>
 <body>
 
@@ -789,18 +801,9 @@
 
 <section class="corporate" id="corporate">
     <div class="corp-banner">
-        <h3>
-            <span class="ge-text">კორპორატიული <span>თანამშრომლობა</span></span>
-            <span class="en-text">Corporate <span>Collaboration</span></span>
-        </h3>
-        <p>
-            <span class="ge-text">ჩვენ უკვე წარმატებით ვთანამშრომლობთ წამყვან ავტო-მაღაზიებთან და ავტო-ცენტრებთან. მუდმივად მზად ვართ ახალი პარტნიორებისთვის და გთავაზობთ საუკეთესო კორპორატიულ პირობებსა და საბითუმო ფასებს.</span>
-            <span class="en-text">We already successfully collaborate with leading auto-shops and auto-centers. We are always ready for new partners and offer the best corporate conditions and wholesale prices.</span>
-        </p>
-        <a href="#contact" class="btn-primary">
-            <span class="ge-text">გახდით ჩვენი პარტნიორი</span>
-            <span class="en-text">Become Our Partner</span>
-        </a>
+        <h3><span class="ge-text">ავტოცენტრებისა და ავტოპარკებისთვის</span><span class="en-text">For dealerships and fleets</span></h3>
+        <p><span class="ge-text">შეადარეთ EVA, Classic და Rubber. მოითხოვეთ საცდელი კომპლექტი ან შეთავაზება მთელი ავტოპარკისთვის.</span><span class="en-text">Compare EVA, Classic and Rubber. Request a trial set or a quote for your fleet.</span></p>
+        <a id="catalogLink" href="/business" class="btn-primary"><span class="ge-text">კატალოგის ნახვა</span><span class="en-text">View catalogue</span> →</a>
     </div>
 </section>
 
@@ -1010,7 +1013,7 @@ document.getElementById('price-request').addEventListener('submit',e=>{
     
     langBtn.addEventListener('click', () => {
         document.body.classList.toggle('en-mode');
-        document.getElementById('businessLink').href = document.body.classList.contains('en-mode') ? '/business?lang=en' : '/business';
+        document.getElementById('catalogLink').href = document.getElementById('businessLink').href = document.body.classList.contains('en-mode') ? '/business?lang=en' : '/business';
         
         if(document.body.classList.contains('en-mode')) {
             document.documentElement.lang='en';langBtn.textContent = 'GE';

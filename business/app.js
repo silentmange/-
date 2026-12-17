@@ -1,4 +1,4 @@
-﻿const form=document.querySelector('form')
+const form=document.querySelector('form')
 const review=document.querySelector('#review')
 let en=new URLSearchParams(location.search).get('lang')==='en'
 function translate(){
@@ -6,6 +6,7 @@ function translate(){
   document.title=en?'MOARGE | Business catalogue':'MOARGE | კორპორატიული კატალოგი'
   document.querySelector('#lang').textContent=en?'GE':'EN'
   document.querySelector('#home').href=en?'/?lang=en':'/'
+  document.querySelector('#back').href=document.querySelector('#home').href
   for(const option of form.querySelectorAll('[data-ka]'))option.textContent=option.dataset[en?'en':'ka']
   review.hidden=true
 }
