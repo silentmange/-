@@ -135,61 +135,53 @@
         }
 
         /* HERO */
+
         .hero {
-            background: linear-gradient(135deg, var(--black) 0%, #0D1B4B 50%, var(--dark-blue) 100%);
-            min-height: 90vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            padding: 80px 20px;
-            position: relative;
-            overflow: hidden;
+            display:grid; grid-template-columns: 1.1fr 1fr; gap:5vw;
+            background:linear-gradient(115deg,#091222,#142d6d); color:white;
+            align-items:center; padding:clamp(40px,5vw,85px) max(5vw, (100vw - 1250px)/2);
         }
-
-        .hero::before {
-            content: '';
-            position: absolute;
-            top: -50%;
-            left: -50%;
-            width: 200%;
-            height: 200%;
-            background: radial-gradient(ellipse at center, rgba(65,105,200,0.15) 0%, transparent 70%);
+        .hero h1 {font-size:clamp(34px,3.75vw,60px);line-height:1.24;margin:20px 0}
+        .hero strong {color:var(--yellow);font-size:1rem}
+        .hero p {color:#dfebff;line-height:1.8;margin-bottom:30px}
+        .hero img {display:block;width:100%;height:clamp(415px,40vw,570px);object-fit:cover;border-radius:22px}
+        .hero .hero-buttons {justify-content:start}
+        .hero .btn-secondary {border-color:#8197c9}
+        .order-bar {display:none}
+        #catalog {scroll-margin-top:85px;background:#f5f7fb}
+        .catalog-img-wrapper {border:0;cursor:zoom-in;display:block}
+        .catalog-item .catalog-img-wrapper {height:auto;aspect-ratio:1/1}
+        .catalog-info a,.work-link {display:inline-block;color:#143b95;font-weight:700;padding:10px}
+        .catalog-info {background:white}
+        dialog {width:min(92vw,580px);margin:auto;border:none;border-radius:16px;text-align:center}
+        dialog::backdrop {background:#030c22db}
+        dialog img {width:100%;height:68dvh;object-fit:contain;background:#101521;display:block}
+        dialog button {position:absolute;top:10px;right:10px;border-radius:50%;width:44px;height:44px;border:none;font-size:26px;cursor:pointer}
+        #chosen {grid-column:1/-1;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+        #chosen[hidden] {display:none}
+        #chosen img {width:50px;height:55px;object-fit:cover;border-radius:6px}
+        #quote #chosen button {grid-column:auto;width:auto;min-height:44px;background:white;margin:0 0 0 auto;padding:8px;font-size:13px}
+        @media(max-width:1000px) {
+            .hero {grid-template-columns:1fr;text-align:center;padding:32px 5%}
+            .hero .hero-buttons {justify-content:center}
+            .hero img {height:clamp(225px,62vw,420px);object-position:center 60%}
         }
-
-        .hero-badge {
-            background: var(--yellow);
-            color: var(--black);
-            padding: 8px 20px;
-            border-radius: 25px;
-            font-size: 14px;
-            font-weight: 700;
-            display: inline-block;
-            margin-bottom: 25px;
-            text-transform: uppercase;
-            letter-spacing: 1px;
+        @media(max-width:768px) {
+            .hero {gap:22px}
+            .hero h1 {margin:10px 0}
+            .hero p {margin-bottom:18px;font-size:15px}
+            .hero .hero-buttons {flex-wrap:nowrap;gap:8px}
+            .hero .hero-buttons a {font-size:14px;min-width:0;padding:12px 3px}
+            html {scroll-padding-bottom:calc(80px + env(safe-area-inset-bottom))}
+            body {padding-bottom:calc(68px + env(safe-area-inset-bottom))}
+            .order-bar {display:flex;position:fixed;bottom:0;left:0;right:0;background:#09162f;z-index:999;
+                padding:9px 8px calc(9px + env(safe-area-inset-bottom));gap:6px;box-shadow:0 -3px 16px #0002}
+            .order-bar a {display:grid;place-items:center;flex:1;height:50px;font-size:clamp(12px,3.4vw,15px);
+                border-radius:10px;color:white;font-weight:bold;text-decoration:none;background:#233857}
+            .order-bar a:last-child {background:var(--yellow);color:#101727;flex:1.2}
+            body:has(#quote input:focus) .order-bar {display:none}
+            nav .nav-links {overflow-y:auto;padding-bottom:95px}
         }
-
-        .hero h1 {
-            font-size: clamp(2.2rem, 5vw, 4.5rem);
-            font-weight: 900;
-            color: var(--white);
-            line-height: 1.2;
-            margin-bottom: 20px;
-        }
-
-        .hero h1 span {
-            color: var(--yellow);
-        }
-
-        .hero p {
-            font-size: 1.2rem;
-            color: rgba(255,255,255,0.8);
-            max-width: 600px;
-            margin: 0 auto 40px;
-            line-height: 1.8;
-        }
-
         .hero-buttons {
             display: flex;
             gap: 15px;
@@ -399,7 +391,7 @@
         @keyframes pulse { 0% { transform: scale(1); opacity: 1; } 100% { transform: scale(1.8); opacity: 0; } }
 
         @media (max-width: 440px) { .about-features { grid-template-columns: 1fr; } }
-        @media (max-width: 768px) {
+        @media (max-width: 1050px) {
             nav { padding: 15px 20px; }
             .burger-menu { display: flex; }
             .nav-links {
@@ -469,7 +461,7 @@
     </a>
     <ul class="nav-links" id="navLinks">
         <li><a href="#about"><span class="ge-text">ჩვენ შესახებ</span><span class="en-text">About Us</span></a></li>
-        <li><a href="#catalog"><span class="ge-text">კატალოგი</span><span class="en-text">Catalog</span></a></li>
+        <li><a href="#catalog"><span class="ge-text">ნამუშევრები</span><span class="en-text">Gallery</span></a></li>
         <li><a href="#process"><span class="ge-text">პროცესი</span><span class="en-text">Process</span></a></li>
         <li><a href="#why"><span class="ge-text">უპირატესობები</span><span class="en-text">Advantages</span></a></li>
         <li><a href="#reviews"><span class="ge-text">შეფასებები</span><span class="en-text">Reviews</span></a></li>
@@ -485,30 +477,16 @@
 </nav>
 
 <section class="hero">
-    <div style="position:relative; z-index:1;">
-        <div class="hero-badge">
-            <span class="ge-text">🏆 საქართველოს #1 ინდივიდუალური ხალიჩები</span>
-            <span class="en-text">🏆 Georgia's #1 Custom Car Mats</span>
-        </div>
-        <h1>
-            <span class="ge-text">შენი მანქანისთვის<br><span>მორგებული ხალიჩა</span><br>30-40 წუთში</span>
-            <span class="en-text">Custom Mats for<br><span>Your Car</span><br>in 30-40 Minutes</span>
-        </h1>
-        <p>
-            <span class="ge-text">პრემიუმ ხარისხის, ეკოლოგიურად სუფთა EVA ხალიჩები — 100% სიზუსტე, 2 წლიანი ქარხნული გარანტია და სწრაფი მიწოდება მთელ საქართველოში.</span>
-            <span class="en-text">Premium quality, eco-friendly EVA mats — 100% precision, 2-year factory warranty, and fast delivery across Georgia.</span>
-        </p>
+    <div>
+        <strong>MOARGE &nbsp; / &nbsp; <span class="ge-text">დამზადება 30–40 წუთში</span><span class="en-text">Made in 30–40 minutes</span></strong>
+        <h1><span class="ge-text">შენს მანქანაზე მორგებული EVA ხალიჩები</span><span class="en-text">Custom EVA mats for your car</span></h1>
+        <p><span class="ge-text">შეარჩიე ფერი, კანტი და ლოგო.<br>2 წლიანი გარანტია და მიწოდება მთელ საქართველოში.</span><span class="en-text">Choose your colours, edging and logo.<br>Two-year warranty and delivery across Georgia.</span></p>
         <div class="hero-buttons">
-            <a href="#quote" class="btn-primary">
-                <span class="ge-text">გაიგე ფასი</span>
-                <span class="en-text">Get a quote</span>
-            </a>
-            <a href="https://m.me/moargeauto" target="_blank" class="btn-secondary">
-                <span class="ge-text">💬 შეკვეთა Messenger-ით</span>
-                <span class="en-text">💬 Order via Messenger</span>
-            </a>
+            <a href="#quote" class="btn-primary"><span class="ge-text">გაიგე ფასი</span><span class="en-text">Get a quote</span></a>
+            <a href="#catalog" class="btn-secondary"><span class="ge-text">ნამუშევრები</span><span class="en-text">View gallery</span></a>
         </div>
     </div>
+    <img fetchpriority="high" src="works/7.jpg" alt="BMW F30 · EVA">
 </section>
 
 <div class="stats">
@@ -532,6 +510,44 @@
     </div>
 </div>
 
+<section class="catalog" id="catalog">
+    <div class="section-title">
+        <h2><span class="ge-text">ჩვენი ნამუშევრები</span><span class="en-text">Our work</span></h2>
+        <div class="title-line"></div>
+        <p><span class="ge-text">გაადიდე ფოტო და შეარჩიე დიზაინი შენი მანქანისთვის</span><span class="en-text">Open a photo and pick a design for your car</span></p>
+    </div>
+    <div class="catalog-grid">
+        <article class="catalog-item">
+            <button class="catalog-img-wrapper" aria-haspopup="dialog"><img loading="lazy" src="works/7.jpg" alt="BMW F30 · EVA"></button>
+            <div class="catalog-info"><h3>BMW F30</h3><a href="#quote"><span class="ge-text">მინდა ასეთი</span><span class="en-text">Choose this design</span> →</a></div>
+        </article>
+        <article class="catalog-item">
+            <button class="catalog-img-wrapper" aria-haspopup="dialog"><img loading="lazy" src="works/0.jpg" alt="Toyota Prius C · EVA"></button>
+            <div class="catalog-info"><h3>Toyota Prius C</h3><a href="#quote"><span class="ge-text">მინდა ასეთი</span><span class="en-text">Choose this design</span> →</a></div>
+        </article>
+        <article class="catalog-item">
+            <button class="catalog-img-wrapper" aria-haspopup="dialog"><img loading="lazy" src="works/17.jpg" alt="Porsche · EVA"></button>
+            <div class="catalog-info"><h3>Porsche</h3><a href="#quote"><span class="ge-text">მინდა ასეთი</span><span class="en-text">Choose this design</span> →</a></div>
+        </article>
+        <article class="catalog-item">
+            <button class="catalog-img-wrapper" aria-haspopup="dialog"><img loading="lazy" src="works/25.jpg" alt="BMW X5 · EVA"></button>
+            <div class="catalog-info"><h3>BMW X5</h3><a href="#quote"><span class="ge-text">მინდა ასეთი</span><span class="en-text">Choose this design</span> →</a></div>
+        </article>
+        <article class="catalog-item">
+            <button class="catalog-img-wrapper" aria-haspopup="dialog"><img loading="lazy" src="works/6.jpg" alt="Lexus CT 200 · EVA"></button>
+            <div class="catalog-info"><h3>Lexus CT 200</h3><a href="#quote"><span class="ge-text">მინდა ასეთი</span><span class="en-text">Choose this design</span> →</a></div>
+        </article>
+        <article class="catalog-item">
+            <button class="catalog-img-wrapper" aria-haspopup="dialog"><img loading="lazy" src="works/15.jpg" alt="Volkswagen Passat · EVA"></button>
+            <div class="catalog-info"><h3>Volkswagen Passat</h3><a href="#quote"><span class="ge-text">მინდა ასეთი</span><span class="en-text">Choose this design</span> →</a></div>
+        </article>
+    </div>
+    <dialog id="preview" aria-label="MOARGE EVA">
+        <button type="button" aria-label="დახურვა / Close">×</button>
+        <img alt="">
+        <a class="work-link" href="#quote"><span class="ge-text">მინდა ასეთი</span><span class="en-text">Choose this design</span> →</a>
+    </dialog>
+</section>
 <section class="about" id="about">
     <div class="about-grid">
         <div class="about-logo">
@@ -575,6 +591,7 @@
 </section>
 
 <section id="quote"><form id="price-request">
+<div id="chosen" hidden><img alt=""><span></span><button type="button"><span class="ge-text">ამოშლა</span><span class="en-text">Remove</span></button></div>
 <h2><span class="ge-text">რა ღირს ხალიჩები შენი მანქანისთვის?</span><span class="en-text">Get a quote for your car</span></h2>
 <label><span class="ge-text">მარკა და მოდელი</span><span class="en-text">Make and model</span><input required maxlength="80" name="car" placeholder="Toyota Prius"></label>
 <label><span class="ge-text">გამოშვების წელი</span><span class="en-text">Year</span><input required name="year" type="number" min="1900" max="2100" placeholder="2019"></label>
@@ -582,42 +599,7 @@
 <button type="submit"><span class="ge-text">ფასის კითხვა WhatsApp-ში</span><span class="en-text">Ask via WhatsApp</span></button>
 <p><span class="ge-text">გაიხსნება გამზადებული ტექსტი. გაგზავნამდე შეგიძლია შეცვალო.</span><span class="en-text">Review the message in WhatsApp before sending.</span></p>
 </form></section>
-<section class="catalog" id="catalog">
-    <div class="section-title">
-        <h2><span class="ge-text">ჩვენი <span>კატალოგი</span></span><span class="en-text">Our <span>Catalog</span></span></h2>
-        <div class="title-line"></div>
-        <p><span class="ge-text">შეარჩიეთ თქვენთვის სასურველი ფერების კომბინაცია და დიზაინი</span><span class="en-text">Choose your desired color combination and design</span></p>
-    </div>
-    <div class="catalog-grid">
-        <div class="catalog-item">
-            <div class="catalog-img-wrapper">
-                <img decoding="async" loading="lazy" src="eva1.jpg" alt="EVA ხალიჩა შავი წითელი კანტით">
-            </div>
-            <div class="catalog-info">
-                <h3><span class="ge-text">შავი ხალიჩა წითელი კანტით</span><span class="en-text">Black Mat with Red Edging</span></h3>
-                <p><span class="ge-text">კონტრასტული და სპორტული იერი თქვენი სალონისთვის</span><span class="en-text">Contrast and sporty look for your interior</span></p>
-            </div>
-        </div>
-        <div class="catalog-item">
-            <div class="catalog-img-wrapper">
-                <img decoding="async" loading="lazy" src="eva2.jpg" alt="EVA საბარგულის ხალიჩა">
-            </div>
-            <div class="catalog-info">
-                <h3><span class="ge-text">საბარგულის ხალიჩა</span><span class="en-text">Trunk Mat</span></h3>
-                <p><span class="ge-text">მაქსიმალური დაცვა ჭუჭყისა და სითხეებისგან საბარგულში</span><span class="en-text">Maximum protection against dirt and liquids in the trunk</span></p>
-            </div>
-        </div>
-        <div class="catalog-item">
-            <div class="catalog-img-wrapper">
-                <img decoding="async" loading="lazy" src="eva3.jpg" alt="EVA ხალიჩა წითელი შავი კანტით">
-            </div>
-            <div class="catalog-info">
-                <h3><span class="ge-text">წითელი ხალიჩა შავი კანტით</span><span class="en-text">Red Mat with Black Edging</span></h3>
-                <p><span class="ge-text">ექსკლუზიური და თამამი დიზაინი გამორჩეული ინტერიერისთვის</span><span class="en-text">Exclusive and bold design for an outstanding interior</span></p>
-            </div>
-        </div>
-    </div>
-</section>
+
 
 <section class="process" id="process">
     <div class="section-title">
@@ -833,6 +815,11 @@
 </div>
 
 
+<aside class="order-bar">
+    <a href="tel:+995599979565"><span class="ge-text">დარეკვა</span><span class="en-text">Call</span></a>
+    <a href="https://m.me/moargeauto" target="_blank" rel="noopener">Messenger</a>
+    <a href="#quote"><span class="ge-text">გაიგე ფასი</span><span class="en-text">Get a quote</span></a>
+</aside>
 <footer>
     <p>&copy; 2024 <span>მოარგე</span>. <span class="ge-text">ყველა უფლება დაცულია.</span><span class="en-text">All rights reserved.</span></p>
 </footer>
@@ -849,6 +836,32 @@
 </a>
 
 <script>
+const preview = document.querySelector('#preview');
+const chosen = document.querySelector('#chosen');
+let currentWork;
+function selectWork(photo) {
+    chosen.hidden = false;
+    chosen.querySelector('img').src = photo.src;
+    chosen.querySelector('span').textContent = photo.alt;
+}
+for (const card of document.querySelectorAll('.catalog-item')) {
+    const photo = card.querySelector('img');
+    card.querySelector('button').onclick = () => {
+        currentWork = photo;
+        const large = preview.querySelector('img');
+        large.src = photo.src;
+        large.alt = photo.alt;
+        preview.showModal();
+    };
+    card.querySelector('a').onclick = () => selectWork(photo);
+}
+preview.querySelector('button').onclick = () => preview.close();
+preview.querySelector('a').onclick = () => {
+    selectWork(currentWork);
+    preview.close();
+};
+chosen.querySelector('button').onclick = () => { chosen.hidden = true; };
+
 document.querySelector('#price-request [name=year]').max = new Date().getFullYear()+1;
 document.getElementById('price-request').addEventListener('submit',e=>{
  e.preventDefault();
@@ -857,7 +870,8 @@ document.getElementById('price-request').addEventListener('submit',e=>{
  const car=data.get('car').trim();
  if(!car){e.currentTarget.elements.car.focus();return}
  const kit=data.get('kit');
- const message=(en?'Hi, please quote EVA mats for ':'გამარჯობა, მაინტერესებს EVA ხალიჩების ფასი. ')+car+', '+data.get('year')+' · '+kit;
+ const message=(en?'Hi, please quote EVA mats for ':'გამარჯობა, მაინტერესებს EVA ხალიჩების ფასი. ')+car+', '+data.get('year')+' · '+kit
+    + (chosen.hidden ? '' : (en ? ' · Design: ' : ' · დიზაინი: ') + chosen.querySelector('img').src);
  window.open('https://wa.me/995599979565?text='+encodeURIComponent(message),'_blank','noopener,noreferrer');
 });
     // 1. მობილურის მენიუს ლოგიკა (Burger Menu)
