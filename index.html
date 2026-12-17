@@ -145,6 +145,12 @@
         dialog::backdrop {background:#030c22db}
         dialog img {width:100%;height:68dvh;object-fit:contain;background:#101521;display:block}
         dialog button {position:absolute;top:10px;right:10px;border-radius:50%;width:44px;height:44px;border:none;font-size:26px;cursor:pointer}
+        #preview .gallery-nav {display:flex;align-items:center;justify-content:center;gap:14px;padding:6px 12px 0;color:#183461}
+        #preview .gallery-nav[hidden] {display:none}
+        #preview .gallery-nav button {position:static;display:grid;place-items:center;background:#eaf0ff;color:#143b95}
+        #preview .gallery-nav output {min-width:5ch;font-weight:700}
+        #preview img {height:min(60dvh,600px);touch-action:pan-y}
+        #preview button:focus-visible,#preview a:focus-visible {outline:3px solid #4169c8;outline-offset:2px}
         #chosen {grid-column:1/-1;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
         #chosen[hidden] {display:none}
         #chosen img {width:50px;height:55px;object-fit:cover;border-radius:6px}
@@ -693,7 +699,7 @@ nav{background:#0a1528;box-shadow:0 1px 0 #ffffff18}
     </div>
     <div class="catalog-grid">
         <article class="catalog-item">
-            <button class="catalog-img-wrapper" aria-haspopup="dialog"><img loading="lazy" src="works/7.jpg" alt="BMW F30 · EVA"></button>
+            <button class="catalog-img-wrapper" aria-haspopup="dialog"><img loading="lazy" src="works/7.jpg" data-gallery="works/bmw-f30-passenger.jpg works/bmw-f30-rear.jpg" alt="BMW F30 · EVA"></button>
             <div class="catalog-info"><h3>BMW F30</h3><a href="#quote"><span class="ge-text">მინდა ასეთი</span><span class="en-text">Choose this design</span> →</a></div>
         </article>
         <article class="catalog-item">
@@ -713,13 +719,18 @@ nav{background:#0a1528;box-shadow:0 1px 0 #ffffff18}
             <div class="catalog-info"><h3>Lexus CT 200</h3><a href="#quote"><span class="ge-text">მინდა ასეთი</span><span class="en-text">Choose this design</span> →</a></div>
         </article>
         <article class="catalog-item">
-            <button class="catalog-img-wrapper" aria-haspopup="dialog"><img loading="lazy" src="works/15.jpg" alt="Volkswagen Passat · EVA"></button>
+            <button class="catalog-img-wrapper" aria-haspopup="dialog"><img loading="lazy" src="works/15.jpg" data-gallery="works/passat-trunk.jpg works/passat-passenger.jpg works/passat-rear.jpg" alt="Volkswagen Passat · EVA"></button>
             <div class="catalog-info"><h3>Volkswagen Passat</h3><a href="#quote"><span class="ge-text">მინდა ასეთი</span><span class="en-text">Choose this design</span> →</a></div>
         </article>
     </div>
     <dialog id="preview" aria-label="MOARGE EVA">
         <button type="button" aria-label="დახურვა / Close">×</button>
         <img alt="">
+        <div class="gallery-nav" hidden>
+            <button type="button" data-gallery-prev aria-label="წინა ფოტო / Previous photo">‹</button>
+            <output id="gallery-position" aria-live="polite" aria-atomic="true"></output>
+            <button type="button" data-gallery-next aria-label="შემდეგი ფოტო / Next photo">›</button>
+        </div>
         <a class="work-link" href="#quote"><span class="ge-text">მინდა ასეთი</span><span class="en-text">Choose this design</span> →</a>
     </dialog>
 </section>
@@ -962,17 +973,51 @@ function selectWork(photo) {
     chosen.querySelector('img').src = photo.src;
     chosen.querySelector('span').textContent = photo.alt;
 }
+const galleryNav = preview.querySelector('.gallery-nav');
+const galleryPosition = preview.querySelector('#gallery-position');
+const galleryImage = preview.querySelector('img');
+let galleryPhotos = [], galleryIndex = 0, galleryStart = null;
+function showGalleryPhoto(index) {
+    if (!galleryPhotos.length) return;
+    galleryIndex = (index + galleryPhotos.length) % galleryPhotos.length;
+    galleryImage.src = galleryPhotos[galleryIndex];
+    galleryImage.alt = galleryPhotos.length > 1
+        ? currentWork.alt + ' (' + (galleryIndex + 1) + '/' + galleryPhotos.length + ')'
+        : currentWork.alt;
+    galleryPosition.textContent = (galleryIndex + 1) + ' / ' + galleryPhotos.length;
+}
 for (const card of document.querySelectorAll('.catalog-item')) {
     const photo = card.querySelector('img');
     card.querySelector('button').onclick = () => {
         currentWork = photo;
-        const large = preview.querySelector('img');
-        large.src = photo.src;
-        large.alt = photo.alt;
+        galleryPhotos = [photo.src, ...(photo.dataset.gallery || '').split(' ').filter(Boolean)];
+        galleryNav.hidden = galleryPhotos.length < 2;
+        showGalleryPhoto(0);
         preview.showModal();
     };
     card.querySelector('a').onclick = () => selectWork(photo);
 }
+galleryNav.querySelector('[data-gallery-prev]').onclick = () => showGalleryPhoto(galleryIndex - 1);
+galleryNav.querySelector('[data-gallery-next]').onclick = () => showGalleryPhoto(galleryIndex + 1);
+preview.addEventListener('keydown', e => {
+    if (galleryPhotos.length < 2 || !['ArrowLeft', 'ArrowRight'].includes(e.key)) return;
+    e.preventDefault();
+    showGalleryPhoto(galleryIndex + (e.key === 'ArrowRight' ? 1 : -1));
+});
+galleryImage.addEventListener('touchstart', e => {
+    if (e.touches.length === 1) galleryStart = [e.touches[0].clientX, e.touches[0].clientY];
+    else galleryStart = null;
+}, {passive:true});
+galleryImage.addEventListener('touchcancel', () => { galleryStart = null; }, {passive:true});
+galleryImage.addEventListener('touchend', e => {
+    const start = galleryStart;
+    galleryStart = null;
+    if (!start || galleryPhotos.length < 2 || !e.changedTouches.length || e.touches.length) return;
+    const x = e.changedTouches[0].clientX - start[0], y = e.changedTouches[0].clientY - start[1];
+    if (Math.abs(x) > 45 && Math.abs(x) > Math.abs(y) * 1.4) {
+        showGalleryPhoto(galleryIndex + (x < 0 ? 1 : -1));
+    }
+}, {passive:true});
 preview.querySelector('button').onclick = () => preview.close();
 preview.querySelector('a').onclick = () => {
     selectWork(currentWork);
