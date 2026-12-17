@@ -450,8 +450,10 @@ nav{background:#0a1528;box-shadow:0 1px 0 #ffffff18}
 .studio svg{filter:drop-shadow(0 18px 14px #0007)}
 #price-request{box-shadow:0 18px 54px #030a1844}
 #price-request button[type=submit]{border-radius:28px}
-#corporate .corp-banner{background:linear-gradient(90deg,#09162bf7,#09162bd9 55%,#09162b80),url('/works/7.jpg') center 60%/cover;text-align:left}
-#corporate .corp-banner p{margin-left:0;max-width:640px}
+#corporate .corp-banner{background:#09162b linear-gradient(90deg,#09162bf5,#09162bd9 60%,#09162bc9);background-image:linear-gradient(90deg,#09162bf5,#09162bd9 60%,#09162bc9),url('/works/7.jpg');background-position:center,center 60%;background-size:cover;text-align:left}
+#corporate .corp-banner h3{color:#fff;font-size:clamp(1.35rem,4.8vw,1.8rem);line-height:1.3;overflow-wrap:anywhere}
+#corporate .corp-banner p{color:#eaf1ff;margin-left:0;max-width:640px}
+@media(max-width:560px){#corporate .corp-banner{padding:30px 20px}#corporate .corp-banner p{font-size:1rem}}
 @media(min-width:1281px){.nav-links{gap:clamp(14px,1.5vw,26px)}}
 @media(max-width:1280px){nav .nav-links{background:#0a1528;overflow-y:auto;gap:14px;padding:20px 0 100px}}
 
