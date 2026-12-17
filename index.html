@@ -520,6 +520,23 @@ nav{background:#0a1528;box-shadow:0 1px 0 #ffffff18}
 .home-faq summary:focus-visible,.home-faq__quote:focus-visible{outline:3px solid #4169c8;outline-offset:3px;border-radius:6px}
 .home-faq p{color:#425377;font-size:16px;line-height:1.65;padding:0 0 15px}
 .home-faq__quote{display:inline-flex;align-items:center;min-height:44px;margin-top:15px;color:#1e3a8a;font-weight:800;text-underline-offset:3px}
+
+.holiday-offer{padding:clamp(30px,5vw,58px) 18px;scroll-margin-top:100px}
+.holiday-offer__inner{width:min(100%,1000px);margin:0 auto;display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:22px;padding:clamp(23px,4.2vw,42px);background:linear-gradient(135deg,#1e3a8a,#0a1528);border-radius:22px;color:#fff}
+.holiday-offer__eyebrow{color:#f5d800;font-weight:900;font-size:14px;margin-bottom:8px}
+.holiday-offer h2{font-size:clamp(25px,4.3vw,45px);line-height:1.25;text-wrap:balance;margin-bottom:12px}
+.holiday-offer__copy p:not(.holiday-offer__eyebrow){color:#e6eeff;font-size:16px;line-height:1.65;max-width:50ch}
+.holiday-offer__actions{margin-top:17px}
+.holiday-offer__actions a{display:inline-block;padding:12px 17px;min-height:44px;font-size:16px;text-align:center}
+.holiday-offer__video{min-width:0;background:#111e3d;border:1px solid #ffffff55;border-radius:16px;padding:12px}
+.holiday-offer__play{display:flex;align-items:center;justify-content:center;gap:11px;width:100%;min-height:66px;border:0;border-radius:13px;color:#fff;background:#263e74;font:inherit;font-weight:900;cursor:pointer}
+.holiday-offer__play[hidden],.holiday-offer__player[hidden]{display:none}
+.holiday-offer__playicon{display:grid;place-items:center;border-radius:50%;background:#f5d800;color:#102044;width:34px;height:34px}
+.holiday-offer__play small{display:block;font-size:12px;font-weight:500;color:#e5edff}
+.holiday-offer__player iframe{display:block;width:100%;aspect-ratio:9/16;height:auto;max-height:420px;border:0;background:#0a1528;border-radius:12px}
+.holiday-offer__fallback{display:flex;justify-content:center;align-items:center;min-height:44px;color:#fff;text-underline-offset:3px;font-size:14px;text-align:center}
+.holiday-offer a:focus-visible,.holiday-offer button:focus-visible{outline:2px solid #fff;outline-offset:4px}
+@media(max-width:620px){.holiday-offer__inner{grid-template-columns:1fr;gap:16px}.holiday-offer__actions a{width:100%}}
 </style><script src="/site-metrics.js" defer></script></head>
 <body>
 
@@ -532,6 +549,7 @@ nav{background:#0a1528;box-shadow:0 1px 0 #ffffff18}
         <li><a href="#products"><span class="ge-text">პროდუქტები</span><span class="en-text">Products</span></a></li>
         <li><a href="#catalog"><span class="ge-text">ნამუშევრები</span><span class="en-text">Gallery</span></a></li>
         <li><a id="businessLink" href="/business"><span class="ge-text">კორპორატიული</span><span class="en-text">For Business</span></a></li>
+        <li><a href="#offers"><span class="ge-text">შეთავაზება</span><span class="en-text">Offer</span></a></li>
         <li><a href="#contact"><span class="ge-text">კონტაქტი</span><span class="en-text">Contact</span></a></li>
         <li><a href="#quote" class="nav-cta"><span class="ge-text">შეკვეთა</span><span class="en-text">Order Now</span></a></li>
         <li><button id="langBtn" class="lang-btn">EN</button></li>
@@ -752,6 +770,28 @@ nav{background:#0a1528;box-shadow:0 1px 0 #ffffff18}
             </div>
         </div>
     </div>
+</section>
+
+<section id="offers" class="holiday-offer" aria-labelledby="offer-title">
+  <div class="holiday-offer__inner">
+    <div class="holiday-offer__copy">
+      <p class="holiday-offer__eyebrow"><span class="ge-text">საახალწლო შეთავაზება</span><span class="en-text">Holiday offer</span></p>
+      <h2 id="offer-title"><span class="ge-text">აჩუქე მოარგეს ვაუჩერი</span><span class="en-text">Give a MOARGE gift voucher</span></h2>
+      <p><span class="ge-text">საჩუქრის მიმღები თავად შეარჩევს თავისი მანქანისთვის EVA ხალიჩებს. ვაუჩერის ფასი და პირობები WhatsApp-ში დააზუსტე.</span><span class="en-text">Let them choose EVA mats for their own car. Ask us about voucher pricing and terms on WhatsApp.</span></p>
+      <div class="holiday-offer__actions">
+        <a class="btn-primary ge-text" href="https://wa.me/995599979565?text=%E1%83%92%E1%83%90%E1%83%9B%E1%83%90%E1%83%A0%E1%83%AF%E1%83%9D%E1%83%91%E1%83%90%2C%20%E1%83%9B%E1%83%90%E1%83%98%E1%83%9C%E1%83%A2%E1%83%94%E1%83%A0%E1%83%94%E1%83%A1%E1%83%94%E1%83%91%E1%83%A1%20%E1%83%9B%E1%83%9D%E1%83%90%E1%83%A0%E1%83%92%E1%83%94%E1%83%A1%20%E1%83%A1%E1%83%90%E1%83%90%E1%83%AE%E1%83%90%E1%83%9A%E1%83%AC%E1%83%9A%E1%83%9D%20%E1%83%A1%E1%83%90%E1%83%A1%E1%83%90%E1%83%A9%E1%83%A3%E1%83%A5%E1%83%A0%E1%83%94%20%E1%83%95%E1%83%90%E1%83%A3%E1%83%A9%E1%83%94%E1%83%A0%E1%83%98%E1%83%A1%20%E1%83%A4%E1%83%90%E1%83%A1%E1%83%98%20%E1%83%93%E1%83%90%20%E1%83%9E%E1%83%98%E1%83%A0%E1%83%9D%E1%83%91%E1%83%94%E1%83%91%E1%83%98.%20%E1%83%AC%E1%83%A7%E1%83%90%E1%83%A0%E1%83%9D%3A%20moarge.ge" target="_blank" rel="noopener noreferrer">მოითხოვე ვაუჩერი</a>
+        <a class="btn-primary en-text" href="https://wa.me/995599979565?text=Hi%2C%20I%E2%80%99d%20like%20to%20ask%20about%20the%20MOARGE%20holiday%20gift%20voucher%2C%20its%20price%20and%20terms.%20Source%3A%20moarge.ge" target="_blank" rel="noopener noreferrer">Ask about the voucher</a>
+      </div>
+    </div>
+    <div class="holiday-offer__video">
+      <div class="holiday-offer__player" id="voucher-player" hidden></div>
+      <button class="holiday-offer__play" id="voucher-play" type="button" aria-controls="voucher-player" hidden>
+        <span class="holiday-offer__playicon" aria-hidden="true">▶</span>
+        <span><span class="ge-text">ჩართე რილსი</span><span class="en-text">Play the Reel</span><small>Facebook · 0:16</small></span>
+      </button>
+      <a class="holiday-offer__fallback" id="voucher-reel" href="https://www.facebook.com/reel/1147673294563787/" target="_blank" rel="noopener noreferrer"><span class="ge-text">ნახე Facebook-ზე ↗</span><span class="en-text">Watch on Facebook ↗</span></a>
+    </div>
+  </div>
 </section>
 
 <section id="faq" class="home-faq" aria-labelledby="faq-title">
@@ -1077,6 +1117,31 @@ document.getElementById('price-request').addEventListener('submit',e=>{
     update();
     block.hidden = false;
   }).catch(() => {});
+})();
+</script>
+<script>
+(() => {
+ const play = document.getElementById('voucher-play');
+ const mount = document.getElementById('voucher-player');
+ if (!play || !mount) return;
+ play.hidden = false;
+ play.addEventListener('click', () => {
+    const source = document.getElementById('voucher-reel').href;
+    const embed = new URL('https://www.facebook.com/plugins/video.php');
+    embed.searchParams.set('href', source);
+    embed.searchParams.set('show_text', 'false');
+    embed.searchParams.set('width', '320');
+    const video = document.createElement('iframe');
+    video.src = embed.href;
+    video.title = 'MOARGE · Facebook Reel';
+    video.allow = 'encrypted-media; picture-in-picture; fullscreen';
+    video.allowFullscreen = true;
+    video.referrerPolicy = 'no-referrer';
+    mount.append(video);
+    mount.hidden = false;
+    play.hidden = true;
+    video.focus();
+ }, {once:true});
 })();
 </script>
 </body>
