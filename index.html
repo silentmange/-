@@ -126,7 +126,7 @@
             z-index: 1001;
         }
 
-        .burger-menu div {
+        .burger-menu span {
             width: 28px;
             height: 3px;
             background-color: var(--white);
@@ -469,15 +469,15 @@ nav{background:#0a1528;box-shadow:0 1px 0 #ffffff18}
 .range-card strong,.range-card small{display:block}
 .range-card strong{font-size:clamp(17px,2vw,24px)}
 .range-card small{margin-top:3px;color:#fff;font-size:14px}
-.range-intro{max-width:68ch;margin:0 0 20px;color:#e0eaff;font-size:clamp(14px,1.7vw,17px);line-height:1.6}
-.range-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.range-intro{max-width:68ch;margin:0 0 16px;color:#e0eaff;font-size:clamp(16px,1.7vw,18px);line-height:1.6}
+.range-actions{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 20px}
 .range-actions a{padding:12px 20px;font-size:15px;text-align:center;justify-content:center}
 #quote .studio h2{font-size:clamp(26px,3.4vw,52px);line-height:1.22;margin:12px 0}
 @media(max-width:650px){
   .range-grid{grid-template-columns:1fr;gap:8px}
   .range-card{min-height:78px;padding:12px 15px;align-items:center}
   .range-eva::before{background:linear-gradient(90deg,#1b1015fa 15%,#1b101560)}
-  .range-actions a{flex:1 1 100%;padding:10px 14px}
+  .range-actions a{flex:1 1 100%;padding:10px 14px;min-height:44px}
 }
 
 .eva-compare{--eva-split:50%;padding:0;scroll-margin-top:105px;width:min(920px,calc(100% - 36px));margin:24px auto 36px;color:#142b56}
@@ -498,7 +498,14 @@ nav{background:#0a1528;box-shadow:0 1px 0 #ffffff18}
 @media(max-width:600px){.eva-compare{margin:18px auto 28px}.eva-compare__stage{aspect-ratio:1/1;border-radius:15px}.eva-compare__tag{top:10px}.eva-compare__tag--before{left:10px}.eva-compare__tag--after{right:10px}}
 
 .eva-compare__note a{color:#1e3a8a;text-decoration:underline;text-underline-offset:3px}
-</style></head>
+
+.burger-menu{border:0;background:transparent;color:#fff;padding:10px 8px;min-width:44px;min-height:44px;align-items:center;justify-content:center}
+.burger-menu:focus-visible,.nav-links a:focus-visible{outline:2px solid var(--yellow);outline-offset:4px;border-radius:5px}
+#quote.quote-both .studio svg{height:auto;aspect-ratio:960/310;max-height:none}
+@media(max-width:1280px){nav .nav-links:not(.active){visibility:hidden;pointer-events:none}nav .nav-links.active{visibility:visible}}
+@media(max-width:680px){#quote.quote-both .studio svg{aspect-ratio:480/550}#quote .studio p,.studio small{font-size:14px;line-height:1.55}#price-request h2{font-size:22px}#price-request legend{font-size:16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.nav-links,.burger-menu span{transition:none}}
+</style><script src="/site-metrics.js" defer></script></head>
 <body>
 
 <nav>
@@ -514,27 +521,27 @@ nav{background:#0a1528;box-shadow:0 1px 0 #ffffff18}
         <li><a href="#reviews"><span class="ge-text">შეფასებები</span><span class="en-text">Reviews</span></a></li>
         <li><a id="businessLink" href="/business"><span class="ge-text">კორპორატიული</span><span class="en-text">For Business</span></a></li>
         <li><a href="#contact"><span class="ge-text">კონტაქტი</span><span class="en-text">Contact</span></a></li>
-        <li><a href="#details" class="nav-cta"><span class="ge-text">შეკვეთა</span><span class="en-text">Order Now</span></a></li>
+        <li><a href="#quote" class="nav-cta"><span class="ge-text">შეკვეთა</span><span class="en-text">Order Now</span></a></li>
         <li><button id="langBtn" class="lang-btn">EN</button></li>
     </ul>
-    <div class="burger-menu" id="burgerBtn">
-        <div class="line1"></div>
-        <div class="line2"></div>
-        <div class="line3"></div>
-    </div>
+    <button type="button" class="burger-menu" id="burgerBtn" aria-label="მენიუ" aria-controls="navLinks" aria-expanded="false">
+        <span class="line1" aria-hidden="true"></span>
+        <span class="line2" aria-hidden="true"></span>
+        <span class="line3" aria-hidden="true"></span>
+    </button>
 </nav>
 
 <section class="home-range" aria-labelledby="range-title">
   <h1 id="range-title"><span class="ge-text">EVA ხალიჩები შენი მანქანისთვის</span><span class="en-text">EVA mats tailored to your car</span></h1>
   <p class="range-intro"><span class="ge-text">თბილისში ვამზადებთ შენი მანქანის მოდელზე მორგებულ EVA ხალიჩებს სალონისა და საბარგულისთვის. აირჩიე ფერი, კანტი და საქუსლე და მოითხოვე ფასი WhatsApp-ში.</span><span class="en-text">We make model-specific EVA mats for your cabin and boot in Tbilisi. Choose the colour, edging and heel pad, then request a quote on WhatsApp.</span></p>
+  <div class="range-actions">
+    <a class="btn-primary" href="#quote"><span class="ge-text">მოარგე ჩემს მანქანას</span><span class="en-text">Design mats for my car</span> ↓</a>
+    <a class="btn-secondary" href="/business" data-catalog><span class="ge-text">სამივე პროდუქტის კატალოგი</span><span class="en-text">Browse all three products</span> →</a>
+  </div>
   <div class="range-grid">
     <a class="range-card range-eva" href="/eva"><img src="/business/eva.jpg" alt="" fetchpriority="high"><div><strong>MOARGE EVA</strong><small><span class="ge-text">ფიჭისებრი უჯრედები</span><span class="en-text">Honeycomb surface</span></small></div><span aria-hidden="true">↗</span></a>
     <a class="range-card range-classic" href="/business#classic" data-catalog><div><strong>MOARGE Classic</strong><small><span class="ge-text">რბილი ტექსტილის ზედაპირი</span><span class="en-text">Soft textile surface</span></small></div><span aria-hidden="true">↗</span></a>
     <a class="range-card range-rubber" href="/business#rubber" data-catalog><div><strong>MOARGE Rubber</strong><small><span class="ge-text">რელიეფური ზედაპირი</span><span class="en-text">Textured surface</span></small></div><span aria-hidden="true">↗</span></a>
-  </div>
-  <div class="range-actions">
-    <a class="btn-primary" href="/business" data-catalog><span class="ge-text">სამივე პროდუქტის კატალოგი</span><span class="en-text">Browse all three products</span> →</a>
-    <a class="btn-secondary" href="#quote"><span class="ge-text">EVA კონფიგურატორი</span><span class="en-text">EVA configurator</span> ↓</a>
   </div>
 </section>
 
@@ -558,7 +565,7 @@ nav{background:#0a1528;box-shadow:0 1px 0 #ffffff18}
     <strong>MOARGE &nbsp; / &nbsp; EVA</strong>
     <h2><span class="ge-text">შექმენი შენი EVA ხალიჩა</span><span class="en-text">Design your EVA mat</span></h2>
     <p><span class="ge-text">დამზადება 30–40 წუთში · 2 წლიანი გარანტია</span><span class="en-text">Made in 30–40 minutes · 2-year warranty</span></p>
-    <svg viewBox="0 0 480 310" aria-hidden="true">
+    <svg id="quote-preview" viewBox="0 0 480 310" aria-hidden="true">
         <defs>
             <!-- Photo samples are clipped to the repeating EVA and binding patterns. -->
             <pattern id="cells" patternUnits="userSpaceOnUse" width="8" height="13" viewBox="32 122 16 26" preserveAspectRatio="none">
@@ -633,7 +640,7 @@ nav{background:#0a1528;box-shadow:0 1px 0 #ffffff18}
 <input type="radio" name="trim" value="#197957" data-ka="მწვანე" data-en="Green" aria-label="მწვანე / Green" style="background:#197957" ></fieldset>
     <div class="extras">
         <label class="logo-choice"><span class="ge-text">ლოგო</span><span class="en-text">Logo</span>
-            <select name="logo" aria-label="???? / Logo">
+            <select name="logo" aria-label="ლოგო / Logo">
                 <option value="0" data-ka="გარეშე" data-en="None">გარეშე</option>
                 <option value="1" data-ka="1 · მძღოლის" data-en="1 · Driver">1 · მძღოლის</option>
                 <option value="2" data-ka="2 · ორივე წინა" data-en="2 · Both front mats">2 · ორივე წინა</option>
@@ -960,7 +967,7 @@ nav{background:#0a1528;box-shadow:0 1px 0 #ffffff18}
 <aside class="order-bar">
     <a href="tel:+995599979565"><span class="ge-text">დარეკვა</span><span class="en-text">Call</span></a>
     <a href="https://m.me/moargeauto" target="_blank" rel="noopener">Messenger</a>
-    <a href="#details"><span class="ge-text">შეკვეთა</span><span class="en-text">Get a quote</span></a>
+    <a href="#quote"><span class="ge-text">შეკვეთა</span><span class="en-text">Get a quote</span></a>
 </aside>
 <footer>
     <p>&copy; 2024 <span>მოარგე</span>. <span class="ge-text">ყველა უფლება დაცულია.</span><span class="en-text">All rights reserved.</span></p>
@@ -980,6 +987,7 @@ nav{background:#0a1528;box-shadow:0 1px 0 #ffffff18}
 <script>
 const form = document.querySelector('#price-request');
 const controls = form.elements;
+const quotePreviewNarrow = matchMedia('(max-width: 680px)');
 function showPart(id, visible) {
     document.getElementById(id).style.display = visible ? '' : 'none';
 }
@@ -989,10 +997,16 @@ function refreshDesign() {
         document.querySelector('#'+key).textContent = radio.dataset[document.documentElement.lang];
         document.querySelector('#quote').style.setProperty('--'+key,radio.value);
     }
-    const front = controls.kit.selectedIndex !== 1;
+    const kitIndex = controls.kit.selectedIndex;
+    const both = kitIndex === 2;
+    const front = kitIndex !== 1;
+    const narrow = quotePreviewNarrow.matches;
+    document.getElementById('quote').classList.toggle('quote-both', both);
+    document.getElementById('quote-preview').setAttribute('viewBox', both ? (narrow ? '0 0 480 550' : '0 0 960 310') : '0 0 480 310');
+    document.getElementById('cargo').setAttribute('transform', both ? (narrow ? 'translate(240 414) rotate(-6)' : 'translate(720 154) rotate(-6)') : 'translate(240 154) rotate(-6)');
     controls.heel.disabled = controls.logo.disabled = !front;
     showPart('front', front);
-    showPart('cargo', !front);
+    showPart('cargo', !front || both);
     showPart('pad', front && controls.heel.checked);
     showPart('leftBadge', front && Number(controls.logo.value) >= 1);
     showPart('rightBadge', front && controls.logo.value === '2');
@@ -1002,6 +1016,7 @@ form.addEventListener('change',event => {
     refreshDesign();
 });
 window.addEventListener('pageshow',refreshDesign);
+quotePreviewNarrow.addEventListener('change', refreshDesign);
 refreshDesign();
 const preview = document.querySelector('#preview');
 const chosen = document.querySelector('#chosen');
@@ -1056,31 +1071,46 @@ document.getElementById('price-request').addEventListener('submit',e=>{
             ['გარეშე','1 (მძღოლის ხალიჩაზე)','2 (ორივე წინა ხალიჩაზე თითო)'])[controls.logo.value])
     + (controls.heel.disabled?'':(en?' · Heel pad: ':' · საქუსლე: ')+yesNo(data.has('heel')));
  const message=(en?'Hi, please quote EVA mats for ':'გამარჯობა, მაინტერესებს EVA ხალიჩების ფასი. ')+car+', '+data.get('year')+' · '+kit
-    + (chosen.hidden ? '' : (en ? ' · Design: ' : ' · დიზაინი: ') + chosen.querySelector('img').src);
+    + (chosen.hidden ? '' : (en ? ' · Design: ' : ' · დიზაინი: ') + chosen.querySelector('img').src)
+    + (window.moargeMetrics?.sourceNote(en) ?? '');
+ window.moargeMetrics?.whatsappClick('quote');
  window.open('https://wa.me/995599979565?text='+encodeURIComponent(message),'_blank','noopener,noreferrer');
 });
-    // 1. მობილურის მენიუს ლოგიკა (Burger Menu)
+    // Accessible mobile navigation
     const burgerBtn = document.getElementById('burgerBtn');
     const navLinks = document.getElementById('navLinks');
 
+    function showMobileMenu(open, returnFocus = false) {
+        navLinks.classList.toggle('active', open);
+        burgerBtn.classList.toggle('toggle', open);
+        burgerBtn.setAttribute('aria-expanded', String(open));
+        if (returnFocus) burgerBtn.focus();
+    }
     burgerBtn.addEventListener('click', () => {
-        navLinks.classList.toggle('active');
-        burgerBtn.classList.toggle('toggle');
+        const open = burgerBtn.getAttribute('aria-expanded') !== 'true';
+        showMobileMenu(open);
+        if (open) navLinks.querySelector('a').focus();
     });
-
-    // მენიუს დახურვა ლინკზე დაკლიკებისას (მობილურ ვერსიაში)
-    document.querySelectorAll('.nav-links a').forEach(link => {
-        link.addEventListener('click', () => {
-            navLinks.classList.remove('active');
-            burgerBtn.classList.remove('toggle');
-        });
+    document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && burgerBtn.getAttribute('aria-expanded') === 'true') {
+            event.preventDefault();
+            showMobileMenu(false, true);
+        }
     });
+    navLinks.addEventListener('click', event => {
+        if (event.target.closest('a')) showMobileMenu(false, true);
+    });
+    matchMedia('(max-width: 1280px)').addEventListener('change', () => showMobileMenu(false));
 
     // 2. ენის შეცვლის ლოგიკა (Language Toggle)
     const langBtn = document.getElementById('langBtn');
     
     langBtn.addEventListener('click', () => {
-        document.body.classList.toggle('en-mode');
+        const english = document.body.classList.toggle('en-mode');
+        burgerBtn.setAttribute('aria-label', english ? 'Menu' : 'მენიუ');
+        const evaCard = document.querySelector('.range-card.range-eva');
+        evaCard.setAttribute('href', english ? '/business?lang=en#eva' : '/eva');
+        window.moargeMetrics?.refreshLinks();
         document.getElementById('catalogLink').href = document.getElementById('businessLink').href = document.body.classList.contains('en-mode') ? '/business?lang=en' : '/business';
         
         document.querySelectorAll('[data-catalog]').forEach(link => {
