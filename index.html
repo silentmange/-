@@ -338,7 +338,9 @@
         .corp-banner p { font-size: 1.1rem; color: #555; line-height: 1.6; max-width: 800px; margin: 0 auto 25px; }
 
         /* CONTACT */
-        #contact .contact-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:960px;margin:0 auto}
+        #contact .contact-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:1120px;margin:0 auto}
+        #contact .contact-card-general{grid-column:1/-1}
+        @media(min-width:1020px){#contact .contact-grid{grid-template-columns:repeat(3,minmax(0,1fr))}#contact .contact-card-general{grid-column:auto}}
         #contact .contact-card{padding:clamp(18px,3vw,32px);border:1px solid #dce6f4;border-radius:18px;background:#fff;color:#152a49;box-shadow:0 8px 24px #1224410a}
         #contact .contact-card h3{font-size:clamp(18px,2.4vw,24px);line-height:1.35;margin:0 0 8px}
         #contact .contact-card p,#contact .contact-card address{font-style:normal;color:#344e73;line-height:1.55;margin:0 0 14px}
@@ -915,7 +917,7 @@ nav{background:#0a1528;box-shadow:0 1px 0 #ffffff18}
     <h2 id="faq-title"><span class="ge-text">შეკვეთამდე რაც უნდა იცოდე</span><span class="en-text">What to know before ordering</span></h2>
     <details id="price-faq" open><summary><span class="ge-text">როგორ გავიგო ფასი?</span><span class="en-text">How do I get a price?</span></summary><p><span class="ge-text">ფასი დამოკიდებულია მანქანის მოდელზე, კომპლექტსა და არჩეულ დეტალებზე. აირჩიე დიზაინი და მოგვწერე WhatsApp-ში, რომ ზუსტი ფასი დაგიდასტუროთ.</span><span class="en-text">The price depends on your car, coverage and selected options. Choose a design and send us a WhatsApp request for an exact quote.</span></p></details>
     <details id="process"><summary><span class="ge-text">რამდენ ხანში მზადდება?</span><span class="en-text">How long does it take?</span></summary><p><span class="ge-text">EVA კომპლექტის დამზადებას ჩვეულებრივ 30–40 წუთი სჭირდება. ზუსტ დროს შეკვეთამდე დაგიდასტურებთ.</span><span class="en-text">An EVA set usually takes 30–40 minutes to make. We’ll confirm your timing before you order.</span></p></details>
-    <details id="pickup-faq"><summary><span class="ge-text">როგორ მივიღო შეკვეთა?</span><span class="en-text">How can I get my order?</span></summary><p><span class="ge-text">შეგიძლია გაიტანო თბილისში, აღმაშენებლის ხეივანში N172, ან მოითხოვო მიწოდება საქართველოს მასშტაბით.</span><span class="en-text">Pick up in Tbilisi at 172 Aghmashenebeli Alley, or ask us about delivery across Georgia.</span></p></details>
+    <details id="pickup-faq"><summary><span class="ge-text">როგორ მივიღო შეკვეთა?</span><span class="en-text">How can I get my order?</span></summary><p><span class="ge-text">შეკვეთის გატანაზე დაგვიკავშირდი თბილისის ან გორის ფილიალში. მიწოდება საქართველოს მასშტაბითაც შეგიძლია მოითხოვო.</span><span class="en-text">Contact our Tbilisi or Gori branch about pickup, or ask us about delivery across Georgia.</span></p></details>
     <details id="why"><summary><span class="ge-text">როგორ ერგება და როგორ გავწმინდო?</span><span class="en-text">How do the mats fit, and how do I clean them?</span></summary><p><span class="ge-text">ფორმას და სამაგრებს შენი მანქანის მოდელის მიხედვით ვაზუსტებთ. EVA ხალიჩის გასაწმენდად ამოიღე, ჩამორეცხე და გააშრე.</span><span class="en-text">We confirm the shape and fasteners for your specific vehicle. To clean EVA mats, take them out, rinse and dry them.</span></p></details>
     <details id="warranty-faq"><summary><span class="ge-text">რა გარანტია აქვს?</span><span class="en-text">What’s the warranty?</span></summary><p><span class="ge-text">EVA ხალიჩებზე გვაქვს 2-წლიანი გარანტია. პირობები და გამონაკლისები შეკვეთამდე დაგიზუსტდება.</span><span class="en-text">EVA mats come with a two-year warranty. We’ll confirm terms and exclusions before you order.</span></p></details>
     <a class="home-faq__quote" href="#quote"><span class="ge-text">მოარგე ჩემს მანქანას</span><span class="en-text">Design mats for my car</span> →</a>
@@ -937,7 +939,7 @@ nav{background:#0a1528;box-shadow:0 1px 0 #ffffff18}
         <div class="title-line"></div>
     </div>
     <div class="contact-grid">
-        <div class="contact-card">
+        <div class="contact-card contact-card-general">
             <h3><span class="ge-text">მოგვწერე ან დაგვირეკე</span><span class="en-text">Message or call us</span></h3>
             <p><span class="ge-text">ფასისთვის მოგვწერე მანქანის მოდელი და წელი.</span><span class="en-text">For a quote, tell us your car model and year.</span></p>
             <div class="contact-actions">
@@ -947,11 +949,20 @@ nav{background:#0a1528;box-shadow:0 1px 0 #ffffff18}
             <div class="contact-alternatives"><span dir="ltr">+995 599 97 95 65</span><a href="https://wa.me/995599979565" target="_blank" rel="noopener noreferrer">WhatsApp</a></div>
         </div>
         <div class="contact-card">
-            <h3><span class="ge-text">როგორ მოხვიდე</span><span class="en-text">Find us</span></h3>
+            <h3><span class="ge-text">თბილისის ფილიალი</span><span class="en-text">Tbilisi branch</span></h3>
             <address><span class="ge-text">თბილისი, აღმაშენებლის ხეივანი 172</span><span class="en-text">172 Davit Aghmashenebeli Alley, Tbilisi</span></address>
             <div class="contact-actions">
                 <a id="contactDirectionsLink" class="contact-action" href="https://www.google.com/maps/dir/?api=1&amp;destination=41.783585%2C44.768810&amp;destination_place_id=ChIJtZXR8M5tREARi57DP0bSyIE&amp;travelmode=driving" target="_blank" rel="noopener noreferrer"><span class="ge-text">მარშრუტის გახსნა</span><span class="en-text">Get directions</span> ↗</a>
                 <a id="contactReviewLink" class="contact-action" href="https://search.google.com/local/writereview?placeid=ChIJtZXR8M5tREARi57DP0bSyIE" target="_blank" rel="noopener noreferrer"><span class="ge-text">შეგვაფასე Google-ზე</span><span class="en-text">Review us on Google</span> ↗</a>
+            </div>
+        </div>
+        <div class="contact-card" id="contact-gori">
+            <h3><span class="ge-text">გორის ფილიალი</span><span class="en-text">Gori branch</span></h3>
+            <address><span class="ge-text">გორი, კომბინატი, ლომონოსოვის 5</span><span class="en-text">5 Mikheil Lomonosov Street, Gori</span></address>
+            <div class="contact-actions">
+                <a id="contactGoriPhoneLink" class="contact-action contact-action-main" href="tel:+995599412115"><span dir="ltr">+995 599 41 21 15</span></a>
+                <a id="contactGoriDirectionsLink" class="contact-action" href="https://www.google.com/maps/dir/?api=1&amp;destination=Moarge%2C%205%20Mikheil%20Lomonosov%20Street%2C%20Gori&amp;destination_place_id=ChIJ-dSzTAyfREARL8-7lpb_owU&amp;travelmode=driving" target="_blank" rel="noopener noreferrer"><span class="ge-text">მარშრუტის გახსნა</span><span class="en-text">Get directions</span> ↗</a>
+                <a id="contactGoriReviewLink" class="contact-action" href="https://search.google.com/local/writereview?placeid=ChIJ-dSzTAyfREARL8-7lpb_owU" target="_blank" rel="noopener noreferrer"><span class="ge-text">შეგვაფასე Google-ზე</span><span class="en-text">Review us on Google</span> ↗</a>
             </div>
         </div>
     </div>
