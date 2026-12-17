@@ -746,6 +746,38 @@ nav{background:#0a1528;box-shadow:0 1px 0 #ffffff18}
             <button class="catalog-img-wrapper" aria-haspopup="dialog"><img loading="lazy" src="works/ford-fusion-2.jpg" data-gallery="works/ford-fusion-1.jpg works/ford-fusion-3.jpg" alt="Ford Fusion · EVA"></button>
             <div class="catalog-info"><h3>Ford Fusion</h3><a href="#quote"><span class="ge-text">მინდა ასეთი</span><span class="en-text">Choose this design</span> →</a></div>
         </article>
+        <article class="catalog-item">
+            <button class="catalog-img-wrapper" aria-haspopup="dialog"><img loading="lazy" src="works/bmw-f10-1.jpg" data-gallery="works/bmw-f10-2.jpg works/bmw-f10-3.jpg" alt="BMW F10 · EVA"></button>
+            <div class="catalog-info"><h3>BMW F10</h3><a href="#quote"><span class="ge-text">მინდა ასეთი</span><span class="en-text">Choose this design</span> →</a></div>
+        </article>
+        <article class="catalog-item">
+            <button class="catalog-img-wrapper" aria-haspopup="dialog"><img loading="lazy" src="works/hyundai-tucson-2.jpg" data-gallery="works/hyundai-tucson-1.jpg works/hyundai-tucson-3.jpg" alt="Hyundai Tucson · EVA"></button>
+            <div class="catalog-info"><h3>Hyundai Tucson</h3><a href="#quote"><span class="ge-text">მინდა ასეთი</span><span class="en-text">Choose this design</span> →</a></div>
+        </article>
+        <article class="catalog-item">
+            <button class="catalog-img-wrapper" aria-haspopup="dialog"><img loading="lazy" src="works/mazda-cx5-2.jpg" data-gallery="works/mazda-cx5-1.jpg works/mazda-cx5-3.jpg" alt="Mazda CX-5 · EVA"></button>
+            <div class="catalog-info"><h3>Mazda CX-5</h3><a href="#quote"><span class="ge-text">მინდა ასეთი</span><span class="en-text">Choose this design</span> →</a></div>
+        </article>
+        <article class="catalog-item">
+            <button class="catalog-img-wrapper" aria-haspopup="dialog"><img loading="lazy" src="works/toyota-chr-4.jpg" data-gallery="works/toyota-chr-1.jpg works/toyota-chr-2.jpg works/toyota-chr-3.jpg" alt="Toyota C-HR · EVA"></button>
+            <div class="catalog-info"><h3>Toyota C-HR</h3><a href="#quote"><span class="ge-text">მინდა ასეთი</span><span class="en-text">Choose this design</span> →</a></div>
+        </article>
+        <article class="catalog-item">
+            <button class="catalog-img-wrapper" aria-haspopup="dialog"><img loading="lazy" src="works/toyota-corolla-2.jpg" data-gallery="works/toyota-corolla-1.jpg works/toyota-corolla-3.jpg" alt="Toyota Corolla · EVA"></button>
+            <div class="catalog-info"><h3>Toyota Corolla</h3><a href="#quote"><span class="ge-text">მინდა ასეთი</span><span class="en-text">Choose this design</span> →</a></div>
+        </article>
+        <article class="catalog-item">
+            <button class="catalog-img-wrapper" aria-haspopup="dialog"><img loading="lazy" src="works/kia-k5-3.jpg" data-gallery="works/kia-k5-1.jpg works/kia-k5-2.jpg" alt="Kia K5 · EVA"></button>
+            <div class="catalog-info"><h3>Kia K5</h3><a href="#quote"><span class="ge-text">მინდა ასეთი</span><span class="en-text">Choose this design</span> →</a></div>
+        </article>
+        <article class="catalog-item">
+            <button class="catalog-img-wrapper" aria-haspopup="dialog"><img loading="lazy" src="works/mercedes-glb-1.jpg" data-gallery="works/mercedes-glb-2.jpg works/mercedes-glb-3.jpg" alt="Mercedes-Benz GLB · EVA"></button>
+            <div class="catalog-info"><h3>Mercedes-Benz GLB</h3><a href="#quote"><span class="ge-text">მინდა ასეთი</span><span class="en-text">Choose this design</span> →</a></div>
+        </article>
+        <article class="catalog-item">
+            <button class="catalog-img-wrapper" aria-haspopup="dialog"><img loading="lazy" src="works/toyota-prado-2.jpg" data-gallery="works/toyota-prado-1.jpg works/toyota-prado-3.jpg" alt="Toyota Land Cruiser Prado · EVA"></button>
+            <div class="catalog-info"><h3>Toyota Land Cruiser Prado</h3><a href="#quote"><span class="ge-text">მინდა ასეთი</span><span class="en-text">Choose this design</span> →</a></div>
+        </article>
     </div>
     <dialog id="preview" aria-label="MOARGE EVA">
         <button type="button" aria-label="დახურვა / Close">×</button>
@@ -984,7 +1016,7 @@ let currentWork;
 function selectWork(photo) {
     const colours = {
         '7.jpg':['Black','Red'], '0.jpg':['Black','Black'], '17.jpg':['Red','Black'],
-        '25.jpg':['Black','Blue'], 'lexus-ct200-driver.jpg':['Black','Red'], '15.jpg':['Black','Beige'], 'toyota-camry-3.jpg':['Black','Black'], 'honda-civic-3.jpg':['Red','Black'], 'toyota-rav4-2.jpg':['Black','Black'], 'tesla-model-s-2.jpg':['Black','Black'], 'subaru-forester-3.jpg':['Black','Grey'], 'ford-fusion-2.jpg':['Black','Blue']
+        '25.jpg':['Black','Blue'], 'lexus-ct200-driver.jpg':['Black','Red'], '15.jpg':['Black','Beige'], 'toyota-camry-3.jpg':['Black','Black'], 'honda-civic-3.jpg':['Red','Black'], 'toyota-rav4-2.jpg':['Black','Black'], 'tesla-model-s-2.jpg':['Black','Black'], 'subaru-forester-3.jpg':['Black','Grey'], 'ford-fusion-2.jpg':['Black','Blue'], 'bmw-f10-1.jpg':['Black','Black'], 'hyundai-tucson-2.jpg':['Black','Blue'], 'mazda-cx5-2.jpg':['Black','Black'], 'toyota-chr-4.jpg':['Black','Grey'], 'toyota-corolla-2.jpg':['Black','Black'], 'kia-k5-3.jpg':['Black','Grey'], 'mercedes-glb-1.jpg':['Black','Red'], 'toyota-prado-2.jpg':['Black','Grey']
     };
     const palette = colours[photo.src.split('/').pop()];
     if (palette) {
