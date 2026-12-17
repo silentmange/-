@@ -516,7 +516,21 @@ nav{background:#0a1528;box-shadow:0 1px 0 #ffffff18}
 #products,#reviews,#corporate,#contact,.home-faq,.home-faq details,.home-faq__anchor{scroll-margin-top:104px}
 #catalog,#reviews{padding-block:clamp(37px,6vw,72px)}
 #catalog .section-title,#reviews .section-title{margin-bottom:clamp(22px,3.5vw,40px)}
-#catalog .catalog-grid{row-gap:20px}
+#catalog .catalog-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;max-width:1050px}
+#catalog .catalog-item .catalog-img-wrapper{aspect-ratio:4/3}
+#catalog .catalog-info{padding:10px 8px}
+#catalog .catalog-info h3{font-size:clamp(14px,2.2vw,18px);line-height:1.3;margin:0 0 3px;overflow-wrap:anywhere}
+#catalog .catalog-info a{font-size:13px;min-height:34px;padding:7px 4px}
+.catalog-more{margin:18px auto 0;max-width:1050px}
+.catalog-more summary{display:flex;align-items:center;justify-content:center;gap:8px;width:max-content;max-width:100%;min-height:44px;margin:0 auto;padding:8px 18px;cursor:pointer;list-style:none;border:1px solid #cedcf9;border-radius:999px;background:#fff;color:#143b95;font-weight:800}
+.catalog-more summary::-webkit-details-marker{display:none}
+.catalog-more summary:focus-visible{outline:3px solid #4169c8;outline-offset:2px}
+.catalog-more:not([open]) .catalog-grid{display:none!important}
+.catalog-more[open] summary{margin-bottom:16px}
+.catalog-more:not([open]) .catalog-close-label,.catalog-more[open] .catalog-open-label{display:none}
+.catalog-more[open] .catalog-chevron{transform:rotate(180deg)}
+@media(max-width:680px){#catalog .catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px} #catalog .catalog-info{padding:8px 5px} #catalog .catalog-item{border-radius:10px}}
+
 .home-faq{padding:clamp(35px,6vw,70px) 20px;background:#fff;color:#142344}
 .home-faq__inner{width:min(100%,840px);margin:0 auto}
 .home-faq__anchor{display:block;height:0}
@@ -712,12 +726,20 @@ nav{background:#0a1528;box-shadow:0 1px 0 #ffffff18}
             <div class="catalog-info"><h3>Porsche Cayenne</h3><a href="#quote"><span class="ge-text">მინდა ასეთი</span><span class="en-text">Choose this design</span> →</a></div>
         </article>
         <article class="catalog-item">
-            <button class="catalog-img-wrapper" aria-haspopup="dialog"><img loading="lazy" src="works/25.jpg" alt="BMW X5 · EVA"></button>
-            <div class="catalog-info"><h3>BMW X5</h3><a href="#quote"><span class="ge-text">მინდა ასეთი</span><span class="en-text">Choose this design</span> →</a></div>
-        </article>
-        <article class="catalog-item">
             <button class="catalog-img-wrapper" aria-haspopup="dialog"><img loading="lazy" src="works/lexus-ct200-driver.jpg" data-gallery="works/lexus-ct200-passenger.jpg works/lexus-ct200-rear-right.jpg works/lexus-ct200-rear-left.jpg" alt="Lexus CT 200 · EVA"></button>
             <div class="catalog-info"><h3>Lexus CT 200</h3><a href="#quote"><span class="ge-text">მინდა ასეთი</span><span class="en-text">Choose this design</span> →</a></div>
+        </article>
+    </div>
+    <details class="catalog-more">
+        <summary>
+            <span class="catalog-open-label"><span class="ge-text">ყველას ნახვა</span><span class="en-text">See all work</span></span>
+            <span class="catalog-close-label"><span class="ge-text">სიის დაკეცვა</span><span class="en-text">Show fewer</span></span>
+            <span class="catalog-chevron" aria-hidden="true">⌄</span>
+        </summary>
+        <div class="catalog-grid">
+        <article class="catalog-item">
+            <button class="catalog-img-wrapper" aria-haspopup="dialog"><img loading="lazy" src="works/25.jpg" alt="BMW X5 · EVA"></button>
+            <div class="catalog-info"><h3>BMW X5</h3><a href="#quote"><span class="ge-text">მინდა ასეთი</span><span class="en-text">Choose this design</span> →</a></div>
         </article>
         <article class="catalog-item">
             <button class="catalog-img-wrapper" aria-haspopup="dialog"><img loading="lazy" src="works/15.jpg" data-gallery="works/passat-trunk.jpg works/passat-passenger.jpg works/passat-rear.jpg" alt="Volkswagen Passat · EVA"></button>
@@ -780,6 +802,7 @@ nav{background:#0a1528;box-shadow:0 1px 0 #ffffff18}
             <div class="catalog-info"><h3>Toyota Land Cruiser Prado</h3><a href="#quote"><span class="ge-text">მინდა ასეთი</span><span class="en-text">Choose this design</span> →</a></div>
         </article>
     </div>
+    </details>
     <dialog id="preview" aria-label="MOARGE EVA">
         <button type="button" aria-label="დახურვა / Close">×</button>
         <img alt="">
