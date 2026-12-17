@@ -421,7 +421,10 @@
 #price-request input:checked[type=radio]{box-shadow:0 0 0 3px #102757}
 #price-request input:focus-visible{outline:3px solid #458bff;outline-offset:4px}
 .extras,.extras label{display:flex;align-items:center;gap:8px;cursor:pointer}
-.extras{gap:18px;padding:9px 0 16px;border-bottom:1px solid #dde3ee}
+.extras select{min-width:0;max-width:100%;padding:9px 6px;background:#f8faff;border:1px solid #c7d0df;border-radius:8px;font:inherit;color:#152345}
+.extras label.logo-choice{flex-wrap:wrap;min-width:0}
+.extras label:has(:disabled){opacity:.5}
+.extras{flex-wrap:wrap;gap:14px;padding:9px 0 16px;border-bottom:1px solid #dde3ee}
 .extras input{width:20px;height:20px;accent-color:#143c92}
 #details{display:grid;grid-template-columns:1.5fr 1fr;gap:12px}
 #details label{min-width:0}
@@ -472,23 +475,59 @@
     <p><span class="ge-text">დამზადება 30–40 წუთში · 2 წლიანი გარანტია</span><span class="en-text">Made in 30–40 minutes · 2-year warranty</span></p>
     <svg viewBox="0 0 480 310" aria-hidden="true">
         <defs>
-            <pattern id="cells" width="12" height="14" patternUnits="userSpaceOnUse">
-                <rect width="12" height="14" fill="var(--mat)"/>
-                <path d="M6 1L11 4V10L6 13L1 10V4Z" fill="#0004" stroke="#0006"/>
-                <path d="M1 10L6 13L11 10" stroke="#fff5" fill="none"/>
+            <!-- Photo samples are clipped to the repeating EVA and binding patterns. -->
+            <pattern id="cells" patternUnits="userSpaceOnUse" width="8" height="13" viewBox="32 122 16 26" preserveAspectRatio="none">
+                <image href="materials/eva.jpg" width="300" height="225"/>
             </pattern>
-            <linearGradient id="shine" x2=".8" y2="1"><stop stop-color="#fff3"/><stop offset="1" stop-color="#0002"/></linearGradient>
-            <pattern id="ribs" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#aeb4ba"/><rect width="5" height="8" fill="#252936"/></pattern>
-            <path id="shape" d="M-84 123Q-99 123 -98 105L-92 -42Q-92 -53 -76 -53L-58 -53L-44 -112Q-41 -124 -29 -124H57Q72 -124 73 -110L88 104Q90 123 74 123Z"/>
+            <pattern id="weave" patternUnits="userSpaceOnUse" width="27" height="18" viewBox="94 67 36 24">
+                <image href="materials/edge.jpg" width="300" height="225" style="filter:grayscale(1) brightness(1.04) contrast(4)"/>
+            </pattern>
+            <linearGradient id="light" x2=".65" y2="1">
+                <stop stop-color="#fff" stop-opacity=".22"/><stop offset=".45" stop-color="#fff" stop-opacity=".025"/>
+                <stop offset=".85" stop-color="#000" stop-opacity=".15"/><stop offset="1" stop-color="#fff" stop-opacity=".06"/>
+            </linearGradient>
+            <path id="driver" d="M-88 126Q-101 126 -100 112L-96 -40Q-96 -53 -87 -57L-66 -65L-55 -123Q-54 -132 -43 -132H49Q62 -132 63 -121L66 -68Q66 -58 74 -53L84 -47L96 110Q97 126 82 126Z"/>
+            <path id="passenger" d="M-83 126Q-96 126 -96 112L-86 -62L-72 -119Q-70 -130 -57 -130H65Q78 -130 78 -118L85 -58L97 109Q98 126 82 126Z"/>
+            <path id="trunk" d="M-176 103Q-193 103 -193 86V40H-157V-61H-178V-94Q-178 -108 -160 -108H160Q178 -108 178 -94V-61H157V40H193V86Q193 103 176 103Z"/>
+            <g id="emblem">
+                <rect x="-33" y="-10" width="66" height="21" rx="5" fill="#0a0e16" stroke="#bdc3ca" stroke-width="1.6"/>
+                <text text-anchor="middle" y="4" fill="#f5f7ff" font-size="10" font-weight="bold" letter-spacing="1.6">LOGO</text>
+            </g>
+            <g id="clip"><circle r="8" fill="#15171b" stroke="#6a6b6c"/><circle r="4" fill="#050608" stroke="#444"/></g>
+            <clipPath id="padCrop"><path d="M4 68L197 20L290 93L58 214Z"/></clipPath>
         </defs>
-        <g id="sample" transform="translate(245 154) rotate(-14) skewX(-12) scale(1.23 1)">
-            <use href="#shape" fill="url(#cells)" stroke="var(--trim)" stroke-width="10" stroke-linejoin="round"/>
-            <use href="#shape" fill="url(#shine)" stroke="#fff7" stroke-dasharray="2 3"/>
-            <g id="pad"><rect x="-66" y="2" width="124" height="59" rx="7" fill="url(#ribs)" stroke="#cbd0d7" stroke-width="5"/></g>
-            <g id="badge"><rect x="-39" y="78" width="78" height="23" rx="5" fill="#121621" stroke="#ccc"/><text x="0" y="94" fill="white" text-anchor="middle" font-size="12">LOGO</text></g>
+        <g id="front" transform="translate(240 157) skewX(-4)">
+            <g transform="translate(-113 0)" style="isolation:isolate">
+            <use href="#driver" transform="translate(0 4)" stroke="#060b14" stroke-width="11"/>
+            <use href="#driver" fill="var(--mat)" stroke="var(--trim)" stroke-width="11"/>
+            <use href="#driver" fill="url(#cells)" stroke="url(#weave)" stroke-width="10" style="mix-blend-mode:multiply"/>
+            <use href="#driver" fill="url(#light)" stroke="#0005" stroke-width="2"/>
+            <use href="#driver" fill="none" stroke="#fff9" stroke-dasharray="2.8 1.8" stroke-width=".85"/>
+                <g id="pad" transform="translate(-74 -25) scale(.50 .42) skewX(-4) rotate(21 150 112)">
+                    <image href="materials/heel.jpg" width="300" height="225" clip-path="url(#padCrop)"/>
+                </g>
+                <use href="#clip" x="-68" y="99"/><use href="#clip" x="64" y="99"/>
+                <use id="leftBadge" href="#emblem" y="92"/>
+            </g>
+            <g transform="translate(113 0)" style="isolation:isolate">
+            <use href="#passenger" transform="translate(0 4)" stroke="#060b14" stroke-width="11"/>
+            <use href="#passenger" fill="var(--mat)" stroke="var(--trim)" stroke-width="11"/>
+            <use href="#passenger" fill="url(#cells)" stroke="url(#weave)" stroke-width="10" style="mix-blend-mode:multiply"/>
+            <use href="#passenger" fill="url(#light)" stroke="#0005" stroke-width="2"/>
+            <use href="#passenger" fill="none" stroke="#fff9" stroke-dasharray="2.8 1.8" stroke-width=".85"/>
+                <use href="#clip" x="-64" y="99"/><use href="#clip" x="64" y="99"/>
+                <use id="rightBadge" href="#emblem" y="92"/>
+            </g>
+        </g>
+        <g id="cargo" transform="translate(240 154) rotate(-6)" style="isolation:isolate">
+            <use href="#trunk" transform="translate(0 4)" stroke="#060b14" stroke-width="11"/>
+            <use href="#trunk" fill="var(--mat)" stroke="var(--trim)" stroke-width="11"/>
+            <use href="#trunk" fill="url(#cells)" stroke="url(#weave)" stroke-width="10" style="mix-blend-mode:multiply"/>
+            <use href="#trunk" fill="url(#light)" stroke="#0005" stroke-width="2"/>
+            <use href="#trunk" fill="none" stroke="#fff9" stroke-dasharray="2.8 1.8" stroke-width=".85"/>
         </g>
     </svg>
-    <small><span class="ge-text">ნიმუშია. ზუსტ ფორმასა და ფერების მარაგს შეკვეთისას დავაზუსტებთ.</span><span class="en-text">Illustration only. We’ll confirm the fit and available colours when you order.</span></small>
+    <small><span class="ge-text">ფორმა და ლოგო ნიმუშებია. ზუსტ ფორმასა და ფერების მარაგს შეკვეთისას დავაზუსტებთ.</span><span class="en-text">Shape and logo are illustrative. We’ll confirm the fit and available colours when you order.</span></small>
 </div>
 <form id="price-request">
     <h2><span class="ge-text">აირჩიე დიზაინი</span><span class="en-text">Choose your design</span></h2>
@@ -508,7 +547,13 @@
 <input type="radio" name="trim" value="#f6bd20" data-ka="ყვითელი" data-en="Yellow" aria-label="ყვითელი / Yellow" style="background:#f6bd20" >
 <input type="radio" name="trim" value="#197957" data-ka="მწვანე" data-en="Green" aria-label="მწვანე / Green" style="background:#197957" ></fieldset>
     <div class="extras">
-        <label><input type="checkbox" name="logo"> <span class="ge-text">მანქანის ლოგო</span><span class="en-text">Car logo</span></label>
+        <label class="logo-choice"><span class="ge-text">ლოგო</span><span class="en-text">Logo</span>
+            <select name="logo" aria-label="???? / Logo">
+                <option value="0" data-ka="გარეშე" data-en="None">გარეშე</option>
+                <option value="1" data-ka="1 · მძღოლის" data-en="1 · Driver">1 · მძღოლის</option>
+                <option value="2" data-ka="2 · ორივე წინა" data-en="2 · Both front mats">2 · ორივე წინა</option>
+            </select>
+        </label>
         <label><input type="checkbox" name="heel" checked> <span class="ge-text">საქუსლე</span><span class="en-text">Heel pad</span></label>
     </div>
     <div id="details">
@@ -863,21 +908,22 @@
 <script>
 const form = document.querySelector('#price-request');
 const controls = form.elements;
-const outline = document.querySelector('#shape');
-const cabinShape = outline.getAttribute('d');
-const trunkShape = 'M-176 103Q-193 103 -193 86V40H-157V-61H-178V-94Q-178 -108 -160 -108H160Q178 -108 178 -94V-61H157V40H193V86Q193 103 176 103Z';
+function showPart(id, visible) {
+    document.getElementById(id).style.display = visible ? '' : 'none';
+}
 function refreshDesign() {
     for (const key of ['mat','trim']) {
         const radio = form.querySelector('input[name="'+key+'"]:checked');
         document.querySelector('#'+key).textContent = radio.dataset[document.documentElement.lang];
         document.querySelector('#quote').style.setProperty('--'+key,radio.value);
     }
-    controls.heel.disabled = controls.kit.selectedIndex === 1;
-    document.querySelector('#pad').style.display = controls.heel.checked && !controls.heel.disabled ? '' : 'none';
-    document.querySelector('#badge').style.display = controls.logo.checked ? '' : 'none';
-    outline.setAttribute('d', controls.heel.disabled ? trunkShape : cabinShape);
-    document.querySelector('#sample').setAttribute('transform',controls.heel.disabled ?
-        'translate(240 154) rotate(-6)' : 'translate(245 154) rotate(-14) skewX(-12) scale(1.23 1)');
+    const front = controls.kit.selectedIndex !== 1;
+    controls.heel.disabled = controls.logo.disabled = !front;
+    showPart('front', front);
+    showPart('cargo', !front);
+    showPart('pad', front && controls.heel.checked);
+    showPart('leftBadge', front && Number(controls.logo.value) >= 1);
+    showPart('rightBadge', front && controls.logo.value === '2');
 }
 form.addEventListener('change',event => {
     if (['mat','trim'].includes(event.target.name)) chosen.hidden = true;
@@ -933,7 +979,9 @@ document.getElementById('price-request').addEventListener('submit',e=>{
  const kit=data.get('kit')
     + (en?' · Mat: ':' · ხალიჩა: ')+document.querySelector('#mat').textContent
     + (en?' · Edging: ':' · კანტი: ')+document.querySelector('#trim').textContent
-    + (en?' · Car logo: ':' · მანქანის ლოგო: ')+yesNo(data.has('logo'))
+    + (controls.logo.disabled ? '' : (en?' · Car logos: ':' · ლოგო: ') +
+        (en ? ['None','1 (driver)','2 (one per front mat)'] :
+            ['გარეშე','1 (მძღოლის ხალიჩაზე)','2 (ორივე წინა ხალიჩაზე თითო)'])[controls.logo.value])
     + (controls.heel.disabled?'':(en?' · Heel pad: ':' · საქუსლე: ')+yesNo(data.has('heel')));
  const message=(en?'Hi, please quote EVA mats for ':'გამარჯობა, მაინტერესებს EVA ხალიჩების ფასი. ')+car+', '+data.get('year')+' · '+kit
     + (chosen.hidden ? '' : (en ? ' · Design: ' : ' · დიზაინი: ') + chosen.querySelector('img').src);
