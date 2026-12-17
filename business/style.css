@@ -1,0 +1,29 @@
+﻿*{box-sizing:border-box}
+html[lang=ka] span[lang=en],html[lang=en] span[lang=ka]{display:none}
+body{margin:0;background:#f1f5fb;color:#122441;font:16px/1.55 "Noto Sans Georgian",Arial,sans-serif}
+nav,header,main{padding-inline:max(5%,(100% - 1160px)/2)}
+nav,nav a{display:flex;align-items:center;gap:10px}
+nav{background:#16191f;justify-content:space-between;height:74px}
+nav img{width:58px}nav a{color:white;font-weight:900;letter-spacing:2px}
+a{text-decoration:none;color:#18429c;font-weight:700}
+button,.cta{cursor:pointer;border:0;border-radius:24px;font:inherit;font-weight:700;padding:9px 19px}
+header{color:white;background:linear-gradient(115deg,#09172e,#1a4299);padding-block:48px 80px}
+small{color:#ffdd24;font-weight:bold;letter-spacing:1px}
+h1{font-size:clamp(25px,3.4vw,46px);line-height:1.28;max-width:920px;margin:18px 0 28px}
+.cta{display:inline-block;text-align:center;background:#ffdc19;color:#0d1c37;padding:14px 22px}
+.cta:hover{background:#ffe965}
+.products,section,form{display:grid;gap:20px}
+.products{grid-template-columns:repeat(3,1fr);margin-top:-36px}
+article{background:white;display:flex;flex-direction:column;border-radius:17px;overflow:hidden;box-shadow:0 7px 20px #1224410c}
+article img,.placeholder{height:220px;width:100%;object-fit:cover;object-position:center 72%}
+.placeholder{display:grid;place-items:center;background:repeating-linear-gradient(135deg,#e3eaf5 0 12px,#e7eef8 12px 24px);text-align:center;font-size:14px}
+article h2,article a{margin:18px 22px}article a{margin-top:auto;padding:10px 0}
+ul{margin:0 20px 20px;padding-left:22px}li{margin-bottom:10px}li::marker{color:#2459b6}
+section{margin:42px 0;background:#0e244b;border-radius:20px;color:white;padding:4%;grid-template-columns:2fr 3fr;gap:6%;scroll-margin-top:12px}
+h2{line-height:1.35;margin:0}h3{color:#ffdc19;margin:24px 0 6px}
+form{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;min-width:0}
+label{font-size:14px}label:nth-child(-n+2),form button,#review{grid-column:1/-1}
+input,select,textarea{display:block;width:100%;border:0;border-radius:9px;padding:11px;margin-top:6px;font:16px/1.4 Arial;background:white}
+pre{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:880px){.products,section{grid-template-columns:1fr;gap:20px}section{padding:22px}header{padding-block:30px 64px}article img,.placeholder{height:clamp(175px,55vw,320px)}}
+@media(max-width:530px){form{grid-template-columns:1fr}.cta{font-size:14px;padding:13px}h2{font-size:21px}}

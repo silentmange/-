@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ka"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>მოარგე • კაბინეტი</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px/1.6 "Segoe UI",Arial,sans-serif;color:#142640;background:#f3f6fa}header{background:#0a1931;color:white}
+main,header div{width:min(1110px,92%);margin:auto}header div,.row,.line{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header div{height:74px}b{letter-spacing:2px;color:#ffda20}button,select,input{border:1px solid #dce3ed;border-radius:10px;font:inherit;padding:10px;background:white;color:inherit;max-width:100%}button,select{cursor:pointer}
+button:hover{border-color:#2b63cf}header button{background:#192e4c;border-color:#314762}h1{font-size:26px}h2{font-size:18px;margin:0 0 16px}
+.row{margin:24px 0}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+article,section{border:1px solid #e1e7f0;border-radius:18px;padding:22px;background:white}
+article:first-child{background:#142f61;color:white}strong{display:block;font-size:clamp(18px,2vw,27px);margin:7px 0;font-variant-numeric:tabular-nums}
+small,p{color:#5d6c80}article:first-child small{color:#d2e3ff}.lower{display:grid;grid-template-columns:1.25fr 1fr;margin-top:16px;gap:16px}
+.line{padding:9px 0;border-bottom:1px solid #eef1f6}.line:last-child{border:none}meter{width:100%;height:12px;display:block;accent-color:#2563eb}meter::-webkit-meter-optimum-value{background:#3266bf}
+#login{max-width:470px;margin:12vh auto;text-align:center;padding:38px}#login a{display:inline-block;text-decoration:none;background:#ffdc24;color:#112244;font-weight:bold;padding:13px 24px;border-radius:12px}
+#days{max-height:340px;overflow:auto}#status{margin:16px 0}#notice{color:#855312}
+@media(max-width:800px){.grid{grid-template-columns:1fr 1fr;gap:9px}.lower{grid-template-columns:1fr}article,section{padding:14px}h1{font-size:21px;margin:0}.line{font-size:13px}article{font-size:13px}strong{overflow-wrap:anywhere}}
+</style>
+<header><div><span><b>MOARGE</b>　 /　 კაბინეტი</span><button id="exit" hidden>გასვლა</button></div></header>
+<main>
+<section id="login" hidden><h1>პირადი კაბინეტი</h1><p>შეკვეთები და ფინანსები</p><a href="/api/cabinet?action=login">Google-ით შესვლა</a></section>
+<p role="status" id="status">იტვირთება…</p>
+<div id="view" hidden>
+<div class="row"><h1>მიმოხილვა</h1><div><input aria-label="თვე" id="month" type="month" min="2026-01" max="2026-12"> <select aria-label="პერიოდი" id="period"><option value="">მთელი თვე</option></select> <button id="refresh">განახლება</button></div></div>
+<div class="grid">
+<article>შეკვეთები<strong id="count"></strong><small id="branches"></small></article>
+<article>შემოსვლა<strong id="income"></strong><small>ფულადი ნაკადი</small></article>
+<article>გასვლა<strong id="expense"></strong><small>ფულადი ნაკადი</small></article>
+<article>სხვაობა<strong id="net"></strong><small>შემოსვლა − გასვლა</small></article>
+</div>
+<div class="lower"><section><h2>შეკვეთები დღეების მიხედვით</h2><div class="line"><small>თარიღი</small><small>რაოდენობა · თანხა</small></div><div id="days"></div><div class="line">ჯამური თანხა <strong id="orders"></strong></div></section>
+<section><h2>გასვლა კატეგორიების მიხედვით</h2><div id="costs"></div></section></div>
+<div class="line">მიმდინარე ნაშთი · Moarge Main<strong id="balance"></strong></div>
+<p id="notice"></p>
+<details><summary>როგორ ითვლება მონაცემები?</summary><p>GB და G2 ფურცლებზე თითო ტიპიანი ჩანაწერი დადებითი თანხით ერთ შეკვეთად ითვლება. შეკვეთების ღირებულება შემოსვლას არ ემატება. ფულადი ნაკადი ითვლება Moarge Main-ის Sum სვეტით. ცარიელი ჯამის შემთხვევაში იკრიბება Cash, Card, სალარო და G2. ვალი ცალკეა. ნაშთი ყოველთვის მიმდინარეა.</p></details>
+</div></main>
+<script src="/cabinet/panel.js"></script></html>
