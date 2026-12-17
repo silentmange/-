@@ -384,7 +384,8 @@
             .contact-item { overflow-wrap: anywhere; }
             .lang-btn { margin-top: 20px; padding: 10px 30px; font-size: 16px; }
         }
-    </style>
+        .corp-chinese-link{display:table;margin:12px 0 0;color:#fff;text-decoration:underline;text-underline-offset:3px;line-height:1.4;min-height:32px}
+</style>
 <style>
         .social-section {
             padding: 60px 20px;
@@ -873,6 +874,7 @@ nav{background:#0a1528;box-shadow:0 1px 0 #ffffff18}
         <h3><span class="ge-text">ავტოცენტრებისა და ავტოპარკებისთვის</span><span class="en-text">For dealerships and fleets</span></h3>
         <p><span class="ge-text">შეადარეთ სამი მასალა და მოითხოვეთ ნიმუში ან ფასი ავტოპარკისთვის.</span><span class="en-text">Compare three materials and request a sample or a fleet quote.</span></p>
         <a id="catalogLink" href="/business" class="btn-primary"><span class="ge-text">კატალოგის ნახვა</span><span class="en-text">View catalogue</span> →</a>
+        <a class="corp-chinese-link" href="/business#chinese-cars"><span class="ge-text">ჩინური ავტომობილებისთვის</span><span class="en-text">For Chinese vehicles</span> →</a>
     </div>
 </section>
 
@@ -1138,6 +1140,7 @@ document.getElementById('price-request').addEventListener('submit',e=>{
         evaCard.setAttribute('href', english ? '/business?lang=en#eva' : '/eva');
         window.moargeMetrics?.refreshLinks();
         document.getElementById('catalogLink').href = document.getElementById('businessLink').href = document.body.classList.contains('en-mode') ? '/business?lang=en' : '/business';
+        document.querySelector('.corp-chinese-link').href = english ? '/business?lang=en#chinese-cars' : '/business#chinese-cars';
         
         document.querySelectorAll('[data-catalog]').forEach(link => {
             const url = new URL(link.href);

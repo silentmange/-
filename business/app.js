@@ -1,9 +1,10 @@
 const form=document.querySelector('form')
 const review=document.querySelector('#review')
 let en=new URLSearchParams(location.search).get('lang')==='en'
+const businessTitleKa=document.title
 function translate(){
   document.documentElement.lang=en?'en':'ka'
-  document.title=en?'MOARGE | Business catalogue':'MOARGE | კორპორატიული კატალოგი'
+  document.title=en?'Car mats for dealerships and fleets | MOARGE':businessTitleKa
   document.querySelector('#lang').textContent=en?'GE':'EN'
   document.querySelector('#home').href=en?'/?lang=en':'/'
   document.querySelector('#back').href=document.querySelector('#home').href

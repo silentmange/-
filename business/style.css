@@ -109,3 +109,6 @@ body:has(dialog[open]){overflow:hidden}
   .products .placeholder{height:225px}
   article>.viewer{height:clamp(238px,75vw,415px)}
 }
+#chinese-cars{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;padding:clamp(20px,4vw,45px)}
+#chinese-cars h3{margin:0;font-size:clamp(17px,2.6vw,22px)} #chinese-cars p{margin:10px 0 16px;overflow-wrap:anywhere}
+@media(max-width:720px){#chinese-cars{grid-template-columns:minmax(0,1fr);gap:12px}}
