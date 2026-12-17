@@ -477,6 +477,25 @@ nav{background:#0a1528;box-shadow:0 1px 0 #ffffff18}
   .range-eva::before{background:linear-gradient(90deg,#1b1015fa 15%,#1b101560)}
   .range-actions a{flex:1 1 100%;padding:10px 14px}
 }
+
+.eva-compare{--eva-split:50%;padding:0;scroll-margin-top:105px;width:min(920px,calc(100% - 36px));margin:24px auto 36px;color:#142b56}
+.eva-compare[hidden]{display:none}
+.eva-compare__head{display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:6px 24px;margin-bottom:12px}
+.eva-compare__head h2{margin:0;font-size:clamp(21px,3vw,32px);line-height:1.2;font-weight:900}
+.eva-compare__hint,.eva-compare__note{font-size:13px;margin:0;color:#44516b}
+.eva-compare__note{margin:8px 0 0}
+.eva-compare__stage{position:relative;isolation:isolate;overflow:hidden;border-radius:20px;aspect-ratio:3/2;background:#202638}
+.eva-compare__image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 67%;user-select:none;pointer-events:none}
+.eva-compare__before{clip-path:inset(0 calc(100% - var(--eva-split)) 0 0)}
+.eva-compare__tag{position:absolute;top:14px;border-radius:50px;background:#111827;color:white;padding:6px 11px;font-size:12px;font-weight:800;pointer-events:none}
+.eva-compare__tag--before{left:14px}.eva-compare__tag--after{right:14px}
+.eva-compare__line{position:absolute;top:0;bottom:0;left:clamp(2px,var(--eva-split),calc(100% - 2px));width:3px;background:white;transform:translateX(-50%);pointer-events:none}
+.eva-compare__handle{position:absolute;top:50%;left:clamp(23px,var(--eva-split),calc(100% - 23px));transform:translate(-50%,-50%);display:grid;place-items:center;width:44px;height:44px;border:2px solid white;background:#f5d800;color:#142b56;border-radius:50%;font:bold 24px/1 system-ui;pointer-events:none;box-shadow:0 1px 12px #0007}
+.eva-compare__range{position:absolute;inset:0;width:100%;height:100%;margin:0 !important;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.eva-compare__stage:focus-within{outline:3px solid #4169c8;outline-offset:4px}
+@media(max-width:600px){.eva-compare{margin:18px auto 28px}.eva-compare__stage{aspect-ratio:1/1;border-radius:15px}.eva-compare__tag{top:10px}.eva-compare__tag--before{left:10px}.eva-compare__tag--after{right:10px}}
+
+.eva-compare__note a{color:#1e3a8a;text-decoration:underline;text-underline-offset:3px}
 </style></head>
 <body>
 
@@ -516,6 +535,22 @@ nav{background:#0a1528;box-shadow:0 1px 0 #ffffff18}
   </div>
 </section>
 
+
+<section class="eva-compare" id="eva-comparison" data-before="works/eva-reference-before.jpg" data-after="works/eva-reference-after.jpg" aria-labelledby="eva-comparison-title" hidden>
+  <div class="eva-compare__head">
+    <h2 id="eva-comparison-title"><span class="ge-text">სალონი EVA-მდე და შემდეგ</span><span class="en-text">Your cabin, before and after EVA</span></h2>
+    <p id="eva-comparison-help" class="eva-compare__hint"><span class="ge-text">გადააცურე ხაზი შედარებისთვის</span><span class="en-text">Drag the divider to compare</span></p>
+  </div>
+  <div class="eva-compare__stage">
+    <img class="eva-compare__image eva-compare__after" alt="" draggable="false">
+    <img class="eva-compare__image eva-compare__before" alt="" draggable="false">
+    <span class="eva-compare__tag eva-compare__tag--before" aria-hidden="true"><span class="ge-text">EVA-მდე</span><span class="en-text">Before EVA</span></span>
+    <span class="eva-compare__tag eva-compare__tag--after" aria-hidden="true"><span class="ge-text">EVA-ს შემდეგ</span><span class="en-text">After EVA</span></span>
+    <span class="eva-compare__line" aria-hidden="true"></span><span class="eva-compare__handle" aria-hidden="true">↔</span>
+    <input class="eva-compare__range" type="range" min="0" max="100" value="50" aria-labelledby="eva-comparison-title" aria-describedby="eva-comparison-help">
+  </div>
+  <p class="eva-compare__note"><span class="ge-text">შედარების ფოტოები:</span><span class="en-text">Comparison photos:</span> <a href="https://www.evamats.eu/" rel="noopener">OMEVO</a></p>
+</section>
 <section id="quote">
 <div class="studio">
     <strong>MOARGE &nbsp; / &nbsp; EVA</strong>
@@ -1069,5 +1104,59 @@ document.getElementById('price-request').addEventListener('submit',e=>{
     if (new URLSearchParams(location.search).get('lang') === 'en') langBtn.click();
 </script>
 
+<script>
+(() => {
+  const block = document.getElementById('eva-comparison');
+  if (!block) return;
+  if (!block.dataset.before || !block.dataset.after) return;
+  const before = block.querySelector('.eva-compare__before');
+  const after = block.querySelector('.eva-compare__after');
+  const stage = block.querySelector('.eva-compare__stage');
+  const slider = block.querySelector('input');
+  const update = () => block.style.setProperty('--eva-split', slider.value + '%');
+  slider.addEventListener('input', update);
+  let active = null;
+  let start = null;
+  const fromPoint = (event) => {
+    const rect = stage.getBoundingClientRect();
+    slider.value = Math.round(100 * (event.clientX - rect.left) / rect.width);
+    update();
+  };
+  // Preserve vertical page scrolling on touch; only horizontal movement adjusts the split.
+  slider.addEventListener('pointerdown', (event) => {
+    if (active !== null || event.button !== 0) return;
+    event.preventDefault();
+    slider.focus({preventScroll:true});
+    active = event.pointerId;
+    start = [event.clientX, event.clientY];
+    slider.setPointerCapture(active);
+    if (event.pointerType !== 'touch') fromPoint(event);
+  });
+  slider.addEventListener('pointermove', (event) => {
+    if (active !== event.pointerId) return;
+    if (event.pointerType !== 'touch' || Math.abs(event.clientX - start[0]) > Math.abs(event.clientY - start[1])) fromPoint(event);
+  });
+  slider.addEventListener('pointerup', (event) => {
+    if (active !== event.pointerId) return;
+    if (event.pointerType !== 'touch' || Math.abs(event.clientY - start[1]) < 8 || Math.abs(event.clientX - start[0]) > Math.abs(event.clientY - start[1])) fromPoint(event);
+    active = null;
+  });
+  slider.addEventListener('lostpointercapture', () => { active = null; });
+  // Never show a misleading or broken comparison if one of the matching photographs is missing.
+  const load = (img, src) => new Promise((resolve, reject) => {
+    img.onload = resolve;
+    img.onerror = reject;
+    img.src = src;
+  });
+  Promise.all([
+    load(before, block.dataset.before),
+    load(after, block.dataset.after)
+  ]).then(() => {
+    if (Math.abs(before.naturalWidth / before.naturalHeight - after.naturalWidth / after.naturalHeight) > 0.01) return;
+    update();
+    block.hidden = false;
+  }).catch(() => {});
+})();
+</script>
 </body>
 </html>
