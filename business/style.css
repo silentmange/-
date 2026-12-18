@@ -15,8 +15,7 @@ h1{font-size:clamp(25px,3.4vw,46px);line-height:1.28;max-width:920px;margin:18px
 .products,section,form{display:grid;gap:20px}
 .products{grid-template-columns:repeat(3,1fr);margin-top:-36px}
 article{background:white;display:flex;flex-direction:column;border-radius:17px;overflow:hidden;box-shadow:0 7px 20px #1224410c}
-article img,.placeholder{height:220px;width:100%;object-fit:cover;object-position:center 72%}
-.placeholder{display:grid;place-items:center;background:repeating-linear-gradient(135deg,#e3eaf5 0 12px,#e7eef8 12px 24px);text-align:center;font-size:14px}
+article img{height:220px;width:100%;object-fit:cover;object-position:center 72%}
 article h2,article a{margin:18px 22px}article a{margin-top:auto;padding:10px 0}
 ul{margin:0 20px 20px;padding-left:22px}li{margin-bottom:10px}li::marker{color:#2459b6}
 section{margin:42px 0;background:#0e244b;border-radius:20px;color:white;padding:4%;grid-template-columns:2fr 3fr;gap:6%;scroll-margin-top:12px}
@@ -25,7 +24,7 @@ form{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;min-width:0}
 label{font-size:14px}label:nth-child(-n+2),form button,#review{grid-column:1/-1}
 input,select,textarea{display:block;width:100%;border:0;border-radius:9px;padding:11px;margin-top:6px;font:16px/1.4 Arial;background:white}
 pre{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere}
-@media(max-width:880px){.products,section{grid-template-columns:1fr;gap:20px}section{padding:22px}header{padding-block:30px 64px}article img,.placeholder{height:clamp(175px,55vw,320px)}}
+@media(max-width:880px){.products,section{grid-template-columns:1fr;gap:20px}section{padding:22px}header{padding-block:30px 64px}article img{height:clamp(175px,55vw,320px)}}
 @media(max-width:530px){form{grid-template-columns:1fr}.cta{font-size:14px;padding:13px}h2{font-size:21px}}
 
 nav{background:#0a1528;border-bottom:1px solid #ffffff20}
@@ -44,9 +43,7 @@ article{scroll-margin-top:14px;border:1px solid #dfe6ef}
 article:target{border-color:#275abe}
 article h2{font-size:clamp(18px,1.55vw,23px);display:flex;align-items:center;gap:12px}
 article small{font-size:13px;color:#577194;border-right:1px solid #cbd6e6;padding-right:10px}
-article img,.placeholder{width:calc(100% - 32px);margin:0 16px 8px;border-radius:10px}
-.placeholder{background:linear-gradient(125deg,#142743,#284571);color:#e7efff;align-content:center;gap:14px;padding:8px}
-#rubber .placeholder:before{content:'RUBBER';font:900 30px Arial;letter-spacing:3px}
+article img{width:calc(100% - 32px);margin:0 16px 8px;border-radius:10px}
 ul{list-style:none;padding:0;margin:0 20px 18px}
 li{padding:13px 0;margin:0;font-size:15px}
 li+li{border-top:1px solid #e4eaf2}
@@ -89,6 +86,8 @@ article>a:hover{background:var(--accent);color:white}
 .viewer output{bottom:10px;left:50%;transform:translateX(-50%);border-radius:20px;padding:4px 12px;font:600 13px/1.5 Arial}
 .thumbs{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin:10px 16px}
 #classic .thumbs{grid-template-columns:repeat(4,minmax(0,1fr))}
+#rubber .thumbs{grid-template-columns:repeat(3,minmax(0,1fr))}
+#rubber > .viewer img{object-position:center 47%}
 #classic > .viewer img{object-position:center 52%}
 .thumbs button{height:45px;border-radius:7px;overflow:hidden;min-width:0}
 .thumbs button[aria-pressed=true]{outline:3px solid var(--accent);outline-offset:1px}
@@ -97,13 +96,7 @@ dialog::backdrop{background:#020916ed}
 dialog .viewer{width:min(92vw,900px);height:86vh;height:86dvh;margin:0}
 dialog .viewer img{object-fit:contain;object-position:center}
 body:has(dialog[open]){overflow:hidden}
-.products .placeholder{isolation:isolate;position:relative;height:287px;margin-bottom:10px;color:#fff;gap:22px;text-shadow:0 1px 6px #0008;font-size:13px}
-.motif{position:absolute;inset:0;z-index:-1;pointer-events:none}
-#rubber .placeholder{background:linear-gradient(140deg,#143e40,#0b2025 52%,#1a4c46)}
-#rubber .placeholder:before{font:900 35px Arial;letter-spacing:4px;color:#b0f0d9}
-#rubber .motif{background:repeating-linear-gradient(124deg,#90ffdf30 0 2px,#041a1f70 3px 10px,transparent 11px 17px);mask-image:linear-gradient(30deg,black 0%,transparent 38% 62%,black)}
 @media(max-width:880px){
-  .products .placeholder{height:225px}
   article>.viewer{height:clamp(238px,75vw,415px)}
 }
 #chinese-cars{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;padding:clamp(20px,4vw,45px)}

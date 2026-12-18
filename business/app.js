@@ -61,7 +61,7 @@ function setupGallery(product,photos){
     const button=document.createElement('button')
     const image=new Image()
     image.loading='lazy'
-    image.src=product.id==='classic'?src.replace(/\.webp$/,'-thumb.webp'):src
+    image.src=src.endsWith('.webp')?src.replace(/\.webp$/,'-thumb.webp'):src
     button.append(image)
     button.onclick=()=>displayPhoto(i)
     thumbs.append(button)
@@ -108,4 +108,9 @@ setupGallery(document.querySelector('#classic'),[
   ['/business/classic-surface.webp','Classic: ტექსტილის ზედაპირი, კანტი და BYD ლოგო','Classic: textile surface, edging and BYD badge'],
   ['/business/classic-layers.webp','Classic: მასალის ფენები ახლოდან','Classic: close-up of the material layers'],
   ['/business/classic-fastener.webp','Classic: შიპებიანი ძირი და სამაგრი ახლოდან','Classic: close-up of the studded backing and fastener']
+])
+setupGallery(document.querySelector('#rubber'),[
+  ['/business/rubber-backing.webp','Rubber: ფიჭისებრი ზედაპირი და შიპებიანი ძირი','Rubber: honeycomb surface and studded backing'],
+  ['/business/rubber-surface.webp','Rubber: ფიჭისებრი რელიეფი ახლოდან','Rubber: close-up of the honeycomb texture'],
+  ['/business/rubber-edge.webp','Rubber: ფიჭისებრი რელიეფი და მასალის კიდე','Rubber: honeycomb texture and material edge']
 ])
