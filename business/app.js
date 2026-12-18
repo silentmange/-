@@ -38,7 +38,63 @@ form.onsubmit=e=>{
   review.scrollIntoView({block:'nearest'})
 }
 
-const photos=[
+function setupGallery(product,photos){
+  const modal=product.querySelector('dialog')
+  const thumbs=product.querySelector('.thumbs')
+  const viewers=product.querySelectorAll('.viewer')
+  let current=0
+  function displayPhoto(index){
+    current=(index+photos.length)%photos.length
+    const [src,ka,english]=photos[current]
+    for(const viewer of viewers){
+      const image=viewer.querySelector('img')
+      if (!viewer.closest('dialog') || modal.open) image.src=src
+      image.alt=en?english:ka
+      viewer.querySelector('output').textContent=(current+1)+' / '+photos.length
+    }
+    Array.from(thumbs.children).forEach((button,i)=>{
+      button.setAttribute('aria-pressed',i===current)
+      button.firstChild.alt=photos[i][en?2:1]
+    })
+  }
+  photos.forEach(([src],i)=>{
+    const button=document.createElement('button')
+    const image=new Image()
+    image.loading='lazy'
+    image.src=product.id==='classic'?src.replace(/\.webp$/,'-thumb.webp'):src
+    button.append(image)
+    button.onclick=()=>displayPhoto(i)
+    thumbs.append(button)
+  })
+  for(const viewer of viewers){
+    viewer.querySelector('.prev').onclick=()=>displayPhoto(current-1)
+    viewer.querySelector('.next').onclick=()=>displayPhoto(current+1)
+    let x,y
+    viewer.addEventListener('touchstart',e=>{
+      x=e.touches[0].clientX
+      y=e.touches[0].clientY
+    },{passive:true})
+    viewer.addEventListener('touchend',e=>{
+      const dx=e.changedTouches[0].clientX-x
+      if(Math.abs(dx)>45 && Math.abs(dx)>Math.abs(e.changedTouches[0].clientY-y)){
+        if(e.cancelable)e.preventDefault()
+        displayPhoto(current+(dx<0?1:-1))
+      }
+    },{passive:false})
+  }
+  product.querySelector('.zoom').onclick=()=>{modal.showModal();displayPhoto(current)}
+  modal.querySelector('.close').onclick=()=>modal.close()
+  modal.onclick=e=>{if(e.target===modal)modal.close()}
+  product.onkeydown=e=>{
+    if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+      e.preventDefault()
+      displayPhoto(current+(e.key==='ArrowRight'?1:-1))
+    }
+  }
+  document.querySelector('#lang').addEventListener('click',()=>displayPhoto(current))
+  displayPhoto(0)
+}
+setupGallery(document.querySelector('#eva'),[
   ['/business/eva.jpg','წითელი EVA','Red EVA'],
   ['/business/light.jpg','ღია EVA','Light EVA'],
   ['/works/7.jpg','BMW F30','BMW F30'],
@@ -46,56 +102,10 @@ const photos=[
   ['/works/6.jpg','Lexus CT 200','Lexus CT 200'],
   ['/works/15.jpg','Volkswagen Passat','Volkswagen Passat']
 ]
-const modal=document.querySelector('#eva dialog')
-const thumbs=document.querySelector('.thumbs')
-const viewers=document.querySelectorAll('.viewer')
-let current=0
-function displayPhoto(index){
-  current=(index+photos.length)%photos.length
-  const [src,ka,english]=photos[current]
-  for(const viewer of viewers){
-    const image=viewer.querySelector('img')
-    image.src=src
-    image.alt=en?english:ka
-    viewer.querySelector('output').textContent=(current+1)+' / '+photos.length
-  }
-  Array.from(thumbs.children).forEach((button,i)=>{
-    button.setAttribute('aria-pressed',i===current)
-    button.firstChild.alt=photos[i][en?2:1]
-  })
-}
-photos.forEach(([src],i)=>{
-  const button=document.createElement('button')
-  const image=new Image()
-  image.src=src
-  button.append(image)
-  button.onclick=()=>displayPhoto(i)
-  thumbs.append(button)
-})
-for(const viewer of viewers){
-  viewer.querySelector('.prev').onclick=()=>displayPhoto(current-1)
-  viewer.querySelector('.next').onclick=()=>displayPhoto(current+1)
-  let x,y
-  viewer.addEventListener('touchstart',e=>{
-    x=e.touches[0].clientX
-    y=e.touches[0].clientY
-  },{passive:true})
-  viewer.addEventListener('touchend',e=>{
-    const dx=e.changedTouches[0].clientX-x
-    if(Math.abs(dx)>45 && Math.abs(dx)>Math.abs(e.changedTouches[0].clientY-y)){
-      if(e.cancelable)e.preventDefault()
-      displayPhoto(current+(dx<0?1:-1))
-    }
-  },{passive:false})
-}
-document.querySelector('.zoom').onclick=()=>modal.showModal()
-modal.querySelector('.close').onclick=()=>modal.close()
-modal.onclick=e=>{if(e.target===modal)modal.close()}
-document.querySelector('#eva').onkeydown=e=>{
-  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
-    e.preventDefault()
-    displayPhoto(current+(e.key==='ArrowRight'?1:-1))
-  }
-}
-document.querySelector('#lang').addEventListener('click',()=>displayPhoto(current))
-displayPhoto(0)
+)
+setupGallery(document.querySelector('#classic'),[
+  ['/business/classic-finish.webp','Classic: ქსოვილი, შიპებიანი ძირი და სამაგრი','Classic: textile, studded backing and fastener'],
+  ['/business/classic-surface.webp','Classic: ტექსტილის ზედაპირი, კანტი და BYD ლოგო','Classic: textile surface, edging and BYD badge'],
+  ['/business/classic-layers.webp','Classic: მასალის ფენები ახლოდან','Classic: close-up of the material layers'],
+  ['/business/classic-fastener.webp','Classic: შიპებიანი ძირი და სამაგრი ახლოდან','Classic: close-up of the studded backing and fastener']
+])
