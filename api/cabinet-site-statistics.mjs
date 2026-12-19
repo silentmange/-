@@ -1,6 +1,6 @@
 import { createHmac, timingSafeEqual } from 'node:crypto';
 
-const ORIGIN = 'https://orders.moarge.ge';
+const ORIGINS = ['https://orders.moarge.ge','https://moarge-orders-preview.upliftingvole129.chatgpt.site','https://moarge.ge','https://www.moarge.ge'];
 const ACCOUNT = '6ce78d8fc6fa67f01eb2a0899189ed6f';
 const SITE = 'c65c308a1424468cbfa54cc1b781eae8';
 const periods = new Set(['1','7','30']);
@@ -24,8 +24,8 @@ export default async function handler(req,res) {
  res.setHeader('Vary','Origin');
  res.setHeader('X-Content-Type-Options','nosniff');
  res.setHeader('X-Robots-Tag','noindex, nofollow');
- if (req.headers.origin !== ORIGIN) return res.status(403).json({error:'not_authorized'});
- res.setHeader('Access-Control-Allow-Origin',ORIGIN);
+ if (!ORIGINS.includes(req.headers.origin)) return res.status(403).json({error:'not_authorized'});
+ res.setHeader('Access-Control-Allow-Origin',req.headers.origin);
  res.setHeader('Access-Control-Allow-Methods','GET, OPTIONS');
  res.setHeader('Access-Control-Allow-Headers','Authorization');
  if (req.method === 'OPTIONS') return res.status(204).end();

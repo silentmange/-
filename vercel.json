@@ -6,6 +6,16 @@
   },
   "routes": [
     {
+      "src": "/admin-connection",
+      "dest": "/admin-connection.html",
+      "headers": {
+        "Cache-Control": "private, no-store",
+        "X-Robots-Tag": "noindex, nofollow",
+        "Referrer-Policy": "no-referrer",
+        "Content-Security-Policy": "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; frame-src https://moarge-orders-preview.upliftingvole129.chatgpt.site; frame-ancestors 'none'; base-uri 'none'; form-action 'none'"
+      }
+    },
+    {
       "src": "/(?:admin|cabinet)(?:/.*)?",
       "status": 307,
       "headers": {

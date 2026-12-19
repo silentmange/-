@@ -3,8 +3,8 @@ export default async function handler(req,res){
  res.setHeader('Cache-Control','private, no-store')
  res.setHeader('Vary','Origin')
  res.setHeader('X-Content-Type-Options','nosniff')
- if(req.headers.origin!=='https://orders.moarge.ge')return res.status(403).end()
- res.setHeader('Access-Control-Allow-Origin','https://orders.moarge.ge')
+ if(!['https://orders.moarge.ge','https://moarge-orders-preview.upliftingvole129.chatgpt.site','https://moarge.ge','https://www.moarge.ge'].includes(req.headers.origin))return res.status(403).end()
+ res.setHeader('Access-Control-Allow-Origin',req.headers.origin)
  res.setHeader('Access-Control-Allow-Headers','Content-Type')
  res.setHeader('Access-Control-Allow-Methods','POST, OPTIONS')
  if(req.method==='OPTIONS')return res.status(204).end()
@@ -18,4 +18,3 @@ export default async function handler(req,res){
   return res.status(400).end()
  }catch(e){return res.status(e.message==='conflict'?409:503).end()}
 }
-
