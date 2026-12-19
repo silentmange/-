@@ -15,7 +15,7 @@ test('mail grants independent of branch/finance, never available via another own
  assert.equal(mailIdentity(profile('cotne',{a:{space:true}}),pins),undefined)
  for(const [op,method] of [['','GET'],['state','GET'],['file','GET'],['send','POST'],['edit','POST'],['attach','POST'],['sync','POST']]){
   const res=mock()
-  await mailbox({method,body:{who:'alex'}},res,'mail-preview'+(op?'/'+op:''),{},{id:randomUUID()},{profile:async()=>Response.json(profile('other',{owner:true,a:{finance:2,users:true,gori:2}})),pins,store:{load(){throw Error('storage must not be touched')}}})
+  await mailbox({method,body:{who:'alex'}},res,'mail'+(op?'/'+op:''),{},{id:randomUUID()},{profile:async()=>Response.json(profile('other',{owner:true,a:{finance:2,users:true,gori:2}})),pins,store:{load(){throw Error('storage must not be touched')}}})
   assert.equal(res.code,403,op)
  }
 })
@@ -35,12 +35,12 @@ test('staff access check also protects files, private drafts and reuses live sta
  edit(s,'alex',{...action,on:true})
  assert.equal(allowed(s,'giorgi'),true)
  const res=mock()
- await mailbox({method:'GET'},res,'mail-preview/file',{},{id:f.id},{profile:async()=>new Response(null,{status:401}),pins})
+ await mailbox({method:'GET'},res,'mail/file',{},{id:f.id},{profile:async()=>new Response(null,{status:401}),pins})
  assert.equal(res.code,401)
 })
 test('failed provider call keeps immutable draft and retries reuse one exact idempotency key',async()=>{
  const s=emptyBox(),d=data()
- assert.throws(()=>edit(s,'alex',{...d,to:'outside@example.test'}))
+ assert.throws(()=>edit(s,'alex',{...d,to:'user@example.org\r\nBcc:other@example.test'}))
  edit(s,'alex',d)
  const x={id:d.id,rev:1},a=reserve(s,'alex',x),keys=new Set()
  await assert.rejects(deliver(a,async(path,payload,key)=>{keys.add(key);throw Error('network')}))
@@ -106,10 +106,9 @@ test('public email stays off, approved variant includes schema and contact links
 })
 test('receipt must be at the test recipient and match the same outgoing message',()=>{
  const p={id:randomUUID(),to:'customer@ianoantoi.resend.app',subject:'Re: demo',body:'hello',files:[],at:new Date().toISOString()}
- const proof={from:'pilot@auth.moarge.ge',to:[p.to],text:p.body,subject:p.subject,created_at:p.at}
+ const proof={from:'info@moarge.ge',to:[p.to],text:p.body,subject:p.subject,created_at:p.at}
  assert.equal(proofOfReceipt(p,proof),true)
  assert.equal(proofOfReceipt(p,{...proof,to:['outsider@example.test']}),false)
  assert.equal(proofOfReceipt(p,{...proof,headers:{'x-moarge-workflow':randomUUID()}}),false)
  assert.equal(proofOfReceipt(p,{...proof,text:'another message'}),false)
 })
-

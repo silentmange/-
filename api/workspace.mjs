@@ -1,4 +1,5 @@
-import {mailbox} from '../lib/mail-preview.mjs'
+import {webhook} from '../lib/mail-hook.mjs'
+import {mailbox,ingestEvent} from '../lib/mail-preview.mjs'
 import {teamPage} from '../lib/team-page.mjs'
 import {screen} from '../lib/login-view.mjs'
 import {emailLogin,finishInvitation,passwordLogin} from '../lib/admin-mail.mjs'
@@ -15,7 +16,7 @@ const valid=s=>typeof s==='string'&&/^[a-f0-9]{64}$/.test(s)
 const cookie=(name,value,seconds)=>name+'='+value+'; Path=/; Secure; HttpOnly; SameSite=Lax; Max-Age='+seconds
 const fail=(res,status,error)=>res.status(status).json({error})
 const go=(res,url)=>{res.setHeader('Location',url);res.status(303).end()}
-const pages=['mail-preview','team','home','orders','cashflow','templates','site-statistics','preview','published-view']
+const pages=['mail','mail-preview','team','home','orders','cashflow','templates','site-statistics','preview','published-view']
 const destination=path=>'/admin'+(path==='home'?'':'/'+path)
 function notice(res,status,message){
  res.setHeader('Content-Type','text/html; charset=utf-8')
@@ -78,6 +79,10 @@ export default async function handler(req,res){
  const {__work:route,...params}=req.query
  if(typeof route!=='string'||!/^([a-zA-Z0-9_-]+\/)*[a-zA-Z0-9_.-]+$/.test(route)||route.includes('..')||route.length>160)return fail(res,404,'missing')
  const get=req.method==='GET',path=route
+ if(path==='inbound'){
+  if(req.headers.origin||req.headers['sec-fetch-site'])return fail(res,403,'forbidden')
+  try{return await webhook(req,res,ingestEvent)}catch{return fail(res,503,'retry')}
+ }
  const headers=req.headers,jar=req.cookies||{}
  if(!get&&(headers.origin!==host||(headers['sec-fetch-site']&&headers['sec-fetch-site']!=='same-origin')))return fail(res,403,'forbidden')
  const query=new URLSearchParams()
@@ -108,7 +113,8 @@ export default async function handler(req,res){
    res.setHeader('Set-Cookie',[cookie(startCookie,'',0),cookie(sessionCookie,'',0),cookie('moarge_test_view','',0),cookie('__Host-moa_mail','',0)])
    return res.status(200).json({ok:true})
   }
-  if(path==='mail-preview'||path.startsWith('mail-preview/'))return await mailbox(req,res,path,auth,params,{screen,notice})
+  if(path==='mail-preview'&&get)return go(res,'/admin/mail')
+  if(path==='mail'||path.startsWith('mail/'))return await mailbox(req,res,path,auth,params,{screen,notice})
   if(get&&path==='team'){
    const who=await callPrivate({...auth,action:'request',path:'/studio/me',method:'GET'})
    if(who.status===401)return screen(res)
