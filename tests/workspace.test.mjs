@@ -49,7 +49,7 @@ test('Home Screen resources do not require account cookies or match private API 
  assert.equal(new RegExp('^'+asset.src+'$').test('/admin/orders'),false)
  assert.equal(new RegExp('^'+asset.src+'$').test('/admin/app.webmanifest'),true)
  const manifest=JSON.parse(readFileSync('admin-app/app.webmanifest'))
- assert.equal(manifest.name,'Moarge Admin')
+ assert.equal(manifest.name,'Moarge Workflow')
  assert.equal(manifest.short_name,manifest.name)
  assert.equal(manifest.icons[0].src,path)
  assert.equal(manifest.start_url,'/admin')

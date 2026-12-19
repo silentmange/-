@@ -6,7 +6,7 @@
   },
   "routes": [
     {
-      "src": "/admin/(moarge-admin-180[.]png|app[.]webmanifest)",
+      "src": "/admin/(moarge-admin-180[.]png|moarge-workflow-(?:192|512)[.]png|app[.]webmanifest)",
       "dest": "/admin-app/$1",
       "headers": {
         "Cache-Control": "public, max-age=3600",

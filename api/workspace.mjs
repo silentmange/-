@@ -1,3 +1,4 @@
+import {teamPage} from '../lib/team-page.mjs'
 import {screen} from '../lib/login-view.mjs'
 import {emailLogin,finishInvitation} from '../lib/admin-mail.mjs'
 import {randomBytes} from 'node:crypto'
@@ -13,12 +14,12 @@ const valid=s=>typeof s==='string'&&/^[a-f0-9]{64}$/.test(s)
 const cookie=(name,value,seconds)=>name+'='+value+'; Path=/; Secure; HttpOnly; SameSite=Lax; Max-Age='+seconds
 const fail=(res,status,error)=>res.status(status).json({error})
 const go=(res,url)=>{res.setHeader('Location',url);res.status(303).end()}
-const pages=['home','orders','cashflow','templates','site-statistics','preview','published-view']
+const pages=['team','home','orders','cashflow','templates','site-statistics','preview','published-view']
 const destination=path=>'/admin'+(path==='home'?'':'/'+path)
 function notice(res,status,message){
  res.setHeader('Content-Type','text/html; charset=utf-8')
  res.setHeader('Content-Security-Policy',"default-src 'none'; style-src 'unsafe-inline'; manifest-src 'self'; img-src 'self'; frame-ancestors 'none'; base-uri 'none'")
- res.status(status).end('<!doctype html><html lang="ka"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Moarge Admin</title><meta name="apple-mobile-web-app-title" content="Moarge Admin"><link rel="apple-touch-icon" sizes="180x180" href="/admin/moarge-admin-180.png"><link rel="manifest" href="/admin/app.webmanifest"><style>body{font:16px/1.7 system-ui;color:#152445;background:#eff4ff;display:grid;place-items:center;min-height:90vh}main{max-width:390px;padding:32px;background:#fff;border-radius:22px}h1{font-size:22px}a{background:#1954ed;color:white;display:inline-block;text-decoration:none;padding:12px 22px;border-radius:13px}</style><main><b>MOARGE</b><h1>მართვის პანელი</h1><p>'+message+'</p><a href="/admin">'+(status===403?'პანელზე დაბრუნება':'შესვლა')+'</a></main></html>')
+ res.status(status).end('<!doctype html><html lang="ka"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Moarge Workflow</title><meta name="apple-mobile-web-app-title" content="Moarge Workflow"><link rel="apple-touch-icon" sizes="180x180" href="/admin/moarge-admin-180.png"><link rel="manifest" href="/admin/app.webmanifest"><style>body{font:16px/1.7 system-ui;color:#152445;background:#eff4ff;display:grid;place-items:center;min-height:90vh}main{max-width:390px;padding:32px;background:#fff;border-radius:22px}h1{font-size:22px}a{background:#1954ed;color:white;display:inline-block;text-decoration:none;padding:12px 22px;border-radius:13px}</style><main><b>MOARGE</b><h1>მართვის პანელი</h1><p>'+message+'</p><a href="/admin">'+(status===403?'პანელზე დაბრუნება':'შესვლა')+'</a></main></html>')
 }
 function start(res,host,path,query){
  const verifier=nonce(),challenge=digest(verifier),until=Date.now()+600000
@@ -103,12 +104,19 @@ export default async function handler(req,res){
    res.setHeader('Set-Cookie',[cookie(startCookie,'',0),cookie(sessionCookie,'',0),cookie('moarge_test_view','',0),cookie('__Host-moa_mail','',0)])
    return res.status(200).json({ok:true})
   }
+  if(get&&path==='team'){
+   const who=await callPrivate({...auth,action:'request',path:'/studio/me',method:'GET'})
+   if(who.status===401)return screen(res)
+   if(!who.ok||!(await who.json()).a?.space)return notice(res,403,'გუნდის სივრცეზე წვდომა არ გაქვს.')
+   return teamPage(res)
+  }
   const part=path==='media-part'&&req.method==='POST',body=payload(req,part)
   if(!body)return fail(res,415,'invalid')
   if(body.length>3200000)return fail(res,413,'large')
   const job=part?{action:'part',file:params.file,mime:params.mime,index:Number(params.index),total:Number(params.total)}:
    {action:'request',path:(path==='home'?'/admin':'/'+path)+search,method:req.method}
   const reply=await callPrivate({...job,...auth},body)
+  if(path==='home'&&get&&reply.ok&&reply.headers.get('x-team-only')==='1')return go(res,'/admin/team')
   if(page&&[401,403].includes(reply.status)){
    await reply.body?.cancel()
    if(reply.status===401)return screen(res)
