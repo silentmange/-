@@ -5,15 +5,15 @@
   const copy = {
     ka: {
       heading: 'საახალწლოდ', deal: '15% ფასდაკლება', close: 'შეთავაზების დახურვა',
-      body: 'შენს მანქანაზე მორგებულ ხალიჩებზე. მოგვწერე მარკა, მოდელი და წელი.',
+      body: 'აქცია მოქმედებს მხოლოდ თბილისში. მოგვწერე მანქანის მარკა, მოდელი და წელი.',
       cta: 'მოგვწერე WhatsApp-ზე',
-      message: 'გამარჯობა, მაინტერესებს საახალწლო 15%-იანი შეთავაზება ხალიჩებზე.\nმარკა, მოდელი და წელი: \nწყარო: moarge.ge · საახალწლო ბანერი'
+      message: 'გამარჯობა, მაინტერესებს თბილისში მოქმედი საახალწლო 15%-იანი შეთავაზება ხალიჩებზე.\nმარკა, მოდელი და წელი: \nწყარო: moarge.ge · საახალწლო ბანერი'
     },
     en: {
       heading: 'New Year offer:', deal: '15% off', close: 'Dismiss New Year offer',
-      body: 'On mats made for your car. Send us the make, model and year.',
+      body: 'This offer is valid in Tbilisi only. Send us your car’s make, model and year.',
       cta: 'Message us on WhatsApp',
-      message: 'Hi, I’m interested in the New Year offer for 15% off car mats.\nMake, model and year: \nSource: moarge.ge · New Year banner'
+      message: 'Hi, I’m interested in the New Year offer for 15% off car mats in Tbilisi.\nMake, model and year: \nSource: moarge.ge · New Year banner'
     }
   };
   function seen() {
