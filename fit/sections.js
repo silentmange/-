@@ -12,18 +12,19 @@ function fitHero() {
         <h1>${t('ავტოხალიჩები<br><em>ზუსტად მორგებული</em>','Car mats<br><em>made to fit</em>')}</h1>
         <p>${t('ვამზადებთ EVA და Classic ხალიჩებს როგორც ერთი ავტომობილისთვის, ისე მთელი ავტოპარკისთვის.','Choose EVA or Classic, tailored to a single vehicle or your entire fleet.')}</p>
         <div class="actions"><a class="cta" href="${businessLink()}">${t('კორპორატიული გაყიდვები','Business solutions')}${icon('arrow')}</a>
-          <a class="text-link" href="#design">${t('ჩემი მანქანა','My car')}${icon('down',17)}</a></div>
+          <a class="text-link" href="#design">${t('ჩემი მანქანა','My car')}${icon('link',17)}</a></div>
       </div>
       <div class="product">
         <img src="${asset('01-fit')}" alt="${t('შავი EVA ხალიჩები ლურჯი კანტით','Black EVA mats with blue edging')}" fetchpriority="high">
         ${points.map(([x,y,h,p],i)=>`<button class="point" style="left:${x}%;top:${y}%" data-do="point" aria-expanded="false" aria-controls="p${i}" aria-label="${h}">${icon('plus',19)}</button><div class="bubble" id="p${i}" style="--x:${x}%;--y:${y}%" hidden><img src="${asset(['cell','heel','rim'][i])}" alt=""><b>${h}</b>${p}</div>`).join('')}
       </div>
     </div>
-    <form id="find" autocomplete="off">
-      <div class="search-label">${icon('car',29)}<strong>${t('შეარჩიე მანქანა','Choose your car')}</strong></div>
-      ${vehicleFields()}
-      <button type="submit" class="cta">${t('გაგრძელება','Continue')}${icon('arrow')}</button>
-    </form>
+    <a id="find" href="#design" aria-haspopup="dialog">
+      <span class="mini-car">${vehicleArtwork('cover')}</span>
+      <span class="launch-copy"><strong>${t('შეარჩიე ხალიჩა','Choose your mats')}</strong>
+        <span>${t('აირჩიე ავტომობილი და ნახე, როგორ მოერგება ხალიჩა სალონს.','Choose your car and preview your mats.')}</span></span>
+      <span class="cta">${t('დაწყება','Get started')}${icon('arrow')}</span>
+    </a>
   </div></section>`;
 }
 function gallery() {

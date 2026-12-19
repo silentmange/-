@@ -6,7 +6,12 @@ const value = name => $('#order').elements.namedItem(name).value;
 const field = name => $('#order').elements.namedItem(name);
 function mount() {
   document.documentElement.lang = t('ka','en');
-  page.innerHTML = header()+'<main>'+fitHero()+benefits()+carStudio()+gallery()+compare()+faq()+'</main>'+footer()+'<dialog id="modal" aria-labelledby="modalTitle"></dialog>';
+  page.innerHTML = header()+'<main>'+fitHero()+benefits()+gallery()+compare()+faq()+'</main>'+footer()+carStudio()+'<dialog id="modal" aria-labelledby="modalTitle"></dialog>';
+  initVehicleSearch();
+  $('#design').addEventListener('close',()=>{
+    if(designLinks.includes(location.hash))history.replaceState(null,'',location.pathname+location.search);
+  });
+  for(const link of $$('a[href="#design"]'))link.setAttribute('aria-haspopup','dialog');
   refreshGallery();
   window.moargeMetrics?.refreshLinks();
   document.title=t('ავტოხალიჩები მანქანის მოდელის მიხედვით | მოარგე','Custom car mats for your vehicle | MOARGE');
@@ -25,19 +30,6 @@ function refreshGallery() {
   $('#work .more').setAttribute('aria-expanded',expanded);
   $('#work .more').innerHTML = expanded ? icon('up',17)+t('აკეცვა','Show less') : icon('tiles',17)+t('ყველა ნამუშევარი','View all')+` (${galleryIds.length})`;
   if(drive) $('#work .slide-nav').hidden = expanded;
-}
-function refreshModels(make) {
-  const key = Object.keys(cars).find(k=>k.toLowerCase()===make.trim().toLowerCase());
-  $('#models').innerHTML = (cars[key]||[]).map(s=>`<option value="${s}"></option>`).join('');
-}
-function syncVehicle(source) {
-  if(!fit || standalone) return;
-  const other = source.id==='order' ? $('#find') : $('#order');
-  for(const key of ['make','model','year']) {
-    const input = other.elements.namedItem(key);
-    input.value = source.elements.namedItem(key).value;
-    input.setCustomValidity(input.value && !input.value.trim()? t('შეავსე ველი','Enter a value'):'');
-  }
 }
 function preview(){refreshStudio()}
 function openDialog(content, type) {
@@ -68,40 +60,38 @@ function selectWork() {
     field('make').value = make;
     field('model').value = model.join(' ');
     for(const key of ['make','model']) field(key).setCustomValidity('');
-    refreshModels(make);
-    syncVehicle($('#order'));
   }
   field('kit').value = view===6?'1':'0';
   field('mat').value = mat;
   field('trim').value = trim;
-  field('heel').checked = [0,1,3].includes(view);
+  field('heel').value = [0,1,3].includes(view)?'1':'0';
   $('#modal').close();
-  preview();
-  $('#design').scrollIntoView();
+  openStudio();
 }
 function reviewMessage() {
-  const material = fit ? value('material') : 'EVA';
-  const lines = [
-    t(`გამარჯობა, მაინტერესებს MOARGE ${material} ხალიჩების ფასი.`,`Hello, please quote me for MOARGE ${material} mats.`),
-    `${value('make').trim()} ${value('model').trim()} · ${value('year')}`,
-    t('კომპლექტი','Coverage')+' — '+$('#kitName').textContent
+  const material=value('material');
+  const rows=[
+    [t('ავტომობილი','Vehicle'),$('#carName').textContent],
+    [t('მასალა','Material'),material],
+    [t('კომპლექტი','Coverage'),$('#kitName').textContent]
   ];
-  if(material==='EVA') {
-    lines.push(t('ხალიჩა','Mat')+' — '+color(value('mat')),t('კანტი','Edging')+' — '+color(value('trim')));
-    if (value('kit')!=='1') lines.push(t('საქუსლე','Heel pad')+' — '+(field('heel').checked?t('კი','Yes'):t('არა','No')),t('ლოგო','Logo')+' — '+field('logo').selectedOptions[0].textContent);
-    if(reference!==null) lines.push(t('ნიმუში','Reference')+' — '+installs[reference][0]+' · https://www.moarge.ge/works/'+installs[reference][1]+'.jpg');
-  } else lines.push(t('სტანდარტული შესრულება','Standard finish'));
-  openDialog(`<h2 id="modalTitle">${t('ფასის მოთხოვნა','Your quote request')}</h2>
-    <p>${t('გადახედე ტექსტს. შეტყობინებას WhatsApp-ში თავად გაგზავნი.','Review the details. You send the message in WhatsApp.')}</p>
-    <textarea rows="9" aria-label="${t('შეტყობინება','Message')}"></textarea>
-    <a class="cta full" id="whatsapp" target="_blank" rel="noopener noreferrer">${icon('chat')}${t('გახსენი WhatsApp','Open WhatsApp')}${icon('link',18)}</a>`,'review');
-  $('.review textarea').value = lines.join('\n');
-  updateLink();
-}
-function updateLink() {
-  const message = $('.review textarea').value.trim();
-  if (message) $('#whatsapp').href = wa+'?text='+encodeURIComponent(message);
-  else $('#whatsapp').removeAttribute('href');
+  if(material==='EVA'){
+    rows.push([t('ხალიჩა','Mat'),color(value('mat')),paint[value('mat')][2]],[t('კანტი','Edging'),color(value('trim')),paint[value('trim')][2]]);
+    if(value('kit')!=='1')rows.push([t('საქუსლე','Heel pad'),value('heel')==='1'?t('კი','Yes'):t('არა','No')],[t('ლოგო','Logo'),logoNames()[value('logo')]]);
+    if(reference!==null)rows.push([t('ნიმუში','Reference'),installs[reference][0]]);
+  }else rows.push([t('შესრულება','Finish'),material==='Classic'?t('შავი ქსოვილი და შავი კანტი','Black fabric and edging'):t('სტანდარტული','Standard')]);
+  const summary=$('#selection');
+  summary.replaceChildren();
+  for(const [label,answer,shade] of rows){
+    const term=document.createElement('dt'),description=document.createElement('dd');
+    term.textContent=label;
+    description.textContent=answer;
+    if(shade)description.style.setProperty('--shade',shade);
+    summary.append(term,description);
+  }
+  const lines=[t('გამარჯობა, მაინტერესებს ავტოხალიჩების ფასი.','Hello, please quote me for these car mats.'),...rows.map(([label,answer])=>label+' — '+answer)];
+  if(material==='EVA'&&reference!==null)lines.push('https://www.moarge.ge/works/'+installs[reference][1]+'.jpg');
+  $('#whatsapp').href=wa+'?text='+encodeURIComponent(lines.join('\n'));
 }
 function setMenu(open) {
   if(standalone) return;
@@ -118,7 +108,7 @@ function togglePoint(button) {
   });
 }
 function changeLanguage() {
-  const old = ['#find','#order'].map(id=>$(id)?new FormData($(id)):null);
+  const old = new FormData($('#order'));
   const filter = $('#filter')?.value, split = $('.compare-photo input')?.value;
   const details = $$('details').map(el=>el.open);
   english = !english;
@@ -128,19 +118,13 @@ function changeLanguage() {
     history.replaceState(null,'',url);
   }
   mount();
-  old.forEach((data,i)=>{
-    if(!data) return;
-    const form = $(i?'#order':'#find');
-    for(const [name,v] of data) form.elements.namedItem(name).value=v;
-    if(i) form.elements.heel.checked = data.has('heel');
-  });
+  for(const [name,v] of old) field(name).value=v;
   if(fit && !standalone) $('#filter').value = filter;
   if(!standalone) {
     $('.compare-photo input').value=split;
     $('.compare-photo').style.setProperty('--split',split+'%');
   }
   $$('details').forEach((el,i)=>el.open=details[i]);
-  refreshModels(value('make'));
   preview();
   if(!standalone) refreshGallery();
   $('.language').focus({preventScroll:true});
@@ -151,13 +135,20 @@ page.addEventListener('click',event=>{
   const action = button?.dataset.do;
   if (fit) togglePoint(action==='point'?button:null);
   if(action!=='menu') setMenu(false);
+  if(target.closest('a[href="#design"]')&&!event.metaKey&&!event.ctrlKey&&!event.shiftKey){
+    event.preventDefault();
+    openStudio();
+    return;
+  }
   const project = target.closest('[data-entry]');
   if (project) return viewPhoto(Number(project.dataset.entry));
-  if (target===$('#modal')) {
+  if (target===$('#modal')||target===$('#design')) {
     const {left,top,right,bottom} = target.getBoundingClientRect();
     if(event.clientX<left || event.clientX>right || event.clientY<top || event.clientY>bottom) target.close();
   }
   switch(action) {
+    case 'back': moveStep(-1);break;
+    case 'exit-studio': $('#design').close();break;
     case 'language': changeLanguage(); break;
     case 'menu': setMenu($('#smallNav').hidden); break;
     case 'close': $('#modal').close(); break;
@@ -186,32 +177,14 @@ page.addEventListener('click',event=>{
 });
 page.addEventListener('input',({target})=>{
   if(target.matches('.compare-photo input')) $('.compare-photo').style.setProperty('--split',target.value+'%');
-  if(target.matches('.review textarea')) updateLink();
-  if(target.name==='make') refreshModels(target.value);
-  if(['make','model','year'].includes(target.name)) syncVehicle(target.form);
-  if(fit && ['make','model','year'].includes(target.name)) refreshStudio();
-  if(['make','model'].includes(target.name)) target.setCustomValidity(target.value.trim()?'':t('შეავსე ველი','Enter a value'));
-});
-page.addEventListener('focusin',({target})=>{
-  if(target.name==='model') refreshModels(target.form.elements.make.value);
 });
 page.addEventListener('change',({target})=>{
-  if (target.name==='tone') {
-    const old = value('mat');
-    field('mat').value = target.value;
-    if(value('trim')===old) field('trim').value=target.value;
-  }
-  if (target.closest('#order') || target.name==='tone') preview();
+  if (target.closest('#order')&&!target.matches('[role=combobox]')) preview();
   if (target.id==='filter') { expanded=false; refreshGallery(); }
 });
 page.addEventListener('submit',event=>{
   event.preventDefault();
-  if(event.target.id==='find'){
-    syncVehicle(event.target);
-    refreshModels(value('make'));
-    refreshStudio();
-    $('#design').scrollIntoView();
-  } else reviewMessage();
+  if(event.target.id==='order')moveStep(1);
 });
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape'){
@@ -224,9 +197,10 @@ mount();
 
 function restoreSection(){
   const id=location.hash.slice(1);
-  const aliases={quote:'design',materials:'design',products:'design',catalog:'work',reviews:'contact',corporate:'business', 'warranty-faq':'faq'};
-  if(id==='corporate')document.querySelector('.for-teams').scrollIntoView();
+  if(designLinks.includes(location.hash))return openStudio();
+  const aliases={catalog:'work',reviews:'contact','warranty-faq':'faq'};
+  if(id==='corporate')location.replace(businessLink());
   else if(id)document.getElementById(Object.hasOwn(aliases,id)?aliases[id]:id)?.scrollIntoView({behavior:'instant'});
 }
 window.addEventListener('hashchange',restoreSection);
-document.fonts.ready.then(restoreSection);
+if(designLinks.includes(location.hash))openStudio();else document.fonts.ready.then(restoreSection);

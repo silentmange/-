@@ -50,71 +50,141 @@ function vehicleArtwork(prefix) {
     </g>
   </svg>`;
 }
+function trimIcon(heel,logoCount){
+  const tile=(x,pad,badge)=>`<g transform="translate(${x} 2)">
+    <path d="M5 2H43Q46 2 46 6L49 36Q49 40 45 40H4Q0 40 0 36L2 6Q2 2 5 2Z" fill="var(--mat)" stroke="var(--trim)" stroke-width="2.6"/>
+    <path d="M6 5H42L45 36H4Z" fill="none" stroke="white" stroke-dasharray="1 2" opacity=".52"/>
+    ${pad?`<rect x="9" y="9" width="31" height="19" rx="3" fill="#121822" stroke="#f3f6fb" stroke-width=".9"/>
+    <path d="M13 13h22m-22 3.6h22m-22 3.6h22m-22 3.6h22" stroke="#88939f" stroke-width="1.4"/>`:''}
+    ${badge?`<rect x="3" y="12" width="43" height="16" rx="3" fill="#111924" stroke="#f2f6ff"/>
+      <text x="24.5" y="22.7" font-size="8" text-anchor="middle" font-weight="800" fill="white" class="mark-name">LOGO</text>`:''}</g>`;
+  return `<svg class="accessory-icon" viewBox="0 0 110 46" aria-hidden="true">${logoCount===undefined?tile(31,heel,false):tile(3,false,logoCount>0)+tile(58,false,logoCount>1)}</svg>`;
+}
+function logoNames(){
+  return [t('ლოგოს გარეშე','No logo'),t('მძღოლის მხარეს','Driver’s side'),t('ორივე მხარეს','Both sides')];
+}
+function accessoryChoices(name,title,labels){
+  return `<fieldset class="accessory"><legend>${title}</legend><div>
+  ${labels.map((label,i)=>`<label><input type="radio" name="${name}" value="${i}" ${i===(name==='heel'?1:0)?'checked':''}>
+    <span>${name==='heel'?trimIcon(i===1):trimIcon(false,i)}${label}${icon('check',14)}</span></label>`).join('')}</div></fieldset>`;
+}
 function carStudio() {
   const kit = [t('სალონი','Cabin'),t('საბარგული','Boot'),t('ორივე','Both')];
-  const title = t('შეარჩიე ხალიჩა','Choose your mats');
-  const tag = standalone?'h1':'h2';
-  const options = [t('ლოგოს გარეშე','No logo'),t('ლოგო მძღოლის მხარეს','Driver logo'),t('ლოგო ორივე მხარეს','Both front logos')];
-  return `<section id="design" data-layout="${layout}"><div class="wrap">
-    <div class="design-title"><${tag}>${title}</${tag}>
-    </div>
-    <form id="order" class="console" autocomplete="off">
+  return `<dialog id="design" data-layout="${layout}" aria-labelledby="studio-title">
+    <form id="order" class="console" autocomplete="off" novalidate>
+      <div class="studio-bar"><h2 id="studio-title">${t('შეარჩიე ხალიჩა','Choose your mats')}</h2>
+        ${round('exit-studio','close',closeLabel())}</div>
       <div class="stage">
         <div class="stage-title"><span><b id="chosenName"></b><small id="kitName"></small></span>
           <div>${round('reset-finish','reset',t('საწყისი დიზაინი','Reset design'))}${round('enlarge-car','zoom',t('ზედხედის გადიდება','Enlarge overhead view'))}</div></div>
         <div class="overhead">${vehicleArtwork('main')}</div>
         <div class="art-note"><span id="carName"></span><span>${t('საილუსტრაციო ზედხედი','Illustrative top view')}</span></div>
       </div>
-      <div class="stock">
-        <fieldset><legend class="material-heading">${t('მასალა','Material')}<button type="button" data-do="material-photo">${icon('zoom',16)}${t('გადიდება','Enlarge')}</button></legend><div class="material-options">
-          ${materials.map((name,i)=>`<label><input type="radio" name="material" value="${name}" ${i===0?'checked':''}><span><img alt="" src="${textures[name]}"><span><b>${name}</b><small>${materialText()[name]}</small></span>${icon('check',17)}</span></label>`).join('')}
-        </div></fieldset>
-        <fieldset class="sets"><legend>${t('კომპლექტი','Coverage')}</legend><div>${kit.map((s,i)=>`<label><input type="radio" name="kit" value="${i}" ${i===2?'checked':''}><span>${s}</span></label>`).join('')}</div></fieldset>
+      <div class="studio-progress"><div class="track" aria-hidden="true"></div>
+        <div class="step-heading" tabindex="-1" aria-live="polite"><h3></h3><span></span></div>
       </div>
-      <div class="finish">
-        <div class="options">
-          ${swatches('mat',t('ხალიჩის ფერი','Mat colour'),[0,1,2,3,4],0)}
-          ${swatches('trim',t('კანტის ფერი','Edging colour'),[0,1,2,3,4,5,6],4)}
-          <div class="extras"><label class="toggle"><input type="checkbox" name="heel" checked><span></span>${t('საქუსლე','Heel pad')}</label>
-            <label class="logo-select"><select name="logo" aria-label="${t('ლოგო','Logo')}">${options.map((o,i)=>`<option value="${i}">${o}</option>`).join('')}</select>${icon('down',16)}</label>
-          </div>
+      <div class="steps">
+        <div data-step="vehicle">
+          <div class="vehicle-fields">${vehicleFields()}</div>
+          <a class="for-teams" href="${businessLink()}#request">${icon('business',19)}${t('კორპორატიული შეთავაზება','Business quote')} ${icon('link',16)}</a>
         </div>
-        <div id="fixed" hidden><img alt=""><div><b></b><p></p></div></div>
-        <div id="reference" hidden><img alt=""><span></span>${round('unpick','close',t('ნიმუშის ამოშლა','Remove reference'))}</div>
+        <div data-step="material" hidden>
+          <fieldset><legend class="material-heading">${t('მასალა','Material')}<button type="button" data-do="material-photo">${icon('zoom',16)}${t('გადიდება','Enlarge')}</button></legend><div class="material-options">
+            ${materials.map((name,i)=>`<label><input type="radio" name="material" value="${name}" ${i===0?'checked':''}><span><img alt="" src="${textures[name]}"><b>${name}</b>${icon('check',17)}</span></label>`).join('')}
+          </div></fieldset>
+          <p id="finish-note"></p>
+          <fieldset class="sets"><legend>${t('კომპლექტი','Coverage')}</legend><div>${kit.map((s,i)=>`<label><input type="radio" name="kit" value="${i}" ${i===2?'checked':''}><span>${s}</span></label>`).join('')}</div></fieldset>
+        </div>
+        <div data-step="colors" hidden>
+          <div class="options">
+            ${swatches('mat',t('ხალიჩის ფერი','Mat colour'),[0,1,2,3,4],0)}
+            ${swatches('trim',t('კანტის ფერი','Edging colour'),[0,1,2,3,4,5,6],4)}
+          </div>
+          <div id="reference" hidden><img alt=""><span></span>${round('unpick','close',t('ნიმუშის ამოშლა','Remove reference'))}</div>
+        </div>
+        <div data-step="extras" hidden>
+          ${accessoryChoices('heel',t('საქუსლე','Heel pad'),[t('საქუსლის გარეშე','Without heel pad'),t('საქუსლით','With heel pad')])}
+          ${accessoryChoices('logo',t('ლოგო','Logo'),logoNames())}
+        </div>
+        <div data-step="request" hidden>
+          <dl id="selection"></dl>
+          <p>${t('ფასის მისაღებად გაგზავნე შერჩეული მონაცემები WhatsApp-ში.','Send your selection in WhatsApp to request a quote.')}</p>
+        </div>
       </div>
-      <div class="vehicle-row">
-        <fieldset class="vehicle"><legend>${t('ავტომობილი','Vehicle')}</legend><div>${vehicleFields()}</div></fieldset>
-        <button type="submit" class="cta">${icon('chat')}${t('ფასის მოთხოვნა','Request a quote')} ${icon('arrow',18)}</button>
+      <div class="studio-actions">
+        <button type="button" class="text-link" data-do="back">${icon('prev',18)}${t('უკან','Back')}</button>
+        <button type="submit" class="cta" id="continue">${t('გაგრძელება','Continue')}${icon('arrow')}</button>
+        <a class="cta" id="whatsapp" target="_blank" rel="noopener noreferrer" hidden>${icon('chat')}${t('ფასის მოთხოვნა','Request a quote')}</a>
       </div>
+      <div id="car-list" role="listbox" aria-label="${t('ვარიანტები','Suggestions')}" hidden></div>
     </form>
-    <a class="for-teams" href="${businessLink()}#request">${icon('business',21)}<span>${t('რამდენიმე ავტომობილისთვის არჩევთ?','Shopping for multiple vehicles?')}</span><strong>${t('კორპორატიული შეთავაზება','Business quote')} ${icon('link',16)}</strong></a>
-    <datalist id="makes">${Object.keys(cars).map(c=>`<option value="${c}"></option>`).join('')}</datalist>
-    <datalist id="models"></datalist>
-  </div></section>`;
+  </dialog>`;
+}
+const stepTitles=()=>({
+  vehicle:t('ავტომობილი','Your vehicle'),material:t('მასალა და კომპლექტი','Material and coverage'),
+  colors:t('ხალიჩა და კანტი','Mat and edging colours'),extras:t('საქუსლე და ლოგო','Heel pad and logo'),
+  request:t('შენი არჩევანი','Your selection')
+});
+function studioSteps(){
+  const eva=value('material')==='EVA';
+  return ['vehicle','material',...(eva?['colors']:[]),...(eva&&value('kit')!=='1'?['extras']:[]),'request'];
+}
+function showStep(step,moveFocus=true){
+  const form=$('#order'),steps=studioSteps(),index=steps.indexOf(step);
+  form.dataset.step=step;
+  for(const panel of $$('.steps>[data-step]'))panel.hidden=panel.dataset.step!==step;
+  $('.track').innerHTML=steps.map((_,i)=>`<i class="${i<=index?'active':''}"></i>`).join('');
+  $('.step-heading h3').textContent=stepTitles()[step];
+  $('.step-heading span').textContent=nth(index+1)+' / '+nth(steps.length);
+  $('[data-do=back]').hidden=index===0;
+  $('#continue').hidden=step==='request';
+  $('#whatsapp').hidden=step!=='request';
+  $('[data-do=reset-finish]').hidden=!['colors','extras'].includes(step);
+  if(step==='request')reviewMessage();
+  if(moveFocus){
+    $('.steps').scrollTop=0;
+    $('.step-heading').focus({preventScroll:true});
+  }
+}
+function moveStep(direction){
+  const form=$('#order'),steps=studioSteps();
+  if(form.dataset.step==='vehicle'&&!form.checkCar())return;
+  const step=steps[steps.indexOf(form.dataset.step)+direction];
+  if(step){refreshStudio();showStep(step)}
+}
+const designLinks=['#design','#quote','#materials','#products'];
+function openStudio(){
+  const dialog=$('#design');
+  if(dialog.open)return;
+  refreshStudio();
+  showStep('vehicle',false);
+  dialog.showModal();
+  $('#order').prepareCar();
+  $('.steps').scrollTop=0;
+  $('.step-heading').focus({preventScroll:true});
 }
 function refreshStudio(){
-  const mat = value('material'), eva = mat==='EVA', bootOnly=value('kit')==='1';
+  const mat=value('material'),eva=mat==='EVA';
   const form=$('#order');
   form.dataset.material=mat;
   form.dataset.kit=value('kit');
   form.style.setProperty('--mat',eva?paint[value('mat')][2]:mat==='Classic'?'#101010':'#212224');
   form.style.setProperty('--trim',eva?paint[value('trim')][2]:'#090909');
-  $('.options').hidden=!eva;
-  $('.extras').hidden=bootOnly || !eva;
-  $('#fixed').hidden=eva;
-  if(!eva) {
-    $('#fixed img').src=textures[mat];
-    $('#fixed b').textContent=mat+t(' · სტანდარტული მოდელი',' · Standard finish');
-    $('#fixed p').textContent=mat==='Classic'?
-      t('შავი ქსოვილი შავი კანტით სალონს ქარხნულ იერს უნარჩუნებს.','Black fabric and edging preserve the original interior look.'):
-      t('რელიეფური რეზინი, სისქე 6 მმ. ფორმას ავტომობილის მიხედვით ვჭრით.','Textured 6 mm rubber, cut to the shape of the vehicle.');
-  }
+  $('#finish-note').textContent=eva?t('ფიჭისებრი ზედაპირი. ხალიჩისა და კანტის ფერებს შემდეგ ეტაპზე აირჩევ.','Honeycomb surface. Choose mat and edging colours next.'):
+    mat==='Classic'?t('შავი ქსოვილი შავი კანტით სალონს ქარხნულ იერს უნარჩუნებს.','Black fabric and edging preserve the original interior look.'):
+    t('რელიეფური რეზინი, სისქე 6 მმ. ფორმას ავტომობილის მიხედვით ვჭრით.','Textured 6 mm rubber, cut to the shape of the vehicle.');
   $('#chosenName').textContent='MOARGE '+mat;
-  $('#carName').textContent=[value('make'),value('model'),value('year')].filter(Boolean).join(' ') || t('ზუსტი ფორმა მოდელზეა დამოკიდებული','Final fit depends on the model');
+  $('#carName').textContent=[value('make'),value('model'),value('year')].filter(Boolean).join(' ');
   $('#kitName').textContent=$('.sets input:checked + span').textContent;
   $('#matName').textContent=color(value('mat'));
   $('#trimName').textContent=color(value('trim'));
-  $$('.plate',form).forEach(el=>el.style.display=eva&&field('heel').checked?'':'none');
+  const mark=value('make').trim().toUpperCase().split(/[- ]/)[0]||'LOGO';
+  for(const el of $$('.mark-name,.driver-tag text,.passenger-tag text',form)){
+    el.textContent=mark;
+    el.style.letterSpacing='0';
+    el.style.fontSize=Math.min(el.classList.contains('mark-name')?9:12,(el.classList.contains('mark-name')?46:78)/mark.length)+'px';
+  }
+  $('.plate',form).style.display=eva&&value('heel')==='1'?'':'none';
   $('.driver-tag',form).style.display=eva&&value('logo')!=='0'?'':'none';
   $('.passenger-tag',form).style.display=eva&&value('logo')==='2'?'':'none';
   $('#reference').hidden=reference===null||!eva;
@@ -122,6 +192,7 @@ function refreshStudio(){
     $('#reference img').src=asset(installs[reference][1]);
     $('#reference span').textContent=t('ნიმუში · ','Reference · ')+installs[reference][0];
   }
+  if(form.dataset.step)showStep(form.dataset.step,false);
 }
 function showCarDetail(){
   const form=$('#order');
@@ -134,7 +205,7 @@ function showCarDetail(){
 function resetFinish(){
   field('mat').value='0';
   field('trim').value='4';
-  field('kit').value='2';field('logo').value='0';field('heel').checked=true;
+  field('logo').value='0';field('heel').value='1';
   reference=null;refreshStudio();
 }
 paths.reset='M3 4v6h6M4 9a9 9 0 1 1 0 7';

@@ -23,16 +23,8 @@ h1 em{color:var(--accent)}
 .bubble{position:absolute;bottom:calc(100% - var(--y) + 32px);left:clamp(0px,calc(var(--x) - 120px),100% - 240px);width:240px;border-radius:15px;padding:17px;background:#fff;color:var(--muted);box-shadow:0 8px 30px #13244733;font-size:13px;z-index:2}
 .bubble b{display:block;font-size:15px;margin-bottom:4px;color:var(--ink)}
 .bubble img{height:72px;object-fit:cover;border-radius:9px;margin:0 0 10px}
-#find{display:flex;align-items:center;padding:22px 25px 22px 30px;background:#fff;box-shadow:0 12px 40px #183d7514;border-radius:20px;border:1px solid #e3eaf7;gap:0;margin:0 0 -52px;position:relative}
-.search-label{display:flex;align-items:center;gap:16px;padding-right:clamp(24px,4vw,72px);letter-spacing:-.03em;font-size:18px}
-.search-label svg{color:var(--accent);width:52px;height:52px;padding:11px;background:var(--tint);border-radius:15px}
-#find .field{border-left:1px solid var(--line);padding-inline:clamp(22px,2.6vw,48px);cursor:text}
-#find .field span{margin-bottom:3px;color:var(--muted);font-size:13px;font-weight:520}
-#find .field input{height:29px;padding:0;border:0;font-weight:670;font-size:17px;border-radius:4px}
-#find .field input::placeholder{color:#344360;font-weight:620}
-#find .cta{padding-inline:32px}
 .benefits .wrap{padding-top:114px;padding-bottom:57px}
-#design,#detail{background:var(--panel)}
+#detail{background:var(--panel)}
 .builder{--stage:#e6eefb;padding:32px 48px 32px 32px;background:#fff;border:1px solid #e3e9f4;box-shadow:0 12px 42px #1b3b6808;border-radius:30px;gap:5%}
 .preview{background:linear-gradient(160deg,#eff5ff,#e3ebfa);height:100%;display:flex;flex-direction:column;justify-content:space-between}
 .drawing{max-width:430px}
@@ -48,9 +40,6 @@ footer a:not(.brand):hover{color:#b8d1ff!important}
   .fit-main{grid-template-columns:48% 52%}
   h1,:lang(en) h1{font-size:4.6vw}
   .hero-text p{max-width:23em}
-  .search-label{font-size:16px;gap:10px;padding-right:22px}
-  #find{padding:20px}
-  #find .cta{padding-inline:24px}
   .builder{padding:24px;gap:30px}
   .work span{padding:55px 16px 16px}
   .work strong{font-size:17px}
@@ -67,9 +56,6 @@ footer a:not(.brand):hover{color:#b8d1ff!important}
   .hero-text .actions{gap:15px}
   .hero-text p{max-width:90%;font-size:14px}
   .actions .cta,.actions .text-link{font-size:12px;gap:8px}
-  .search-label{padding-right:18px}
-  .search-label strong{display:none}
-  #find .field{padding-inline:20px}
   .benefits .wrap{padding-top:95px;padding-bottom:40px}
   .preview{height:auto}
   .gallery-grid{grid-template-columns:repeat(2,1fr)}
@@ -89,14 +75,6 @@ footer a:not(.brand):hover{color:#b8d1ff!important}
   .product{margin:24px auto 0;width:98%;max-width:445px}
   .point{width:29px;height:29px;box-shadow:0 0 0 5px #ffffff45}
   .point svg{width:16px}
-  #find{display:grid;grid-template-columns:1fr 1fr .75fr;padding:18px;gap:12px;margin-bottom:-90px;border-radius:18px}
-  .search-label,#find .cta{grid-column:1/-1}
-  .search-label svg{width:25px;height:25px;padding:0;background:none}
-  .search-label strong{display:block}
-  #find .field{border:0;padding:0}
-  #find .field span{font-size:12px;margin-bottom:6px}
-  #find .field input{border:1px solid var(--line);border-radius:8px;height:41px;font-size:13px;padding:0 8px}
-  #find .cta{width:100%;min-height:44px;border-radius:9px;font-size:13px}
   .benefits .wrap{padding-top:122px;padding-bottom:35px}
   .builder{gap:22px}
   .gallery-grid{gap:12px}
@@ -112,5 +90,4 @@ footer a:not(.brand):hover{color:#b8d1ff!important}
   .actions .cta{padding-inline:12px}
   .work strong{font-size:12px}
   .work span{padding:46px 8px 11px}
-  #find{column-gap:7px;padding:14px}
 }

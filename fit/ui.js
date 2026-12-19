@@ -97,9 +97,13 @@ function benefits() {
     ['truck',t('მიწოდება','Delivery'),t('საქართველოს მასშტაბით','Anywhere in Georgia')]
   ].map(([sym,txt,desc])=>`<div>${icon(sym,32)}<div><strong>${txt}</strong><span>${desc}</span></div></div>`).join('')}</div></div>`;
 }
+paths.search='M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Zm-2 5 6 6';
 function vehicleFields() {
-  const field = (id, title, attributes) => `<label class="field"><span>${title}</span><input name="${id}" required autocomplete="off" ${attributes}></label>`;
-  return `${field('make',t('მარკა','Make'),'maxlength="40" list="makes" placeholder="Toyota"')}
-  ${field('model',t('მოდელი','Model'),'maxlength="50" list="models" placeholder="Prius"')}
-  ${field('year',t('წელი','Year'),'inputmode="numeric" type="number" min="1900" max="'+(new Date().getFullYear()+1)+'" placeholder="2019"')}`;
+  const field = (name,title,placeholder,attrs) => `<label class="field"><span>${title}</span>
+    <span class="entry">${icon(name==='year'?'date':'search',19)}
+      <input name="${name}" required autocomplete="off" autocapitalize="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="car-list" placeholder="${placeholder}" ${attrs}>${icon('down',17)}
+    </span></label>`;
+  return field('make',t('მარკა','Make'),t('მოძებნე მარკა','Search for a make'),'maxlength="40"')+
+    field('model',t('მოდელი','Model'),t('მოძებნე მოდელი','Search for a model'),'maxlength="50"')+
+    field('year',t('გამოშვების წელი','Model year'),t('აირჩიე წელი','Choose a year'),'inputmode="numeric" maxlength="4" pattern="[0-9]{4}"');
 }

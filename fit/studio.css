@@ -4,179 +4,248 @@
 .fit .hero-text .actions{gap:21px}
 .fit .actions .cta{padding-inline:20px;gap:14px}
 .fit .hero-text p{max-width:27em}
-#design{padding:68px 0 74px;background:#f0f4fb;--line:#dbe3ef;--control:10px;--ink:#121f38;--muted:#52617b;--active:#194cd7;--accent:#215bea;--panel:#fff;--tint:#eef4ff;--stage:#eef3fb;--chip:#fff;--frame:24px;color:var(--ink)}
-.design-title,.stage-title,.stage-title>div,.art-note,.vehicle-row,.modes,.for-teams,.for-teams strong,.material-options label>span{display:flex;align-items:center}
-.design-title,.stage-title,.vehicle-row,.art-note{justify-content:space-between;gap:24px}
-.design-title{margin-bottom:26px}
-#design h1,#design h2{font-size:clamp(30px,2.7vw,44px);letter-spacing:-.045em;white-space:normal;font-stretch:100%;font-weight:760}
-#design #order{display:grid;gap:0;background:var(--panel);border:1px solid var(--line);border-radius:var(--frame);grid-template-columns:58% minmax(0,1fr);grid-template-areas:"stage stock" "stage finish" "vehicle vehicle";padding:16px 30px 0 16px;box-shadow:0 14px 45px #2239650b;isolation:isolate}
-.stage{grid-area:stage;display:flex;flex-direction:column;justify-content:space-between;min-width:0;border-radius:calc(var(--frame) - 9px);padding:24px;background:radial-gradient(ellipse at 40% 25%,color-mix(in srgb,var(--stage),white 35%),var(--stage));position:relative}
-.stage-title{gap:6px}
-.stage-title>span{display:flex;align-items:center;gap:14px}
-.stage-title b{font-size:17px;font-weight:790;letter-spacing:-.03em}
-.stage-title small{font-size:13px;color:var(--muted);padding-left:14px;border-left:1px solid var(--line);font-weight:580}
-.stage-title>div{gap:9px}
-#design .round{background:var(--chip);width:39px;height:39px;border:1px solid var(--line);color:var(--ink)}
-#design .round:hover{color:var(--active);border-color:var(--accent)}
-#design .round svg{width:17px}
-.overhead{display:flex;align-items:center;justify-content:center;padding:18px 0}
-.auto{display:block;width:100%;filter:drop-shadow(0 14px 12px #15213336);overflow:visible}
+/* The Studio launcher shares the Fit hero's lower edge. */
+#find{display:flex;align-items:center;gap:26px;background:white;position:relative;margin-bottom:-56px;border:1px solid #e3eaf7;padding:14px 24px;border-radius:20px;box-shadow:0 12px 40px #183d7514}
+#find:hover .cta{background:var(--hover)}
+.mini-car{width:148px;flex:none;--mat:#222733;--trim:#2356db}
+.mini-car .auto{filter:drop-shadow(0 4px 4px #15213330)}
+.mini-car .driver-tag,.mini-car .passenger-tag{display:none}
+.launch-copy strong,.launch-copy span{display:block}
+.launch-copy strong{font-size:21px;letter-spacing:-.035em;font-weight:770}
+.launch-copy span{font-size:14px;color:var(--muted);margin-top:3px}
+#find .cta{margin-left:auto;min-width:174px;flex:none}
+#work{border-top:1px solid var(--line)}
+/* Only the steps pane scrolls. The preview and navigation stay in place. */
+#design{
+  --active:#194cd7;--input:#fff;--gutter:clamp(22px,3vw,42px);
+  width:min(1160px,96vw);max-width:none;height:min(666px,94dvh);max-height:none;
+  border:0;background:#fff;overflow:hidden;box-shadow:0 24px 85px #0716323b;
+}
+#design::backdrop{background:#0b193d99;backdrop-filter:blur(7px)}
+#order{display:grid;gap:0;height:100%;min-height:0;grid-template-columns:53% minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr) auto;grid-template-areas:"stage bar" "stage progress" "stage steps" "stage actions";padding:14px 0 14px 14px}
+.studio-bar,.track,.step-heading,.stage-title,.stage-title>div,.stage-title>span,.art-note,.studio-actions,.for-teams,.material-heading button{display:flex;align-items:center}
+.studio-bar,.step-heading,.stage-title,.art-note,.studio-actions{justify-content:space-between;gap:12px}
+.studio-bar{grid-area:bar;padding:8px var(--gutter) 20px}
+.studio-bar h2{font-size:17px;letter-spacing:-.025em;font-weight:710}
+#design .round{width:40px;height:40px;flex:none;border:1px solid var(--line);background:#fff}
+#design .round:hover{background:var(--tint);border-color:var(--accent);color:var(--active)}
+#design .round svg{width:18px}
+.stage{grid-area:stage;display:grid;grid-template-rows:auto minmax(0,1fr) auto;position:relative;min-height:0;min-width:0;padding:24px;border-radius:15px;background:radial-gradient(ellipse at 45% 35%,#f7faff,#e5edfa);overflow:hidden}
+.stage-title>div{gap:8px}
+.stage-title>span{gap:12px}
+.stage-title b{font-size:17px;letter-spacing:-.025em;font-weight:790}
+.stage-title small{font-size:13px;color:var(--muted);padding-left:12px;border-left:1px solid #cdd8e9;font-weight:580}
+.overhead{display:grid;place-items:center;padding:14px 0;min-height:0;min-width:0}
+.auto{width:100%;display:block;filter:drop-shadow(0 14px 12px #15213336);overflow:visible}
+.overhead .auto{height:100%;min-height:0;max-height:100%;min-width:0}
 .auto .tuft,[data-material=Classic] .surface,[data-kit="0"] .trunk,[data-kit="1"] .cabin{display:none}
 [data-material=Classic] .tuft{display:block}
 [data-material=Rubber] .surface{opacity:.5}
 .auto path{transition:fill .22s,stroke .22s}
-.art-note{font-size:12px;color:var(--muted);gap:12px}
-.art-note span:first-child{overflow-wrap:anywhere}
-.art-note span:last-child{white-space:nowrap}
-.stock{grid-area:stock;align-self:end}
-.finish{grid-area:finish}
-.stock,.finish{min-width:0;padding-left:clamp(24px,3vw,50px)}
-.stock{padding-top:12px}
-#design #order legend,#design .field span{font-size:14px;font-weight:650;margin-bottom:11px}
-#design #order .vehicle legend{display:none}
-.material-options{display:grid;grid-template-columns:1.1fr 1.1fr 1fr;gap:10px}
-.material-options label{cursor:pointer;position:relative;min-width:0}
-.material-options label>span{gap:10px;border-radius:var(--control);border:1px solid var(--line);padding:10px;position:relative;background:var(--chip)}
-.material-options input{position:absolute;width:1px;height:1px;opacity:0}
-.material-options input:focus-visible+span{outline:3px solid var(--active);outline-offset:3px}
-.material-options input:checked+span{border-color:var(--accent);color:var(--active);background:var(--tint);box-shadow:0 0 0 .5px var(--accent)}
-.material-options img{width:39px;aspect-ratio:1;border-radius:6px}
-.material-options b{font-size:15px;font-weight:780}
-.material-options small,.material-options svg{display:none}
-.material-options label:last-child img{width:29px}
-#design .sets{margin:20px 0}
-#design .sets>div{background:var(--stage);padding:4px;gap:5px;border-radius:var(--control)}
-#design .sets span{height:40px;background:none;border:0;border-radius:calc(var(--control) - 3px);font-size:13px;padding:0;color:var(--muted)}
-#design .sets input:checked+span{background:var(--chip);color:var(--active);box-shadow:0 2px 6px #19244a14}
-.options{display:grid;gap:19px}
-#design .paints>div{gap:clamp(12px,1.25vw,23px)}
-#design .paints span{width:clamp(32px,2.55vw,45px);box-shadow:inset 0 0 0 1px #00000010}
-#design .paints output{color:var(--muted);font-size:13px;font-weight:460}
+.art-note{font-size:12px;color:var(--muted);min-width:0;line-height:20px}
+.art-note span{white-space:nowrap}
+#carName{text-overflow:ellipsis;overflow:hidden;font-weight:670;color:var(--ink)}
+.studio-progress{grid-area:progress;padding:0 var(--gutter) 21px}
+.track{gap:6px}
+.track i{height:4px;border-radius:8px;flex:1;background:#e4eaf4}
+.track i.active{background:var(--accent)}
+.step-heading{margin-top:28px;outline:0}
+.step-heading h3{font-size:clamp(21px,2.15vw,28px);letter-spacing:-.04em;font-weight:770;line-height:1.36}
+.step-heading span{font-size:13px;color:var(--active);font-weight:750;letter-spacing:.045em;white-space:nowrap}
+.steps{grid-area:steps;overflow:auto;overscroll-behavior:contain;min-height:0;padding:4px var(--gutter) 18px;scrollbar-width:thin;scrollbar-color:#c1cde0 transparent}
+.studio-actions{grid-area:actions;padding:18px 0 11px;margin:0 var(--gutter);border-top:1px solid var(--line)}
+.studio-actions .cta{margin-left:auto;min-height:50px;min-width:52%;gap:12px;border-radius:12px}
+.studio-actions .text-link{min-height:46px;color:var(--muted)}
+.studio-actions .text-link:hover{color:var(--accent)}
+#order[data-step=vehicle] .studio-actions .cta{width:100%}
+#order legend,.field>span:first-child{margin-bottom:10px;display:block;font-size:14px;font-weight:650}
+.vehicle-fields{display:grid;gap:17px}
+.field .entry{display:flex;align-items:center;position:relative;margin:0}
+.entry>svg{position:absolute;left:15px;pointer-events:none;color:var(--muted)}
+.entry>svg:last-child{left:auto;right:15px}
+#design .entry input{height:51px;padding:10px 43px;font-size:16px;outline:none}
+.entry input:focus,.entry input:hover{border-color:var(--accent)}
+.entry input:focus{box-shadow:0 0 0 3px #215bea13}
+.entry input[aria-expanded=true]~svg{transform:rotate(180deg)}
+#car-list{position:absolute;z-index:3;background:#fff;box-shadow:0 15px 32px #0b285326,0 2px 6px #0b285310;border:1px solid var(--line);border-radius:12px;overflow-y:auto;overscroll-behavior:contain;padding:5px;scrollbar-width:thin}
+#car-list [role=option]{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:42px;border-radius:7px;padding:7px 12px;font-size:15px;font-weight:610;cursor:pointer}
+#car-list small{color:var(--muted);font-weight:480}
+#car-list [role=option]:hover,#car-list [aria-selected=true]{background:var(--tint);color:var(--active)}
+.for-teams{gap:7px;color:var(--active);font-size:13px;font-weight:650;margin-top:22px;width:fit-content}
+.for-teams:hover{text-decoration:underline}
+.material-heading{width:100%;line-height:28px}
+.material-heading button{float:right;gap:6px;font-weight:600;color:var(--active);font-size:13px;min-height:28px}
+.material-options,.accessory>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
+.material-options label,.accessory label{cursor:pointer;position:relative;min-width:0}
+.material-options label>span,.accessory label>span{display:flex;position:relative;flex-direction:column;align-items:center;overflow:hidden;border:1px solid var(--line);border-radius:12px;background:#fff}
+.material-options input,.accessory input{position:absolute;width:1px;height:1px;opacity:0}
+.material-options input:focus-visible+span,.accessory input:focus-visible+span{outline:3px solid var(--active);outline-offset:3px}
+.material-options input:checked+span,.accessory input:checked+span{background:var(--tint);border-color:var(--accent);color:var(--active);box-shadow:0 0 0 1px var(--accent)}
+.material-options span>svg,.accessory span>svg:last-child{display:none}
+.material-options input:checked+span>svg,.accessory input:checked+span>svg:last-child{display:block;position:absolute;right:6px;top:6px;width:22px;height:22px;border-radius:50%;background:var(--accent);color:white;padding:4px;stroke-width:2.6}
+.material-options label img{width:100%;height:clamp(98px,14dvh,132px)}
+.material-options label:nth-child(2) img{object-position:50% 75%;filter:brightness(1.24)}
+.material-options label:last-child img{object-position:45% 54%;filter:brightness(1.16)}
+.material-options b{font-size:15px;font-weight:760;padding:8px 0}
+.steps p{font-size:14px;line-height:1.65;margin-top:15px;color:var(--muted)}
+#design .sets{margin-top:20px}
+#design .sets>div{background:#edf2fa;padding:4px;gap:4px;border-radius:var(--control)}
+#design .sets span{height:42px;background:none;border:0;border-radius:8px;font-size:13px;padding:0;color:var(--muted)}
+#design .sets input:checked+span{background:#fff;color:var(--active);box-shadow:0 2px 6px #19244a14}
+.options{display:grid;gap:34px;margin-top:12px}
+#order .paints>div{gap:clamp(10px,1.26vw,19px)}
+#order .paints span{width:clamp(33px,3.1vw,46px);box-shadow:inset 0 0 0 1px #00000014}
+#order .paints legend{margin-bottom:17px}
+.paints output{font-size:14px}
 #design .paints input:checked+span{outline:2px solid var(--active)}
-#design .paints input:focus-visible+span{outline-offset:5px;outline-style:dashed}
 #design .paints label:has([value="5"]) svg{color:#151b29}
-#design .extras{padding-block:17px 6px;gap:12px}
-#design .logo-select{height:40px}
-#design .logo-select select{font-size:13px}
-#design .toggle{font-size:13px}
-#design #reference{margin-top:12px}
-#fixed{background:var(--stage);border-radius:var(--control);overflow:hidden}
-#fixed img{height:145px}
-#fixed>div{padding:16px 18px}
-#fixed b{font-size:15px}
-#fixed p{font-size:14px;margin-top:5px;color:var(--muted);line-height:1.75}
-.vehicle-row{grid-area:vehicle;padding:21px 0 25px 12px;border-top:1px solid var(--line);margin-top:22px;gap:24px;align-items:end}
-.vehicle-row .vehicle{flex:1;min-width:0}
-.vehicle-row .field input,#design .vehicle-row .cta{height:51px;min-height:51px;border-radius:var(--control)}
-#design .vehicle-row .cta{min-width:26%;gap:15px;padding:10px 20px}
-#design .field span{margin-bottom:8px;font-size:13px}
-.for-teams{width:fit-content;margin:24px auto 0;gap:12px;font-size:14px;font-weight:500;color:var(--muted)}
-.for-teams strong{gap:5px;color:var(--active);font-weight:660}
-.for-teams:hover strong{text-decoration:underline}
+#design #reference{margin-top:24px}
+.accessory+.accessory{margin-top:24px}
+.accessory:first-child>div{grid-template-columns:repeat(2,minmax(0,1fr))}
+.accessory label>span{height:100%;text-align:center;line-height:1.45;padding:21px 4px 12px;gap:10px;font-size:13px;font-weight:610}
+.accessory-icon{height:46px;width:94%;max-width:110px;filter:drop-shadow(0 3px 3px #0f24411f)}
+#selection{display:grid;grid-template-columns:auto 1fr;margin:0;font-size:14px;line-height:1.45}
+#selection>*{margin:0;padding-block:11px;border-bottom:1px solid var(--line)}
+#selection dt{color:var(--muted);padding-right:10px}
+#selection dd{text-align:right;font-weight:650;overflow-wrap:anywhere}
+#selection dd[style]:before{content:'';display:inline-block;width:13px;height:13px;vertical-align:-1px;border-radius:50%;background:var(--shade);margin-right:8px}
 .full-car{width:min(94vw,56dvh);background:#eef2f7;color:#15243a}
 .large-auto{padding:22px}
 .large-auto .auto{max-height:77dvh}
 .large-auto h2{font-size:19px;margin-bottom:20px;letter-spacing:-.02em}
-@media(max-width:1120px){
-  #design #order{grid-template-columns:51% minmax(0,1fr);padding-right:20px}
-  .stock,.finish{padding-left:20px}
-  .material-options label>span{padding:9px 7px;gap:7px}
-  .material-options img,.material-options label:last-child img{width:27px}
-  .material-options b{font-size:13px}
-  #design .paints>div{gap:12px}
-  .stage{padding:17px}
-  .art-note{font-size:11px}
-  #design .logo-select select{font-size:12px}
-  .fit .fit-hero .actions{gap:14px}
-  .fit .fit-hero .cta{padding-inline:16px;font-size:13px}
-}
-@media(max-width:900px){
-  .fit .hero-text .actions{flex-wrap:wrap;gap:8px 17px}
-  #design .material-options{gap:7px}
-  #design .material-options label>span{gap:5px}
-  #design .paints span{width:28px}
-  #design .paints>div{gap:10px}
-  .stage-title>span{flex-direction:column;align-items:start;gap:2px}
-  .stage-title small{border:none;padding:0}
-  .stage-title b{font-size:14px}
-  .art-note{flex-wrap:wrap;gap:6px}
-  #design .extras{flex-wrap:wrap}
-  #design .vehicle-row .cta{min-width:0;font-size:13px}
-  #design .field input{font-size:14px}
-}
-@media(max-width:740px){
-  .fit .fit-hero h1{font-size:min(8.1vw,49px)}
-  .fit .hero-text .actions{gap:14px}
-  .fit .fit-hero .hero-text .actions{gap:12px}
-  .fit .fit-hero .hero-text .actions .cta{font-size:12px;gap:6px;padding-inline:12px}
-  .fit .hero-text p{text-wrap:pretty}
-  .fit .fit-hero .cta{gap:8px;font-size:12px;padding-inline:13px}
-  .fit .fit-hero .text-link{font-size:12px}
-  .fit .hero-text p{max-width:32em}
-  .fit .b2b-link{font-size:12px}
-  .fit #smallNav .b2b-link{font-size:16px}
-  #design,body[data-studio] #design{padding:34px 0 30px}
-  .design-title{flex-direction:column;align-items:start;gap:16px;margin-bottom:18px}
-  #design h1,#design h2{font-size:26px}
-  #design #order,#design[data-layout] #order{grid-template-columns:100%;grid-template-areas:"stage" "stock" "finish" "vehicle";padding:0;--frame:17px;gap:0;overflow:visible}
-  #design .stage{padding:14px;margin:8px;min-height:0;border-radius:10px}
-  .stage-title>span{flex-direction:row;gap:9px;align-items:center}
-  #design .stage-title b{font-size:13px;letter-spacing:-.01em}
-  .stage-title small{font-size:11px;border-left:1px solid var(--line);padding-left:9px}
-  .stage-title>div{gap:6px}
-  #design .round{width:33px;height:33px}
-  .art-note{font-size:10px;justify-content:center}
-  .art-note span:first-child{display:none}
-  .overhead{padding:12px 0}
-  #design .stock,#design .finish{padding:0 17px}
-  #design .stock{padding-top:10px}
-  #design #order legend{font-size:13px;margin-bottom:9px}
-  #design .sets,#design[data-layout=Night] .sets{margin:15px 0}
-  #design .sets span{font-size:12px;height:35px}
-  #design .material-options img,#design .material-options label:last-child img{width:23px}
-  #design .material-options b{font-size:12px}
-  #design .material-options label>span{justify-content:center;padding:8px 3px}
-  #design .material-options{gap:6px;grid-template-columns:1fr 1fr 1fr}
-  #design .paints>div{max-width:370px;gap:0;justify-content:space-between}
-  #design .paints:has([name=mat])>div{justify-content:start;gap:18px}
-  #design .paints span{width:clamp(25px,7.2vw,34px)}
-  #design .options{gap:15px}
-  #design .extras{padding:14px 0 0;gap:12px;flex-wrap:wrap}
-  #design .toggle{font-size:12px;gap:6px}
-  #design .logo-select{max-width:100%}
-  #design .logo-select select{font-size:11px}
-  #design .vehicle-row,#design[data-layout] .vehicle-row{margin:17px 17px 0;flex-direction:column;padding:15px 0 17px;align-items:stretch;gap:15px}
-  #design .field span{font-size:12px}
-  #design .field input{font-size:13px;height:44px}
-  #design .vehicle-row .cta{width:100%;height:48px;min-height:48px}
-  .for-teams{display:flex;flex-direction:column;gap:5px;text-align:center;font-size:13px;margin-top:20px}
-  .for-teams>svg{display:none}
-}
-@media(max-width:370px){
-  .fit .fit-hero .text-link{font-size:11px}
-  .fit .fit-hero .cta{font-size:11px;padding-inline:10px}
-  .fit .hero-text .actions{gap:10px}
-  #design .stage-title>span{flex-direction:column;align-items:start;gap:2px}
-  #design .stage-title small{padding:0;border:none}
-  #design .stock,#design .finish{padding-inline:13px}
-  #design .material-options b{font-size:11px}
-  #design .material-options img,#design .material-options label:last-child img{width:19px}
-  #design .paints:has([name=mat])>div{gap:12px}
-}
-#design[data-layout=Studio] .material-options{grid-template-columns:repeat(3,minmax(0,1fr))}
-.material-heading{width:100%;line-height:28px}
-.material-heading button{float:right;display:inline-flex;align-items:center;gap:6px;font-weight:600;color:var(--active);font-size:13px;min-height:28px}
 .texture-view{width:min(92vw,790px)}
 .texture-view h2{font-size:18px;letter-spacing:0;padding:18px 26px}
 .texture-view img{width:100%;max-height:70dvh;object-fit:contain;background:#101c35}
-#design[data-layout=Studio] .material-options label>span{flex-direction:column;overflow:hidden;gap:0;padding:0;background:white}
-#design[data-layout=Studio] .material-options label img{display:block;width:100%;height:clamp(90px,7.8vw,132px);aspect-ratio:auto;border-radius:0;object-fit:cover}
-#design[data-layout=Studio] .material-options label:nth-child(2) img{object-position:50% 75%;filter:brightness(1.24)}
-#design[data-layout=Studio] .material-options label:last-child img{object-position:45% 54%;filter:brightness(1.16)}
-#design[data-layout=Studio] .material-options b{display:block;padding:9px 0;font-size:14px}
-#design[data-layout=Studio] .material-options input:checked+span{background:#e9f1ff;box-shadow:0 0 0 1px var(--active)}
-#design[data-layout=Studio] .material-options input:checked+span svg{display:block;position:absolute;right:6px;top:6px;width:23px;height:23px;border-radius:50%;background:white;color:var(--active);padding:4px}
-@media(max-width:760px){
- #design[data-layout=Studio] .material-options label img{height:clamp(82px,24vw,132px)}
- #design[data-layout=Studio] .material-options b{font-size:13px}
+@media(max-width:1120px){
+  .fit .fit-hero .actions{gap:14px}
+  .fit .fit-hero .cta{padding-inline:16px;font-size:13px}
+  #design{--gutter:24px}
+  #order{grid-template-columns:49% minmax(0,1fr)}
+  .stage{padding:16px}
+  .stage-title>span{gap:8px}
+  .stage-title b{font-size:14px}
+  .stage-title small{font-size:12px;padding-left:8px}
+  .art-note{font-size:11px}
+  .accessory label>span{font-size:12px}
+}
+@media(max-width:900px){
+  .fit .hero-text .actions{flex-wrap:wrap;gap:8px 17px}
+  #find{gap:14px;padding:15px;margin-bottom:-44px}
+  #find .cta{min-width:140px}
+  .mini-car{width:114px}
+  .launch-copy strong{font-size:18px}
+  .launch-copy span{font-size:12px}
+  #design{--gutter:20px}
+  #order{grid-template-columns:45% minmax(0,1fr)}
+  #order .paints>div{gap:0;justify-content:space-between;max-width:390px}
+  #order .paints:has([name=mat])>div{justify-content:start;gap:clamp(12px,2.3vw,22px)}
+  .material-options,.accessory>div{gap:8px}
+  .stage-title>span{flex-direction:column;align-items:start;gap:2px}
+  .stage-title small{padding:0;border:none}
+}
+@media(max-width:740px){
+  .fit .fit-hero h1{font-size:min(8.1vw,49px)}
+  .fit .fit-hero .hero-text .actions{gap:12px}
+  .fit .fit-hero .hero-text .actions .cta{font-size:12px;gap:6px;padding-inline:12px}
+  .fit .hero-text p{text-wrap:pretty;max-width:32em}
+  .fit .fit-hero .text-link,.fit .b2b-link{font-size:12px}
+  .fit #smallNav .b2b-link{font-size:16px}
+  #find{display:grid;grid-template-columns:1fr auto;gap:12px;padding:15px;margin-bottom:-78px}
+  .mini-car{grid-column:2;grid-row:1;width:clamp(83px,24vw,135px)}
+  .launch-copy{grid-column:1;grid-row:1}
+  .launch-copy strong{font-size:16px}
+  .launch-copy span{font-size:11px;line-height:1.55}
+  #find .cta{grid-column:1/-1;width:100%;min-height:44px;border-radius:10px;font-size:13px}
+  .benefits .wrap{padding-top:112px}
+}
+@media(max-width:740px) and (orientation:portrait),(max-width:590px){
+  #design{width:100vw;height:100dvh;border-radius:0;--gutter:clamp(16px,5vw,32px)}
+  #order{padding:env(safe-area-inset-top) 0 0;grid-template-columns:100%;grid-template-rows:auto clamp(142px,31dvh,360px) auto minmax(0,1fr) auto;grid-template-areas:"bar" "stage" "progress" "steps" "actions"}
+  .studio-bar{padding:10px var(--gutter)}
+  .studio-bar h2{font-size:16px}
+  #design .round{width:36px;height:36px}
+  .stage{margin:0 10px;padding:10px 12px 7px;border-radius:14px}
+  .stage-title>span{flex-direction:row;gap:8px;align-items:center}
+  .stage-title b{font-size:13px}
+  .stage-title small{font-size:11px;padding-left:8px;border-left:1px solid #cdd8e9}
+  .stage-title>div{gap:5px}
+  .stage-title>div .round{margin-block:-2px}
+  .overhead{padding:3px 0}
+  .overhead .auto{filter:drop-shadow(0 6px 5px #15213338)}
+  .art-note{font-size:10px;gap:6px;line-height:17px}
+  .studio-progress{padding:18px var(--gutter) 10px}
+  .step-heading{margin-top:15px}
+  .step-heading h3{font-size:21px}
+  .step-heading span{font-size:12px}
+  .steps{padding-bottom:14px}
+  .vehicle-fields{gap:13px}
+  #order legend,.field>span:first-child{margin-bottom:6px;font-size:13px}
+  #design .entry input{height:46px}
+  .for-teams{margin-top:16px;font-size:12px}
+  .studio-actions{padding:12px 0 max(12px,env(safe-area-inset-bottom));gap:8px}
+  .studio-actions .cta{min-height:48px;padding:10px 14px;min-width:58%;gap:8px;font-size:13px}
+  .studio-actions .text-link{font-size:13px;gap:5px}
+  .material-options label img{height:clamp(84px,12dvh,128px)}
+  .material-options b{font-size:13px;padding:6px 0}
+  #design .sets{margin-top:15px}
+  #design .sets span{font-size:12px;height:38px}
+  .steps p{font-size:13px;margin-top:12px}
+  #order .paints span{width:clamp(29px,9.3vw,43px)}
+  #order .paints:has([name=mat])>div{gap:clamp(12px,5vw,27px)}
+  #order .paints legend{margin-bottom:14px;font-size:14px}
+  .accessory+.accessory{margin-top:17px}
+  .accessory label>span{font-size:12px;gap:6px;padding:17px 3px 9px}
+  .accessory input:checked+span>svg:last-child{width:18px;height:18px;top:3px;right:3px;padding:3px}
+  #selection{font-size:13px}
+  #selection>*{padding-block:8px}
+}
+@media(max-width:370px){
+  .fit .fit-hero .text-link{font-size:11px}
+  .fit .fit-hero .hero-text .actions .cta{font-size:11px;padding-inline:10px}
+  .launch-copy strong{font-size:14px}
+  #design .sets span,.accessory label>span{font-size:11px}
+  .stage-title small{font-size:10px}
+  #selection{font-size:12px}
+}
+@media(max-height:700px){
+  .studio-bar{padding-block:6px}
+  .studio-progress{padding-block:10px 5px}
+  .step-heading{margin-top:8px}
+  .studio-actions{padding-block:7px}
+  .studio-actions .cta{min-height:42px;padding-block:8px}
+  .vehicle-fields{gap:9px}
+  #design .entry input{height:42px}
+  .for-teams{margin-top:10px}
+}
+@media(max-height:530px) and (min-width:591px){
+  #design{width:100vw;height:100dvh;border-radius:0;--gutter:15px}
+  #order{padding:6px 0 6px 6px;grid-template-columns:43% minmax(0,1fr)}
+  .stage{padding:10px}
+  .art-note{font-size:10px}
+  .studio-bar,.studio-progress{padding-block:3px}
+  .step-heading{margin-top:5px}
+  .step-heading h3{font-size:17px}
+  #design .round{width:32px;height:32px}
+  .studio-actions{padding-block:4px 0}
+  .studio-actions .cta{min-width:0;padding-inline:10px;font-size:12px}
+  .studio-actions .text-link{font-size:12px}
+  #order .paints span{width:28px}
+}
+@media(max-height:530px) and (max-width:590px){
+  #order{grid-template-rows:auto 23dvh auto minmax(0,1fr) auto}
+  .stage{display:flex}
+  .stage-title>span,.art-note,.stage-title [data-do=reset-finish]{display:none}
+  .stage-title{position:absolute;right:10px;top:10px}
+  .overhead{width:100%}
+}
+@media(min-height:531px) and (max-height:660px) and (max-width:590px){
+  #order{grid-template-rows:auto 28dvh auto minmax(0,1fr) auto}
+  .accessory-icon{height:32px}
+  .accessory label>span{gap:4px;padding:12px 2px 7px}
+  .accessory+.accessory{margin-top:9px}
+  #selection>*{padding-block:5px}
+  .material-options label img{height:80px}
+  .steps p{font-size:12px;margin-top:7px}
+  #design .sets{margin-top:7px}
+  #design .sets span{height:33px}
 }
