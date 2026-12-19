@@ -669,6 +669,72 @@ nav{background:#0a1528;box-shadow:0 1px 0 #ffffff18}
  body.quote-action-visible .order-bar,body:has(#quote :is(input,select):focus) .order-bar,body:has(#preview[open]) .order-bar{display:none}
 }
 
+#quote.has-quote-modal{display:block;padding-block:clamp(27px,5vw,60px)}
+.quote-launch{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.quote-launch h2{font-size:clamp(23px,3vw,37px);line-height:1.24;margin:0 0 8px}
+.quote-launch p:last-child{max-width:58ch;color:#dbe7ff;line-height:1.5}
+.quote-launch .btn-primary{white-space:nowrap}
+#quote-dialog{position:fixed;inset:0;margin:auto;width:min(590px,calc(100% - 24px));max-width:none;max-height:calc(100dvh - 28px);overflow:hidden;padding:0;background:#fff;color:#122344;text-align:start;border:1px solid #e1e8f4;border-radius:21px;box-shadow:0 28px 95px #020c28a8}
+#quote-dialog.quote-design-open{width:min(940px,calc(100% - 24px))}
+#quote-dialog::backdrop{background:#020b20cc}
+.quote-modal-visible{overflow:hidden}
+#quote-dialog .quote-body{max-height:calc(100dvh - 30px);overflow:auto;overscroll-behavior:contain}
+#quote-dialog #price-request{display:grid;padding:clamp(17px,4vw,27px);gap:13px;box-shadow:none;border-radius:0;min-width:0}
+#quote-dialog button:not(.quote-close){position:static;width:auto;height:auto}
+#quote-dialog .quote-close{width:44px;height:44px;min-height:44px;position:absolute;z-index:2;top:10px;right:11px;padding:0;border-radius:12px;background:#edf2fa;color:#14274b;font-size:26px;line-height:1}
+#quote-dialog .quote-heading{padding-inline-end:48px}
+#quote-dialog .quote-heading h2{font-size:clamp(23px,4.5vw,32px)!important;margin-bottom:0}
+.quote-progress{display:flex;gap:5px;margin:1px 0 9px}
+.quote-progress i{flex:1;height:4px;border-radius:8px;background:#e0e8f5}
+.quote-progress i.is-done{background:#3259a9}
+.quote-step-current{padding:0;margin:0}
+.quote-step-count{font-size:13px;color:#3d5b91;font-weight:800}
+.quote-step-current h3{font-size:clamp(20px,4.5vw,27px);line-height:1.2;margin:3px 0}
+.quote-step-current h3:focus{outline:none}
+.quote-step-hint{font-size:14px;line-height:1.45;color:#4b5e7a;margin:4px 0 12px}
+.quote-step-panel label{display:grid;gap:5px;font-weight:800}
+.quote-step-panel label>span{font-size:14px}
+.quote-step-panel label :is(input,select){width:100%;min-height:48px;border:1px solid #adbfda;background:#f5f8fd;color:#14274b;padding:9px 10px;border-radius:10px;font:inherit;font-size:16px}
+.quote-step-panel .quote-native-choice,#quote-dialog [hidden]{display:none!important}
+.quote-choice-cards{display:grid;gap:8px}
+#quote-dialog .quote-choice-cards button{display:flex;align-items:center;gap:11px;min-height:54px;padding:9px;text-align:left;line-height:1.3;background:#f6f8fc;color:#14274b;border:1px solid #d4dff1;border-radius:11px}
+#quote-dialog .quote-choice-cards button[aria-pressed=true]{background:#eaf1ff;border-color:#3156a4}
+.quote-choice-cards img{width:58px;height:42px;flex:0 0 58px;object-fit:cover;border-radius:6px}
+.quote-choice-cards small{display:block;text-align:left!important;font-size:12px;margin-top:3px;color:#425676}
+.quote-card-check{margin-inline-start:auto;min-width:26px;text-align:center;color:#164c9b;opacity:0}
+[aria-pressed=true] .quote-card-check{opacity:1}
+.quote-flow-actions{display:flex;gap:8px;align-items:stretch}
+#quote-dialog .quote-flow-actions button{min-height:46px;flex:1;padding:8px 10px;font-size:14px;border-radius:10px}
+#quote-dialog .quote-flow-actions .quote-back{flex:0 0 auto;padding-inline:14px;background:#e9effa}
+.quote-result{font-size:13px;font-weight:750;color:#3a5074;padding:8px 10px;background:#edf3fc;border-radius:8px;overflow-wrap:anywhere}
+.quote-design-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:12px;align-items:start}
+#quote-dialog .quote-design-grid .studio{grid-column:1;grid-row:1}
+#quote-dialog #quote-design{grid-column:2;grid-row:1}
+.quote-design-grid #chosen{grid-column:1/-1;grid-row:2}
+#quote-dialog .studio{background:radial-gradient(ellipse at 50% 37%,#2b4372,#0d1c37 76%);border:1px solid #233d65;border-radius:15px;padding:10px 8px 6px;min-width:0}
+#quote-dialog .studio>strong,#quote-dialog .studio>p{display:none}
+#quote-dialog .studio>small{display:block;color:#dee8fa;font-size:12px;padding:4px 3px}
+#quote-dialog .quote-design-fields{padding:10px}
+#quote-dialog .quote-design-fields .extras label{display:flex;align-items:center;min-height:44px}
+#quote-dialog .quote-design-fields .extras label input[type=checkbox]{width:20px;height:20px;min-height:0;margin:0;padding:0}
+#quote-dialog .quote-design-fields .extras .logo-choice{flex-wrap:nowrap}
+#eva3d-canvas{display:block;width:100%;height:clamp(190px,31vw,340px);touch-action:none;cursor:grab;border-radius:10px;background:linear-gradient(180deg,#14274355,#121a4599)}
+#eva3d-canvas:active{cursor:grabbing}
+#quote-dialog .eva3d-control{display:flex;align-items:center;justify-content:space-between;gap:4px;padding:2px 4px}
+#quote-dialog .eva3d-control p{font-size:11px;color:#e4edff}
+#quote-dialog .eva3d-control button{padding:6px 8px;min-height:36px;background:#213960;color:#fff;font-size:11px}
+#quote-dialog :is(button,select,input,canvas):focus-visible{outline:3px solid #416cb8;outline-offset:2px}
+@media(max-width:630px){
+ .quote-design-grid{grid-template-columns:1fr;gap:8px}#quote-dialog #quote-design{grid-column:1;grid-row:2}.quote-design-grid #chosen{grid-column:1;grid-row:3}
+ #quote-dialog #price-request{padding:14px;gap:9px}
+ #quote-dialog .quote-design-fields{gap:11px}
+ #eva3d-canvas{height:199px}
+ body.quote-modal-visible .order-bar{display:none}
+ #quote-dialog.quote-design-open .quote-step-hint{margin-bottom:8px}
+}
+
+.quote-vehicle{display:grid;gap:10px}
+
 </style><script src="/site-metrics.js" defer></script></head>
 <body>
 <a class="skip-retail" href="#main"><span class="ge-text">შინაარსზე გადასვლა</span><span class="en-text">Skip to content</span></a>
@@ -1283,7 +1349,7 @@ document.getElementById('price-request').addEventListener('submit',e=>{
  e.preventDefault();
  const data=new FormData(e.currentTarget);
  const en=document.documentElement.lang==='en';
- const car=data.get('car').trim();
+ const car=[e.currentTarget.dataset.quoteMake,data.get('car').trim()].filter(Boolean).join(' ');
  if(!car){
    controls.car.setCustomValidity(en?'Enter your car’s make and model.':'მიუთითე მანქანის მარკა და მოდელი.');
    controls.car.reportValidity();
@@ -1357,7 +1423,7 @@ document.getElementById('price-request').addEventListener('submit',e=>{
             document.documentElement.lang='ka';langBtn.textContent = 'EN';
         }
         for (const option of document.querySelectorAll('#price-request select option')) {
-            option.textContent = option.dataset[document.documentElement.lang];
+            if (option.dataset[document.documentElement.lang] !== undefined) option.textContent = option.dataset[document.documentElement.lang];
         }
         controls.car.placeholder = english ? 'e.g. Toyota Prius' : 'მაგ. Toyota Prius';
         controls.year.placeholder = english ? 'e.g. 2019' : 'მაგ. 2019';
@@ -1420,6 +1486,366 @@ document.getElementById('price-request').addEventListener('submit',e=>{
     block.hidden = false;
   }).catch(() => {});
 })();
+</script>
+<script>
+/* Hardware-accelerated sample geometry. Rotating and recolouring do not rewrite the vertex data. */
+window.makeMoargeEvaScene=({canvas,controls,fallback,fields})=>{
+ let gl;
+ try{gl=canvas.getContext('webgl',{alpha:true,antialias:true,depth:true,powerPreference:'low-power'});}catch{}
+ if(!gl)return null;
+ const vertex=`
+ attribute vec3 position, normal; attribute float kind;
+ uniform vec3 rightAxis, upAxis, depthAxis; uniform vec2 scale;
+ varying vec3 vPosition,vNormal; varying float vKind;
+ void main(){
+    vPosition=position;vNormal=normal;vKind=kind;
+    gl_Position=vec4(dot(position,rightAxis)*scale.x,dot(position,upAxis)*scale.y,-dot(position,depthAxis)*0.18,1.0);
+ }`;
+ const fragment=`
+ #ifdef GL_FRAGMENT_PRECISION_HIGH
+ precision highp float;
+ #else
+ precision mediump float;
+ #endif
+ varying vec3 vPosition,vNormal; varying float vKind;
+ uniform vec3 matColor,edgeColor;
+ float hexDist(vec2 q){
+    const vec2 grid=vec2(1.,1.7320508);
+    vec2 a=mod(q+grid*.5,grid)-grid*.5;
+    vec2 b=mod(q,grid)-grid*.5;
+    vec2 t=abs(dot(a,a)<dot(b,b)?a:b);
+    return max(t.x, t.x*.5+t.y*.8660254);
+ }
+ void main(){
+   vec3 n=normalize(vNormal);
+   float light=max(0.,dot(n,normalize(vec3(-.36,.84,-.41))));
+   vec3 color=matColor*(.56+.53*light)+vec3(.052,.068,.09)*light;
+   if(vKind<.5){
+     float h=hexDist(vPosition.xz*15.);
+     float edge=smoothstep(.375,.451,h)-smoothstep(.466,.498,h)*.6;
+     float inset=smoothstep(.36,.42,h);
+     color=color*(.83+.20*inset)+vec3(.13,.15,.17)*edge;
+   }else if(vKind<1.5){
+     float fleck=.94+.06*cos(vPosition.x*870.+vPosition.z*804.);
+     color=(edgeColor*(.56+.49*light)+vec3(.025))*fleck;
+   }else if(vKind<2.5){
+     color=matColor*(.34+.30*light)+vec3(.018,.024,.034);
+   }else{
+     float rib=smoothstep(.38,.64,.5+.5*cos(vPosition.x*182.));
+     color=mix(vec3(.11,.14,.20),vec3(.63,.70,.76),rib)*(.55+.49*light);
+   }
+   gl_FragColor=vec4(color,1.);
+ }`;
+ const make=(type,src)=>{const sh=gl.createShader(type);gl.shaderSource(sh,src);gl.compileShader(sh);if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(sh));return sh;};
+ let program;
+ try{
+   program=gl.createProgram();gl.attachShader(program,make(gl.VERTEX_SHADER,vertex));gl.attachShader(program,make(gl.FRAGMENT_SHADER,fragment));gl.linkProgram(program);
+   if(!gl.getProgramParameter(program,gl.LINK_STATUS))return null;
+ }catch{return null;}
+ const cube=(x)=>x*x;
+ const area=(q)=>q.reduce((acc,a,i)=>{const b=q[(i+1)%q.length];return acc+a[0]*b[1]-b[0]*a[1];},0);
+ const cross=(a,b,c)=>(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]);
+ const driver=[[-.9,-.52],[.46,-.56],[.9,-.34],[.93,.60],[.74,.95],[-.53,.97],[-.82,.72],[-.9,.17],[-.72,-.02]];
+ const passenger=[[-.84,-.62],[.52,-.63],[.83,-.46],[.95,.69],[.71,.94],[-.67,.94],[-.91,.68],[-.98,-.18]];
+ const rear=[[-.99,-.49],[-.75,-.75],[-.38,-.76],[-.24,-.47],[.24,-.47],[.39,-.76],[.76,-.74],[.99,-.5],[.96,.49],[.71,.68],[.25,.60],[-.25,.60],[-.72,.68],[-.96,.49]];
+ const cargo=[[-.97,-.63],[-.70,-.92],[.70,-.92],[.97,-.63],[.89,.56],[.71,.80],[-.71,.80],[-.89,.56]];
+ const pad=[[-.87,-.8],[.83,-.8],[.94,-.52],[.94,.63],[.78,.80],[-.82,.80],[-.95,.59],[-.95,-.59]];
+ const contour=(c,x,z,sx,sz)=>c.map(([a,b])=>[a*sx+x,b*sz+z]);
+ function mesh(kit,wantsPad,logos){
+    const out=[];
+    const emit=(p,normal,kind)=>out.push(...p,...normal,kind);
+    function triangle(a,b,c,n,k){emit(a,n,k);emit(b,n,k);emit(c,n,k);}
+    function cap(q,y,k){
+       const order=q.map((_,i)=>i);if(area(q)<0)order.reverse();
+       const up=[0,1,0], at=i=>[q[i][0],y,q[i][1]];
+       let max=q.length*q.length;
+       while(order.length>2&&max--){
+          let found=false;
+          for(let i=0;i<order.length;i++){
+             const a=order[(i+order.length-1)%order.length],b=order[i],c=order[(i+1)%order.length];
+             if(cross(q[a],q[b],q[c])<=1e-7)continue;
+             if(order.some(j=>![a,b,c].includes(j)&&cross(q[a],q[b],q[j])>=0&&cross(q[b],q[c],q[j])>=0&&cross(q[c],q[a],q[j])>=0))continue;
+             triangle(at(a),at(b),at(c),up,k);order.splice(i,1);found=true;break;
+          }
+          if(!found)break;
+       }
+    }
+    function solid(q,y,k,depth=.075){
+       if(area(q)<0)q=q.slice().reverse();
+       const x=q.reduce((sum,p)=>sum+p[0],0)/q.length,z=q.reduce((sum,p)=>sum+p[1],0)/q.length;
+       const ring=(s,yy)=>q.map(([a,b])=>[(a-x)*s+x,yy,(b-z)*s+z]);
+       const base=ring(.975,y-depth),side=ring(1,y-.026),rim=ring(1,y-.012),inner=ring(.949,y);
+       const bands=[[base,side,2,0],[side,rim,k===3?3:1,0],[rim,inner,k===3?3:1,.70]];
+       for(const [lower,upper,kind,rise] of bands)for(let i=0;i<q.length;i++){
+          const j=(i+1)%q.length,dx=q[j][0]-q[i][0],dz=q[j][1]-q[i][1],l=Math.sqrt(cube(dx)+cube(dz));
+          const n=[dz/l,rise,-dx/l];
+          triangle(lower[i],lower[j],upper[j],n,kind);triangle(lower[i],upper[j],upper[i],n,kind);
+       }
+       cap(inner.map(p=>[p[0],p[2]]),y,k);
+    }
+    const both=kit===2,boot=kit===1;
+    if(!boot){
+       const z=both?-1.31:-.51;
+       solid(contour(driver,-.72,z,.59,.76),0,0);
+       solid(contour(passenger,.72,z,.59,.76),0,0);
+       solid(contour(rear,0,z+1.39,1.20,.53),0,0);
+       if(wantsPad)solid(contour(pad,-.72,z+.29,.27,.19),.022,3,.020);
+       if(logos>=1)solid(contour(pad,-.72,z-.36,.15,.056),.017,3,.018);
+       if(logos>=2)solid(contour(pad,.72,z-.36,.15,.056),.017,3,.018);
+    }
+    if(boot||both)solid(contour(cargo,0,both?1.19:0,1.30,.76),0,0);
+    return new Float32Array(out);
+ }
+ const buffers=new Map(),loc={},attrs={};
+ for(const k of ['rightAxis','upAxis','depthAxis','scale','matColor','edgeColor'])loc[k]=gl.getUniformLocation(program,k);
+ for(const k of ['position','normal','kind'])attrs[k]=gl.getAttribLocation(program,k);
+ function getBuffer(kit,pad,logos){
+    const key=kit+':'+pad+':'+logos;
+    if(!buffers.has(key)){
+       const data=mesh(kit,pad,logos),buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buffer);
+       gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW);buffers.set(key,[buffer,data.length/7]);
+    }
+    return buffers.get(key);
+ }
+ const color=(k)=>{const val=fields[k].value||'#303748';return [1,3,5].map(i=>parseInt(val.slice(i,i+2),16)/255);};
+ let yaw=-.29,pitch=.95,targetYaw=yaw,targetPitch=pitch,raf=0,last=0,drag=null;
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ function render(now){
+    raf=0;
+    if(!canvas.isConnected||canvas.hidden||!canvas.getClientRects().length)return;
+    const dt=last?Math.min(now-last,50):16;last=now;
+    const a=reduced.matches?1:1-Math.exp(-dt/32);
+    yaw+=(targetYaw-yaw)*a;pitch+=(targetPitch-pitch)*a;
+    if(Math.abs(targetYaw-yaw)<=.0001)yaw=targetYaw;
+    if(Math.abs(targetPitch-pitch)<=.0001)pitch=targetPitch;
+    const rect=canvas.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2);
+    const w=Math.max(1,Math.round(rect.width*dpr)),h=Math.max(1,Math.round(rect.height*dpr));
+    if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}
+    const aspect=w/h,kit=fields.kit.selectedIndex;
+    const usable=kit===2?Math.min(.51,aspect*.47):Math.min(.61,aspect*.58);
+    const c=Math.cos(yaw),s=Math.sin(yaw),sp=Math.sin(pitch),cp=Math.cos(pitch);
+    gl.viewport(0,0,w,h);gl.enable(gl.DEPTH_TEST);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+    gl.useProgram(program);
+    gl.uniform3f(loc.rightAxis,c,0,s);
+    gl.uniform3f(loc.upAxis,s*sp,cp,-c*sp);
+    gl.uniform3f(loc.depthAxis,-s*cp,sp,c*cp);
+    gl.uniform2f(loc.scale,usable/aspect,usable);
+    gl.uniform3fv(loc.matColor,color('mat'));gl.uniform3fv(loc.edgeColor,color('trim'));
+    const [buf,count]=getBuffer(kit,kit!==1&&fields.heel.checked,kit===1?0:Number(fields.logo.value));
+    gl.bindBuffer(gl.ARRAY_BUFFER,buf);
+    for(const [name,size,offset] of [['position',3,0],['normal',3,12],['kind',1,24]]){
+      gl.vertexAttribPointer(attrs[name],size,gl.FLOAT,false,28,offset);gl.enableVertexAttribArray(attrs[name]);
+    }
+    gl.drawArrays(gl.TRIANGLES,0,count);
+    if(yaw!==targetYaw||pitch!==targetPitch)refresh();
+ }
+ function refresh(){if(!raf)raf=requestAnimationFrame(render);}
+ const clamp=(v,min,max)=>Math.min(max,Math.max(min,v));
+ const step=(x,y)=>{targetYaw+=x;targetPitch=clamp(targetPitch+y,.29,1.54);refresh();};
+ canvas.addEventListener('pointerdown',e=>{
+     if(drag!==null||e.button!==0)return;
+     drag=[e.pointerId,e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId);
+ });
+ canvas.addEventListener('pointermove',e=>{
+     if(!drag||e.pointerId!==drag[0])return;
+     step((e.clientX-drag[1])*.011,(e.clientY-drag[2])*.009);
+     drag=[e.pointerId,e.clientX,e.clientY];
+ });
+ canvas.addEventListener('lostpointercapture',()=>drag=null);
+ canvas.addEventListener('keydown',e=>{
+     const dirs={ArrowLeft:[-.15,0],ArrowRight:[.15,0],ArrowUp:[0,.10],ArrowDown:[0,-.10]};
+     if(!dirs[e.key])return;e.preventDefault();step(...dirs[e.key]);
+ });
+ controls.querySelector('#eva3d-reset').onclick=()=>{targetYaw=-.29;targetPitch=.95;refresh();};
+ canvas.addEventListener('webglcontextlost',()=>{canvas.hidden=controls.hidden=true;fallback.removeAttribute('hidden');});
+ new ResizeObserver(refresh).observe(canvas);
+ canvas.hidden=controls.hidden=false;fallback.setAttribute('hidden','');
+ refresh();
+ return {refresh};
+};
+
+(() => {
+ if (!('HTMLDialogElement' in window) || !HTMLDialogElement.prototype.showModal) return;
+ const root=document.getElementById('quote'), form=document.getElementById('price-request'), fields=form.elements;
+ const studio=root.querySelector('.studio'), studioTitle=studio.querySelector('h2');
+ const oldDetails=document.getElementById('details'), design=document.getElementById('quote-design');
+ const art=document.getElementById('quote-preview'), send=form.querySelector('[type=submit]');
+ const pair=(ka,en)=>'<span class="ge-text">'+ka+'</span><span class="en-text">'+en+'</span>';
+ const dialog=document.createElement('dialog');
+ dialog.id='quote-dialog'; dialog.setAttribute('aria-labelledby','quote-modal-title');
+ const title=form.querySelector('#quote-title');title.id='quote-modal-title';
+ studioTitle.hidden=true;
+ dialog.innerHTML='<button class="quote-close" type="button">×</button><div class="quote-body"></div>';
+ const close=dialog.querySelector('.quote-close'), body=dialog.querySelector('.quote-body');
+ const welcome=document.createElement('div');
+ welcome.className='quote-launch';
+ welcome.innerHTML='<div><p class="hero-kicker">MOARGE / '+pair('ავტოხალიჩები','CAR MATS')+'</p><h2 id="quote-title">'+pair('შენს მანქანაზე მორგებული კომპლექტი','A set tailored to your vehicle')+'</h2><p>'+pair('აირჩიე მანქანა, კომპლექტი და მასალა. EVA-ს დიზაინი 3D-ში ნახე.','Choose the vehicle, coverage and material. Preview your EVA design in 3D.')+'</p></div><a class="btn-primary" href="#quote">'+pair('მოითხოვე ფასი','Get a quote')+' →</a>';
+ root.append(welcome,dialog);body.append(form);
+ const steps=[
+   [pair('მარკა და მოდელი','Make and model'), pair('მიუთითე ავტომობილის მარკა და მოდელი.','Enter the make and model of your vehicle.')],
+   [pair('გამოშვების წელი','Model year'),pair('აირჩიე შენი ავტომობილის გამოშვების წელი.','Select your vehicle’s model year.')],
+   [pair('კომპლექტი','Coverage'),pair('რისთვის გინდა ხალიჩები?','Which part of the vehicle needs mats?')],
+   [pair('მასალა','Material'),pair('აირჩიე EVA, Classic ან Rubber.','Choose EVA, Classic or Rubber.')],
+   [pair('შენი EVA დიზაინი','Your EVA design'),pair('დაატრიალე ნიმუში და შეუცვალე ფერი.','Rotate the preview and try different colours.')]
+ ];
+ const stepBlock=document.createElement('section');stepBlock.className='quote-step-current';stepBlock.setAttribute('aria-labelledby','quote-step-title');
+ stepBlock.innerHTML='<div class="quote-progress" aria-hidden="true"></div><p class="quote-step-count"></p><h3 id="quote-step-title" tabindex="-1"></h3><p class="quote-step-hint"></p>';
+ form.querySelector('.quote-heading').after(stepBlock);
+ const selectYear=document.createElement('select');
+ selectYear.name='year';selectYear.required=true;
+ const fillYearLabel=() => {selectYear.options[0].textContent=document.documentElement.lang==='en'?'Select a year':'აირჩიე წელი';};
+ selectYear.add(new Option('', ''));
+ for(let y=new Date().getFullYear()+1;y>=1900;--y) selectYear.add(new Option(y,y));
+ fields.year.replaceWith(selectYear);fillYearLabel();
+ const carLabel=fields.car.closest('label');
+ carLabel.querySelector('.ge-text').textContent='მოდელი';carLabel.querySelector('.en-text').textContent='Model';
+ fields.car.setAttribute('autocomplete','off');
+ const carStep=document.createElement('div');carStep.className='quote-vehicle';
+ const makeLabel=document.createElement('label');makeLabel.innerHTML=pair('მარკა','Make');
+ const makeSelect=document.createElement('select');makeSelect.required=true;makeSelect.id='quote-make';
+ makeSelect.add(new Option('',''));
+ for(const name of ['Alfa Romeo','Audi','BMW','BYD','Changan','Chevrolet','Citroën','Dacia','Daewoo','Dodge','Fiat','Ford','GAC','Geely','GMC','Honda','Hongqi','Hyundai','Infiniti','Isuzu','Jaguar','Jeep','Kia','Land Rover','Lexus','Lincoln','Mazda','Mercedes-Benz','MINI','Mitsubishi','Nissan','Opel','Peugeot','Porsche','Renault','Seat','Škoda','Subaru','Suzuki','Tesla','Toyota','Volkswagen','Volvo','Zeekr']) makeSelect.add(new Option(name,name));
+ makeSelect.add(new Option('','other'));makeLabel.append(makeSelect);
+ const customLabel=document.createElement('label');customLabel.innerHTML=pair('ჩაწერე მარკა','Enter the make');
+ const customMake=document.createElement('input');customMake.maxLength=40;customLabel.append(customMake);customLabel.hidden=true;
+ carStep.append(makeLabel,customLabel,carLabel);
+ makeSelect.addEventListener('change',()=>{
+    const other=makeSelect.value==='other';customLabel.hidden=!other;customMake.required=other;sync();
+ });
+ customMake.addEventListener('input',()=>sync());
+ customMake.addEventListener('change',()=>sync());
+ const containers=[carStep,...['year','kit','material'].map(name=>fields[name].closest('label'))];
+ const panels=steps.map((_,i)=>{
+   const panel=document.createElement('div');panel.className='quote-step-panel';panel.dataset.step=i;
+   if(i<containers.length) panel.append(containers[i]);
+   stepBlock.append(panel);return panel;
+ });
+ oldDetails.remove();
+ const kitCards=document.createElement('div');kitCards.className='quote-choice-cards';panels[2].append(kitCards);
+ const materialCards=document.createElement('div');materialCards.className='quote-choice-cards';panels[3].append(materialCards);
+ const cardInfo=[
+   ['EVA',pair('მარტივი მოვლა და მაქსიმალური დაფარვა','Easy cleaning and maximum coverage'),'/business/eva.jpg'],
+   ['Classic',pair('რბილი ტექსტილი, ქარხნულ ზომებთან ახლოს','Soft textile, closer to factory dimensions'),'/business/classic-surface.webp'],
+   ['Rubber',pair('6 მმ რეზინი ფიჭისებრი ზედაპირით','6 mm rubber with a honeycomb surface'),'/business/rubber-backing.webp'],
+   ['unsure',pair('შერჩევაში დაგეხმარებით','We can help you choose'),'']
+ ];
+ function makeCards(host, control, entries) {
+   control.closest('label').classList.add('quote-native-choice');
+   host.setAttribute('role','group');
+   host.setAttribute('aria-labelledby','quote-step-title');
+   entries.forEach(([value, label, desc, img],i)=>{
+      const b=document.createElement('button');b.type='button';
+      b.innerHTML=(img?'<img src="'+img+'" alt="" loading="lazy">':'')+'<span><strong>'+label+'</strong>'+(desc?'<small>'+desc+'</small>':'')+'</span><span class="quote-card-check" aria-hidden="true">✓</span>';
+      b.addEventListener('click',()=>{
+         if(control===fields.kit) control.selectedIndex=i;
+         else control.value=value;
+         control.dispatchEvent(new Event('change',{bubbles:true}));sync();
+      });
+      host.append(b);
+   });
+ }
+ makeCards(kitCards,fields.kit,[['',pair('სალონი','Cabin'),'',''],['',pair('საბარგული','Boot'),'',''],['',pair('სალონი + საბარგული','Cabin + boot'),'','']]);
+ makeCards(materialCards,fields.material,cardInfo.map(([value,desc,img])=>[value,value==='unsure'?pair('ჯერ არ ამირჩევია','Not sure yet'):value,desc,img]));
+ const chosen=document.getElementById('chosen');
+ const designGrid=document.createElement('div');designGrid.className='quote-design-grid';
+ const artTools=document.createElement('div');artTools.className='eva3d-tools';
+ artTools.innerHTML='<canvas id="eva3d-canvas" tabindex="0" role="img" hidden></canvas><div class="eva3d-control" hidden><p>'+pair('გადაატარე თითი დასატრიალებლად','Drag to rotate')+'</p><button type="button" id="eva3d-reset">'+pair('საწყისი ხედი','Reset view')+'</button></div>';
+ art.before(artTools);
+ panels[4].append(designGrid);designGrid.append(studio,design);design.before(chosen);design.open=true;
+ const summary=design.querySelector('summary');summary.hidden=true;
+ const result=document.createElement('div');result.className='quote-result';result.hidden=true;form.insertBefore(result,send);
+ const footer=document.createElement('div');footer.className='quote-flow-actions';
+ const back=document.createElement('button'),next=document.createElement('button');back.type=next.type='button';
+ back.className='quote-back';back.innerHTML='← '+pair('უკან','Back');
+ next.className='quote-next';next.innerHTML=pair('შემდეგი','Continue')+' →';
+ form.insertBefore(footer,send);footer.append(back,next,send);
+ form.querySelector('.quote-heading > p:last-child').hidden=true;
+ const priceFoot=form.querySelector('#tbc-in-store');const draftFoot=priceFoot.previousElementSibling;
+ close.addEventListener('click',()=>dialog.close());
+ let step=0, opener=null, eva3d=null;
+ const inputs=[fields.car,fields.year,fields.kit,fields.material];
+ const shown=(el,yes)=>{if(el)el.hidden=!yes;};
+ const onStepLanguage=()=>{
+    const en=document.documentElement.lang==='en';
+    close.setAttribute('aria-label',en?'Close quote':'ფასის მოთხოვნის დახურვა');
+    artTools.querySelector('canvas').setAttribute('aria-label',en?'3D EVA sample; use arrow keys to rotate':'EVA-ს 3D ნიმუში. დასატრიალებლად გამოიყენე ისრები');
+    fillYearLabel();
+    makeSelect.options[0].textContent=en?'Select the make':'აირჩიე მარკა';
+    makeSelect.options[makeSelect.options.length-1].textContent=en?'Other make':'სხვა მარკა';
+    fields.car.placeholder=en?'e.g. Prius':'მაგ. Prius';
+    stepBlock.querySelector('.quote-step-count').textContent=(en?'Step ':'ნაბიჯი ')+(step+1)+' / '+(fields.material.value==='EVA'?5:4);
+    stepBlock.querySelector('h3').innerHTML=steps[step][0];stepBlock.querySelector('.quote-step-hint').innerHTML=steps[step][1];
+ };
+ function sync(focus=false){
+   form.dataset.quoteMake=makeSelect.value==='other'?customMake.value.trim():makeSelect.value;
+   const eva=fields.material.value==='EVA';
+   const last=step===4||(step===3&&!eva);
+   dialog.classList.toggle('quote-design-open',step===4);
+   panels.forEach((el,i)=>shown(el,i===step));
+   shown(back,step>0);shown(next,!last);shown(send,last);shown(draftFoot,last);shown(priceFoot,last);
+   [...kitCards.children].forEach((el,i)=>el.setAttribute('aria-pressed',String(i===fields.kit.selectedIndex)));
+   [...materialCards.children].forEach((el,i)=>el.setAttribute('aria-pressed',String(cardInfo[i][0]===fields.material.value)));
+   onStepLanguage();
+   const bar=stepBlock.querySelector('.quote-progress');
+   bar.replaceChildren(...Array.from({length:eva?5:4},(_,i)=>{
+      const dot=document.createElement('i');dot.className=i<=step?'is-done':'';return dot;
+   }));
+   result.hidden=!last;
+   if(last){
+      result.textContent=[[form.dataset.quoteMake,fields.car.value.trim()].filter(Boolean).join(' '),fields.year.value,fields.kit.selectedOptions[0].textContent,fields.material.selectedOptions[0].textContent].filter(Boolean).join(' · ');
+   }
+   if(step===4&&dialog.open){
+      refreshDesign();
+      if(!eva3d) eva3d=window.makeMoargeEvaScene?.({canvas:artTools.querySelector('canvas'), controls:artTools.querySelector('.eva3d-control'), fallback:art, fields});
+      eva3d?.refresh();
+   }
+   if(focus){
+      body.scrollTop=0;
+      stepBlock.querySelector('h3').focus({preventScroll:true});
+   }
+ }
+ function validate(i){
+    if(i===0&&!makeSelect.reportValidity())return false;
+    if(i===0&&customMake.required&&!customMake.reportValidity())return false;
+    if(i===0 && !fields.car.value.trim()){
+      fields.car.setCustomValidity(document.documentElement.lang==='en'?'Enter the make and model.':'მიუთითე მანქანის მარკა და მოდელი.');
+    }
+    return !inputs[i] || inputs[i].reportValidity();
+ }
+ const forward=()=>{if(step<4&&validate(step)){step++;sync(true);}};
+ next.addEventListener('click',forward);
+ back.addEventListener('click',()=>{step=Math.max(0,step-1);sync(true);});
+ form.addEventListener('change',()=>sync());
+ form.addEventListener('submit',e=>{
+    if(step===4 || (step===3&&fields.material.value!=='EVA')) return;
+    e.preventDefault();e.stopImmediatePropagation();forward();
+ },true);
+ form.addEventListener('keydown',e=>{
+   if(e.key==='Enter'&&(e.target===fields.car||e.target===fields.year)&&step<2){e.preventDefault();forward();}
+ });
+ new MutationObserver(()=>sync()).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+ function open(source){
+   if(dialog.open)return;
+   opener=source;
+   step=0;dialog.showModal();document.body.classList.add('quote-modal-visible');sync(true);
+ }
+ document.addEventListener('click',e=>{
+   const a=e.target.closest('a[href="#quote"]');
+   if(!a||e.defaultPrevented||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+   e.preventDefault();open(a);
+ });
+ dialog.addEventListener('close',()=>{
+    document.body.classList.remove('quote-modal-visible');
+    if(location.hash==='#quote'){
+       try{history.replaceState(null,'',location.pathname+location.search);}catch{}
+    }
+    if(opener?.isConnected && !opener.closest('dialog:not([open])'))opener.focus({preventScroll:true});
+ });
+ addEventListener('hashchange',()=>{if(location.hash==='#quote')open(null);});
+ root.classList.add('has-quote-modal');sync();
+ if(location.hash==='#quote')open(null);
+})();
+
 </script>
 <script defer src="/moarge-web-analytics.js"></script>
 </body>
