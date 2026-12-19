@@ -260,10 +260,72 @@ function renderEstimate(quote,order,labels){
   add('small',vat+' '+t('საბოლოო ფასს გიორგი დაგიდასტურებთ.','Giorgi will confirm the final price.'));
   return summary+' · '+vat;
 }
+const corporate={enabled:false,pending:false,sentKey:null,unconfirmedKey:null};
+const manualHint=$('#corporate-whatsapp-hint');
+const deliveryStatus=$('#corporate-delivery-status');
+function setDelivery(kind){
+  deliveryStatus.hidden=!kind;
+  deliveryStatus.textContent={
+    pending:t('მოთხოვნას ვაგზავნით…','Sending your enquiry…'),
+    sent:t('✓ მოთხოვნა გაიგზავნა. შეთავაზებაზე დაგიკავშირდებით.','✓ Enquiry sent. We’ll be in touch about your quote.'),
+    unconfirmed:t('გაგზავნა ვერ დადასტურდა. საჭიროების შემთხვევაში დაგვიკავშირდით WhatsApp-ში.','Delivery could not be confirmed. Contact us on WhatsApp if needed.')
+  }[kind]||'';
+  manualHint.hidden=kind==='sent'||kind==='pending';
+  $('#review textarea').hidden=$('#send').hidden=kind==='sent'||kind==='pending';
+}
+function applyCorporateLabel(){
+  const button=$('button[type=submit]',form);
+  for(const code of ['ka','en'])$('span[lang="'+code+'"]',button).textContent=
+    corporate.enabled?(code==='ka'?'მოთხოვნის გაგზავნა და შეთავაზების ნახვა':'Send enquiry and view quote'):
+      (code==='ka'?'შეთავაზების ნახვა':'View quote');
+  $('#corporate-manual-note').hidden=corporate.enabled;
+  $('#corporate-send-note').hidden=!corporate.enabled;
+}
+if(location.protocol==='https:'&&['www.moarge.ge','moarge.ge'].includes(location.hostname)){
+  fetch('/api/corporate-enquiry',{cache:'no-store',signal:AbortSignal.timeout(5000)})
+    .then(res=>res.ok?res.json():null)
+    .then(async cfg=>{
+      if(!cfg?.enabled)return;
+      const protection=await import(new URL('corporate-client.js?v=1',document.baseURI));
+      protection.enable();
+      corporate.enabled=true;
+      applyCorporateLabel();
+    }).catch(()=>{});
+}
+function fullEnquiry(){
+  return {name:form.elements.name.value.trim(),phone:form.elements.phone.value.trim(),
+    sample:sample(),rows:readRows(),notes:form.elements.notes.value.trim(),
+    options:all('[name=option]:checked:enabled',form).map(i=>i.value)};
+}
+function submissionKey(){return JSON.stringify(fullEnquiry())}
+async function deliverCorporate(key){
+  corporate.pending=true;
+  setDelivery('pending');
+  const button=$('button[type=submit]',form);
+  button.disabled=true;
+  try{
+    const response=await fetch('/api/corporate-enquiry',{
+      method:'POST',headers:{'Content-Type':'application/json'},signal:AbortSignal.timeout(13000),
+      body:key
+    });
+    const result=await response.json();
+    if(response.ok&&result.status==='sent'){
+      corporate.sentKey=key;setDelivery('sent');
+    }else{
+      if(result.status==='not_confirmed')corporate.unconfirmedKey=key;
+      setDelivery('unconfirmed');
+    }
+  }catch{corporate.unconfirmedKey=key;setDelivery('unconfirmed')}
+  finally{
+    corporate.pending=false;
+    button.disabled=false;
+  }
+}
 let priceRequest;
 $('#review').onclose=()=>priceRequest?.abort();
 form.onsubmit=async e=>{
   e.preventDefault();
+  if(corporate.pending)return;
   const name=form.elements.namedItem('name'),{phone,notes}=form.elements;
   if(!name.value.trim()||!/^[+()0-9 .-]+$/.test(phone.value)||!/^\d{7,15}$/.test(phone.value.replace(/\D/g,''))){
     const field=name.value.trim()?phone:name;
@@ -272,6 +334,10 @@ form.onsubmit=async e=>{
     return;
   }
   const order={name:name.value.trim(),phone:phone.value.trim(),sample:sample(),rows:readRows()};
+  const key=submissionKey();
+  const alreadySent=corporate.sentKey===key;
+  const unknown=corporate.unconfirmedKey===key;
+  const deliver=corporate.enabled&&!alreadySent&&!unknown;
   const lines=[
     sample()?t('გამარჯობა, გიორგი. მსურს საცდელი კომპლექტის შეკვეთა.','Hello Giorgi, I’d like to request a trial set.'):t('გამარჯობა, გიორგი. გთხოვთ, მომიმზადოთ კორპორატიული შეთავაზება.','Hello Giorgi, please prepare a business quote.'),
     order.name+' · '+order.phone
@@ -299,7 +365,9 @@ form.onsubmit=async e=>{
   textarea.value=lines.join('\n');
   textarea.readOnly=true;
   $('#send').removeAttribute('href');
+  setDelivery(alreadySent?'sent':unknown?'unconfirmed':null);
   review.showModal();
+  if(deliver)void deliverCorporate(key);
   review.scrollTop=0;
   const controller=priceRequest=new AbortController();
   const timer=setTimeout(()=>controller.abort(),6500);

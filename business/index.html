@@ -14,7 +14,7 @@
 <link rel="icon" href="media/logo.webp">
 <link rel="stylesheet" href="style.css">
 <script defer src="../mobile-fields.js"></script>
-<script defer src="app.js"></script>
+<script defer src="app.js?v=corporate-enquiry-2"></script>
 </head>
 <body id="top">
 <header><div class="wrap bar">
@@ -206,7 +206,8 @@
         <label class="notes"><span lang="ka">შენიშვნა</span><span lang="en">Notes</span><textarea name="notes" rows="2" maxlength="650" data-ka="კომპანია, მიწოდების ქალაქი, ვადა ან ლოგოს დეტალები" data-en="Company, delivery city, preferred dates or logo details"></textarea></label>
       </details>
       <button type="submit" class="primary"><span lang="ka">შეთავაზების ნახვა</span><span lang="en">View quote</span><i data-icon="arrow" aria-hidden="true"></i></button>
-      <p class="form-note"><span lang="ka">ფასის შემოწმებისას მონაცემები არ ინახება. მოთხოვნას WhatsApp-ში თავად აგზავნით.</span><span lang="en">We don’t save your details when you check a price. You send the enquiry yourself on WhatsApp.</span></p>
+      <p id="corporate-manual-note" class="form-note"><span lang="ka">ფასის შემოწმებისას მონაცემები არ ინახება. მოთხოვნას WhatsApp-ში თავად აგზავნით.</span><span lang="en">We don’t save your details when you check a price. You send the enquiry yourself on WhatsApp.</span></p>
+      <p id="corporate-send-note" class="form-note" hidden><span lang="ka">ამ ღილაკით მოთხოვნა და საკონტაქტო მონაცემები ეგზავნება მოარგეს გუნდს Telegram-ში, რომ შეთავაზებაზე დაგიკავშირდეთ.</span><span lang="en">This button sends your enquiry and contact details to the MOARGE team in Telegram so they can get back to you about the quote.</span></p>
     </form>
   </div></section>
 </main>
@@ -272,7 +273,8 @@
   <button type="button" class="close" aria-label="დახურვა / Close"><i data-icon="close" aria-hidden="true"></i></button>
   <h3 id="review-heading"><span lang="ka">თქვენი მოთხოვნა</span><span lang="en">Your enquiry</span></h3>
   <div id="estimate" aria-live="polite"></div>
-  <p><span lang="ka">გადახედეთ ტექსტს და გაუგზავნეთ გიორგის WhatsApp-ში.</span><span lang="en">Review the message and send it to Giorgi on WhatsApp.</span></p>
+  <p id="corporate-delivery-status" role="status" hidden></p>
+  <p id="corporate-whatsapp-hint"><span lang="ka">გადახედეთ ტექსტს და გაუგზავნეთ გიორგის WhatsApp-ში.</span><span lang="en">Review the message and send it to Giorgi on WhatsApp.</span></p>
   <textarea aria-label="შეტყობინება / Message" rows="6"></textarea>
   <a class="primary" id="send" target="_blank" rel="noopener noreferrer"><span lang="ka">გახსენით WhatsApp</span><span lang="en">Open WhatsApp</span><i data-icon="external" aria-hidden="true"></i></a>
 </div></dialog>
