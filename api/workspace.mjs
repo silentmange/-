@@ -1,5 +1,5 @@
 import {screen} from '../lib/login-view.mjs'
-import {emailLogin,mailConfigured,finishInvitation,sendEmail} from '../lib/admin-mail.mjs'
+import {emailLogin,finishInvitation} from '../lib/admin-mail.mjs'
 import {randomBytes} from 'node:crypto'
 import {Readable} from 'node:stream'
 import {pipeline} from 'node:stream/promises'
@@ -95,20 +95,8 @@ export default async function handler(req,res){
    query.delete('page')
    return go(res,'https://www.moarge.ge/'+(section?section+'/':'')+(query.size?'?'+query:''))
   }
-  if(!valid(jar[sessionCookie]))return page?start(res,host,path,search):fail(res,401,'expired')
+  if(!valid(jar[sessionCookie]))return page?screen(res):fail(res,401,'expired')
   const auth={host,session:digest(jar[sessionCookie]),lens:jar.moarge_test_view||''}
-  if(path==='delivery-check'&&host==='https://moarge.ge'&&['GET','POST'].includes(req.method)){
-   const verified=await callPrivate({...auth,action:'request',path:'/studio/me',method:'GET'})
-   if(!verified.ok)return fail(res,403,'forbidden')
-   const me=await verified.json()
-   if(!me.owner||me.lens||!me.email)return fail(res,403,'forbidden')
-   res.setHeader('Content-Security-Policy',"default-src 'none'; frame-ancestors 'none'; form-action 'self'; base-uri 'none'")
-   res.setHeader('Referrer-Policy','same-origin')
-   res.setHeader('Content-Type','text/html; charset=utf-8')
-   if(get)return res.status(200).end('<!doctype html><html lang="ka"><meta charset="utf-8"><title>Moarge Admin</title><h1>გამგზავნის შემოწმება</h1>'+(mailConfigured()?'<form action="/admin/delivery-check" method="post"><button>მფლობელისთვის ერთი სატესტო წერილის გაგზავნა</button></form>':'ელფოსტა არ არის დაკავშირებული')+'</html>')
-   const sent=await sendEmail(me.email,'check','owner-20261220')
-   return res.status(sent?200:503).end('<!doctype html><html lang="ka"><meta charset="utf-8"><title>Moarge Admin</title><p>'+(sent?'წერილი გაგზავნილია.':'წერილის გაგზავნა ვერ მოხერხდა.')+'</p></html>')
-  }
   if(req.method==='POST'&&path==='logout'){
    const result=await callPrivate({...auth,action:'logout'})
    if(!result.ok)return fail(res,503,'unavailable')
@@ -123,7 +111,7 @@ export default async function handler(req,res){
   const reply=await callPrivate({...job,...auth},body)
   if(page&&[401,403].includes(reply.status)){
    await reply.body?.cancel()
-   if(reply.status===401)return start(res,host,path,search)
+   if(reply.status===401)return screen(res)
    return notice(res,403,'ამ განყოფილებაზე წვდომა არ გაქვთ. ხელმისაწვდომი ფუნქციების სანახავად დაბრუნდით პანელში.')
   }
   if(req.method==='POST'&&path==='studio/team'&&reply.ok)return await finishInvitation(reply,res)

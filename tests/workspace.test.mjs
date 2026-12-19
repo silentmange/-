@@ -23,7 +23,9 @@ test('session is bound to production, starts with non-secret challenge and refus
  assert.equal((await run('studio/team',{method:'POST',headers:{host:'moarge.ge',origin:'https://www.moarge.ge'}})).code,403)
  assert.equal((await run('../api/telegram-pull')).code,404)
  assert.equal((await run('finish')).code,401)
- const first=await run('orders')
+ assert.equal((await run('home')).code,200)
+ assert.equal((await run('orders')).code,200)
+ const first=await run('recovery')
  assert.equal(first.code,303)
  assert.equal(new URL(first.headers.Location).origin,source)
  const jar=first.headers['Set-Cookie'][0]
