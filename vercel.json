@@ -5,6 +5,7 @@
     }
   },
   "routes": [
+    { "src": "/(?:lib|tests)/.*", "status": 404 },
     {
       "src": "/admin/(moarge-admin-180[.]png|moarge-workflow-(?:192|512)[.]png|app[.]webmanifest)",
       "dest": "/admin-app/$1",

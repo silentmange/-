@@ -1,3 +1,4 @@
+import {mailbox} from '../lib/mail-preview.mjs'
 import {teamPage} from '../lib/team-page.mjs'
 import {screen} from '../lib/login-view.mjs'
 import {emailLogin,finishInvitation} from '../lib/admin-mail.mjs'
@@ -14,7 +15,7 @@ const valid=s=>typeof s==='string'&&/^[a-f0-9]{64}$/.test(s)
 const cookie=(name,value,seconds)=>name+'='+value+'; Path=/; Secure; HttpOnly; SameSite=Lax; Max-Age='+seconds
 const fail=(res,status,error)=>res.status(status).json({error})
 const go=(res,url)=>{res.setHeader('Location',url);res.status(303).end()}
-const pages=['team','home','orders','cashflow','templates','site-statistics','preview','published-view']
+const pages=['mail-preview','team','home','orders','cashflow','templates','site-statistics','preview','published-view']
 const destination=path=>'/admin'+(path==='home'?'':'/'+path)
 function notice(res,status,message){
  res.setHeader('Content-Type','text/html; charset=utf-8')
@@ -104,6 +105,7 @@ export default async function handler(req,res){
    res.setHeader('Set-Cookie',[cookie(startCookie,'',0),cookie(sessionCookie,'',0),cookie('moarge_test_view','',0),cookie('__Host-moa_mail','',0)])
    return res.status(200).json({ok:true})
   }
+  if(path==='mail-preview'||path.startsWith('mail-preview/'))return await mailbox(req,res,path,auth,params,{screen,notice})
   if(get&&path==='team'){
    const who=await callPrivate({...auth,action:'request',path:'/studio/me',method:'GET'})
    if(who.status===401)return screen(res)
