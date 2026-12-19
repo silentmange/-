@@ -1,6 +1,6 @@
 import { createHmac, timingSafeEqual } from 'node:crypto';
 
-const ORIGINS = ['https://orders.moarge.ge','https://moarge-orders-preview.upliftingvole129.chatgpt.site','https://moarge.ge','https://www.moarge.ge'];
+const ORIGINS = ['https://moarge-orders-preview.upliftingvole129.chatgpt.site','https://moarge.ge','https://www.moarge.ge'];
 const ACCOUNT = '6ce78d8fc6fa67f01eb2a0899189ed6f';
 const SITE = 'c65c308a1424468cbfa54cc1b781eae8';
 const periods = new Set(['1','7','30']);

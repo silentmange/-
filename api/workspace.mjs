@@ -12,7 +12,7 @@ const cookie=(name,value,seconds)=>name+'='+value+'; Path=/; Secure; HttpOnly; S
 const fail=(res,status,error)=>res.status(status).json({error})
 const go=(res,url)=>{res.setHeader('Location',url);res.status(303).end()}
 const pages=['home','orders','cashflow','templates','site-statistics','preview','published-view']
-const destination=path=>'/admin'+('/'+path)
+const destination=path=>'/admin'+(path==='home'?'':'/'+path)
 function notice(res,status,message){
  res.setHeader('Content-Type','text/html; charset=utf-8')
  res.setHeader('Content-Security-Policy',"default-src 'none'; style-src 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'")
@@ -52,7 +52,7 @@ async function respond(res,upstream,path){
   if(value)res.setHeader(key,value)
  }
  if(path==='studio/lens'&&upstream.ok){
-  const selected=/^moarge_test_view=(editor|branch|viewer|off);/.exec(upstream.headers.get('set-cookie')||'')?.[1]
+  const selected=/^(editor|branch|viewer|off)$/.exec(upstream.headers.get('x-moarge-lens')||'')?.[1]
   if(!selected)return fail(res,502,'lens')
   res.setHeader('Set-Cookie',cookie('moarge_test_view',selected,selected==='off'?0:1800))
  }

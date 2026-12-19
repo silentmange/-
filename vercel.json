@@ -6,16 +6,33 @@
   },
   "routes": [
     {
+      "src": "/admin/?",
+      "dest": "/api/workspace?__work=home"
+    },
+    {
       "src": "/admin/(.+)",
       "dest": "/api/workspace?__work=$1"
     },
     {
-      "src": "/(?:admin|cabinet)(?:/.*)?",
+      "src": "/cabinet(?:/.*)?",
       "status": 307,
       "headers": {
-        "Location": "https://orders.moarge.ge/admin",
+        "Location": "https://moarge.ge/admin",
         "Cache-Control": "private, no-store",
         "X-Robots-Tag": "noindex, nofollow"
+      }
+    },
+    {
+      "src": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "moarge.ge"
+        }
+      ],
+      "status": 308,
+      "headers": {
+        "Location": "https://www.moarge.ge/$1"
       }
     },
     {
