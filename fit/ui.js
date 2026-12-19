@@ -101,7 +101,7 @@ paths.search='M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Zm-2 5 6 6';
 function vehicleFields() {
   const field = (name,title,placeholder,attrs) => `<label class="field"><span>${title}</span>
     <span class="entry">${icon(name==='year'?'date':'search',19)}
-      <input name="${name}" required autocomplete="off" autocapitalize="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="car-list" placeholder="${placeholder}" ${attrs}>${icon('down',17)}
+      <input name="${name}" required autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="${name==='year'?'done':'next'}" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="car-list" placeholder="${placeholder}" ${attrs}>${icon('down',17)}
     </span></label>`;
   return field('make',t('მარკა','Make'),t('მოძებნე მარკა','Search for a make'),'maxlength="40"')+
     field('model',t('მოდელი','Model'),t('მოძებნე მოდელი','Search for a model'),'maxlength="50"')+

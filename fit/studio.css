@@ -249,3 +249,43 @@
   #design .sets{margin-top:7px}
   #design .sets span{height:33px}
 }
+.keyboard-done{display:none}
+/* During text entry the keyboard occupies the area below this grid. Keep the
+   actual focused input (and its selection) in place, with results above it. */
+html[data-keyboard=studio] #design{
+  position:fixed;inset:var(--visible-top) 0 auto;margin:0 auto;
+  width:100%;max-width:1160px;height:var(--visible-height);border-radius:0;container:typing / size;
+  --gutter:clamp(12px,4vw,26px)
+}
+html[data-keyboard=studio] #order{
+  grid-template-areas:"bar" "stage" "list" "steps";
+  grid-template-columns:100%;
+  grid-template-rows:auto min(30%,180px) minmax(0,1fr) auto;
+  padding:0;
+}
+html[data-keyboard=studio] :is(.studio-progress,.studio-actions,.for-teams,.stage-title,.art-note){display:none}
+html[data-keyboard=studio] .studio-bar{padding:5px var(--gutter)}
+html[data-keyboard=studio] .stage{display:grid;grid-template-rows:minmax(0,1fr);padding:6px 10px;margin:0 10px 6px}
+html[data-keyboard=studio] .overhead{padding:0}
+html[data-keyboard=studio] .steps{overflow:visible;padding:7px var(--gutter) 12px}
+html[data-keyboard=studio] .vehicle-fields{grid-template-columns:minmax(0,1fr) 46px;gap:10px;align-items:end}
+html[data-keyboard=studio] .vehicle-fields .field{grid-area:1/1;pointer-events:none;opacity:0}
+html[data-keyboard=studio] .vehicle-fields .field:focus-within{pointer-events:auto;opacity:1;z-index:1}
+html[data-keyboard=studio] .field>span:first-child{font-size:12px;margin-bottom:5px}
+html[data-keyboard=studio] #design .entry input{height:46px}
+html[data-keyboard=studio] .keyboard-done{display:grid;place-items:center;grid-area:1/2;height:46px;background:var(--accent);color:#fff;border-radius:11px}
+html[data-keyboard=studio] #car-list{
+  grid-area:list;align-self:end;position:static;min-height:0;max-height:100%;
+  margin:0 var(--gutter);box-shadow:0 2px 6px #0b285309;
+}
+html[data-keyboard=studio] #car-list [role=option]{min-height:39px}
+@media(min-width:660px){
+  html[data-keyboard=studio] #order{
+    grid-template-columns:42% minmax(0,1fr);grid-template-areas:"stage bar" "stage list" "stage steps";
+    grid-template-rows:auto minmax(0,1fr) auto;
+  }
+  html[data-keyboard=studio] .stage{margin:8px 0 8px 8px}
+}
+@container typing (max-height:395px){
+  html[data-keyboard=studio] .studio-bar{display:none}
+}

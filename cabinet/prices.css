@@ -44,6 +44,8 @@
 .sample-rate{padding:16px 0;margin:0;border-top:1px solid #e6ebf4;background:#f8fafe}
 .sample-rate>span{align-self:center;padding:0 8px;font-weight:620}
 .save-rates{position:sticky;bottom:0;padding:15px;background:#fff;box-shadow:0 -8px 20px #2038600b;border-top:1px solid #dfe7f2;z-index:1}
+html[data-keyboard=page] .save-rates{position:static}
+html[data-keyboard=page] body{padding-top:var(--field-inset,0px);padding-bottom:max(0px,calc(100dvh - var(--visible-height)))}
 #price-editor .save-rates button{background:#1754cc;color:white;border:none;padding:13px 18px}
 #price-editor output{font-size:13px;color:#3f526e}
 @media(max-width:740px){

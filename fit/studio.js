@@ -85,7 +85,9 @@ function carStudio() {
       </div>
       <div class="steps">
         <div data-step="vehicle">
-          <div class="vehicle-fields">${vehicleFields()}</div>
+          <div class="vehicle-fields">${vehicleFields()}
+            <button class="keyboard-done" type="button" aria-label="${t('კლავიატურის დახურვა','Dismiss keyboard')}">${icon('check',20)}</button>
+          </div>
           <a class="for-teams" href="${businessLink()}#request">${icon('business',19)}${t('კორპორატიული შეთავაზება','Business quote')} ${icon('link',16)}</a>
         </div>
         <div data-step="material" hidden>

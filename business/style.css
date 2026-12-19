@@ -263,6 +263,17 @@ dialog .close,.gallery-bar button{display:grid;place-items:center;width:38px;hei
 dialog .close{position:absolute;top:15px;right:15px}
 dialog p{font-size:14px;margin:14px 0}
 dialog h3{padding-right:34px}
+@media(any-pointer:coarse){
+ #quote input:not([type=checkbox],[type=radio]),#quote textarea,#review textarea{font-size:16px}
+}
+html[data-keyboard=page] body{padding-top:var(--field-inset,0px);padding-bottom:max(0px,calc(100dvh - var(--visible-height)))}
+html[data-keyboard=review] #review{
+ position:fixed;inset:var(--visible-top) 0 auto;margin:0 auto;
+ max-height:var(--visible-height);overflow:auto;overscroll-behavior:contain;
+}
+html[data-keyboard=review] #review>div{display:flex;flex-direction:column;min-height:calc(var(--visible-height) + 84px)}
+html[data-keyboard=review] #review textarea{margin-top:auto;max-height:calc(var(--visible-height) - 32px);flex:none}
+html[data-keyboard=review] #send{flex:none}
 #send:not([href]){opacity:.5;pointer-events:none}
 #gallery{width:min(92vw,740px)}
 #gallery>div{padding:0}

@@ -45,6 +45,10 @@ function exactChoice(list,query,isMake){
 function initVehicleSearch(){
   const form=$('#order'),list=$('#car-list'),dialog=$('#design'),scroller=$('.steps');
   const {make,model,year}=form.elements;
+  const keyboardOpen=()=>document.documentElement.dataset.keyboard==='studio';
+  const done=$('.keyboard-done',form);
+  done.onmousedown=event=>event.preventDefault();
+  done.onclick=()=>document.activeElement?.blur();
   const maxYear=new Date().getFullYear()+1;
   const years=Array.from({length:maxYear-1899},(_,i)=>String(maxYear-i));
   let current=null,active=-1;
@@ -58,6 +62,10 @@ function initVehicleSearch(){
   }
   function position(){
     if(!current)return;
+    if(keyboardOpen()){
+      list.removeAttribute('style');
+      return;
+    }
     const r=current.getBoundingClientRect(),box=dialog.getBoundingClientRect();
     const view=window.visualViewport;
     const bottom=Math.min(box.bottom,view?view.height+view.offsetTop:innerHeight);
@@ -97,12 +105,16 @@ function initVehicleSearch(){
     input.setCustomValidity(!input.value.trim()?t('შეავსე ველი','Enter a value'):badYear?
       t('მიუთითე წელი 1900-დან '+maxYear+'-მდე','Enter a year between 1900 and '+maxYear):'');
   }
-  function choose(option){
+  function choose(option,advance=false){
     if(!current||!option)return;
     const input=current;
     if(input===make&&make.value!==option.dataset.value)model.value='';
     input.value=option.dataset.value;
-    validate(input);close();input.focus({preventScroll:true});close();refreshStudio();
+    validate(input);close();refreshStudio();
+    if(keyboardOpen()){
+      if(advance&&input!==year)(input===make?model:year).focus({preventScroll:true});
+      else input.blur();
+    }
   }
   for(const input of [make,model,year]){
     input.onfocus=()=>open(input,true);
@@ -120,7 +132,15 @@ function initVehicleSearch(){
       if(e.isComposing)return;
       if(e.key==='Escape'&&current){e.preventDefault();e.stopPropagation();close();return}
       if(e.key==='Enter'&&current&&(active>=0||list.children.length===1)){
-        e.preventDefault();choose(list.children[Math.max(0,active)]);return;
+        e.preventDefault();choose(list.children[Math.max(0,active)],true);return;
+      }
+      if(e.key==='Enter'&&keyboardOpen()){
+        e.preventDefault();
+        validate(input);
+        if(!input.reportValidity())return;
+        if(input===year)input.blur();
+        else (input===make?model:year).focus({preventScroll:true});
+        return;
       }
       if(!['ArrowUp','ArrowDown'].includes(e.key))return;
       e.preventDefault();
@@ -140,6 +160,7 @@ function initVehicleSearch(){
   dialog.addEventListener('close',()=>{close();observe.disconnect();window.visualViewport?.removeEventListener('resize',position)});
   form.prepareCar=()=>{
     observe.observe(dialog);
+    observe.observe(scroller);
     window.visualViewport?.addEventListener('resize',position);
     for(const input of [make,model,year])validate(input);
   };
