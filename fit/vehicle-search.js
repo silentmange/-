@@ -46,9 +46,11 @@ function initVehicleSearch(){
   const form=$('#order'),list=$('#car-list'),dialog=$('#design'),scroller=$('.steps');
   const {make,model,year}=form.elements;
   const keyboardOpen=()=>document.documentElement.dataset.keyboard==='studio';
-  const done=$('.keyboard-done',form);
-  done.onmousedown=event=>event.preventDefault();
-  done.onclick=()=>document.activeElement?.blur();
+  const action=$('.keyboard-done',form);
+  const vehicleInputs=[make,model,year];
+  action.onpointerdown=event=>event.preventDefault();
+  action.onmousedown=event=>event.preventDefault();
+  action.onclick=()=>confirmEntry(document.activeElement);
   const maxYear=new Date().getFullYear()+1;
   const years=Array.from({length:maxYear-1899},(_,i)=>String(maxYear-i));
   let current=null,active=-1;
@@ -105,19 +107,31 @@ function initVehicleSearch(){
     input.setCustomValidity(!input.value.trim()?t('შეავსე ველი','Enter a value'):badYear?
       t('მიუთითე წელი 1900-დან '+maxYear+'-მდე','Enter a year between 1900 and '+maxYear):'');
   }
-  function choose(option,advance=false){
-    if(!current||!option)return;
-    const input=current;
-    if(input===make&&make.value!==option.dataset.value)model.value='';
-    input.value=option.dataset.value;
-    validate(input);close();refreshStudio();
-    if(keyboardOpen()){
-      if(advance&&input!==year)(input===make?model:year).focus({preventScroll:true});
-      else input.blur();
+  function confirmEntry(input,option){
+    if(!vehicleInputs.includes(input))return;
+    if(!option&&current===input){
+      if(active>=0)option=list.children[active];
+      else if(list.children.length===1)option=list.firstElementChild;
     }
+    if(option){
+      if(input===make&&make.value!==option.dataset.value)model.value='';
+      input.value=option.dataset.value;
+    }
+    validate(input);
+    if(!input.reportValidity())return;
+    close();
+    // Transfer focus inside the tap or key event so mobile browsers keep the keyboard open.
+    const next=vehicleInputs[vehicleInputs.indexOf(input)+1];
+    if(next)next.focus({preventScroll:keyboardOpen()});
+    else input.blur();
   }
-  for(const input of [make,model,year]){
-    input.onfocus=()=>open(input,true);
+  for(const input of vehicleInputs){
+    input.onfocus=()=>{
+      action.innerHTML=icon(input===year?'check':'arrow',20);
+      action.setAttribute('aria-label',input===year?t('წლის დადასტურება','Confirm year'):
+        input===make?t('მოდელის არჩევა','Choose model'):t('წლის არჩევა','Choose year'));
+      open(input,true);
+    };
     input.onclick=()=>{if(current!==input)open(input,true)};
     input.oninput=()=>{
       if(input===make){model.value='';model.setCustomValidity('')}
@@ -131,15 +145,9 @@ function initVehicleSearch(){
     input.onkeydown=e=>{
       if(e.isComposing)return;
       if(e.key==='Escape'&&current){e.preventDefault();e.stopPropagation();close();return}
-      if(e.key==='Enter'&&current&&(active>=0||list.children.length===1)){
-        e.preventDefault();choose(list.children[Math.max(0,active)],true);return;
-      }
-      if(e.key==='Enter'&&keyboardOpen()){
+      if(e.key==='Enter'){
         e.preventDefault();
-        validate(input);
-        if(!input.reportValidity())return;
-        if(input===year)input.blur();
-        else (input===make?model:year).focus({preventScroll:true});
+        confirmEntry(input);
         return;
       }
       if(!['ArrowUp','ArrowDown'].includes(e.key))return;
@@ -153,8 +161,12 @@ function initVehicleSearch(){
       item.setAttribute('aria-selected','true');item.scrollIntoView({block:'nearest'});
     };
   }
+  list.onpointerdown=e=>{if(e.target.closest('[role=option]'))e.preventDefault()};
   list.onmousedown=e=>e.preventDefault();
-  list.onclick=e=>choose(e.target.closest('[role=option]'));
+  list.onclick=e=>{
+    const option=e.target.closest('[role=option]');
+    if(option)confirmEntry(current,option);
+  };
   scroller.onscroll=position;
   const observe=new ResizeObserver(position);
   dialog.addEventListener('close',()=>{close();observe.disconnect();window.visualViewport?.removeEventListener('resize',position)});
@@ -162,11 +174,11 @@ function initVehicleSearch(){
     observe.observe(dialog);
     observe.observe(scroller);
     window.visualViewport?.addEventListener('resize',position);
-    for(const input of [make,model,year])validate(input);
+    for(const input of vehicleInputs)validate(input);
   };
   form.checkCar=()=>{
     close();
-    for(const input of [make,model,year]){
+    for(const input of vehicleInputs){
       input.value=exactChoice(options(input),input.value,input===make)||input.value.trim();
       validate(input);
       if(!input.reportValidity())return false;

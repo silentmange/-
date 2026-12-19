@@ -22,7 +22,10 @@ h1 em{color:var(--accent)}
 .point[aria-expanded=true] svg{transform:rotate(45deg)}
 .bubble{position:absolute;bottom:calc(100% - var(--y) + 32px);left:clamp(0px,calc(var(--x) - 120px),100% - 240px);width:240px;border-radius:15px;padding:17px;background:#fff;color:var(--muted);box-shadow:0 8px 30px #13244733;font-size:13px;z-index:2}
 .bubble b{display:block;font-size:15px;margin-bottom:4px;color:var(--ink)}
-.bubble img{height:72px;object-fit:cover;border-radius:9px;margin:0 0 10px}
+.point-photo{position:relative;overflow:hidden;height:72px;border-radius:9px;margin-bottom:10px}
+.point-photo img{height:100%;object-fit:cover}
+/* Enlarge the right-hand fixing point in the same product photograph. */
+.point-photo .anchor-detail{position:absolute;width:520%;height:auto;left:56%;top:50%;transform:translate(-50%,-84.6%)}
 .benefits .wrap{padding-top:114px;padding-bottom:57px}
 #detail{background:var(--panel)}
 .builder{--stage:#e6eefb;padding:32px 48px 32px 32px;background:#fff;border:1px solid #e3e9f4;box-shadow:0 12px 42px #1b3b6808;border-radius:30px;gap:5%}
@@ -68,7 +71,10 @@ footer a:not(.brand):hover{color:#b8d1ff!important}
   .hero-text .kicker{margin-bottom:13px}
   .hero-text p{font-size:14px;max-width:26em;margin:16px 0 20px}
   h1,:lang(en) h1{font-size:clamp(29px,8.8vw,52px)}
-  .bubble img{height:54px}
+  .bubble{padding:12px;font-size:12px;line-height:1.5}
+  .bubble b{font-size:14px}
+  .point-photo{height:54px;margin-bottom:6px}
+  .point-photo .anchor-detail{width:440%}
   .actions .cta,.actions .text-link{font-size:13px;gap:8px}
   .actions .cta{padding-inline:17px}
   .hero-text .actions{gap:20px}

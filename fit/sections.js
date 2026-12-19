@@ -1,9 +1,10 @@
 'use strict';
 function fitHero() {
   const points = [
-    [77,55,t('ფიჭისებრი EVA','Honeycomb EVA'),t('10–12 მმ სისქის მასალის უჯრედებში წყალი და ჭუჭყი გროვდება.','The 10–12 mm thick surface traps water and dirt in its cells.')],
-    [47,36,t('საქუსლე','Heel pad'),t('დამატებითი საფარი მძღოლის ქუსლის ქვეშ.','An extra layer below the driver’s heel.')],
-    [29,86,t('კანტი','Edging'),t('შეარჩიე კანტი შვიდი ფერიდან.','Choose from seven binding colours.')]
+    [77,55,'cell',t('ფიჭისებრი EVA','Honeycomb EVA'),t('10–12 მმ სისქის მასალის უჯრედებში წყალი და ჭუჭყი გროვდება.','The 10–12 mm thick surface traps water and dirt in its cells.')],
+    [47,36,'heel',t('საქუსლე','Heel pad'),t('დამატებითი საფარი მძღოლის ქუსლის ქვეშ.','An extra layer below the driver’s heel.')],
+    [29,86,'rim',t('კანტი','Edging'),t('შეარჩიე კანტი შვიდი ფერიდან.','Choose from seven binding colours.')],
+    [47,76,'01-fit',t('ქარხნული სამაგრები','Factory anchors'),t('ხალიჩა ქარხნულ სამაგრებზე ფიქსირდება.','The mat clips onto your car’s factory anchors to stay in place.')]
   ];
   return `<section class="fit-hero"><div class="wrap">
     <div class="fit-main">
@@ -16,7 +17,10 @@ function fitHero() {
       </div>
       <div class="product">
         <img src="${asset('01-fit')}" alt="${t('შავი EVA ხალიჩები ლურჯი კანტით','Black EVA mats with blue edging')}" fetchpriority="high">
-        ${points.map(([x,y,h,p],i)=>`<button class="point" style="left:${x}%;top:${y}%" data-do="point" aria-expanded="false" aria-controls="p${i}" aria-label="${h}">${icon('plus',19)}</button><div class="bubble" id="p${i}" style="--x:${x}%;--y:${y}%" hidden><img src="${asset(['cell','heel','rim'][i])}" alt=""><b>${h}</b>${p}</div>`).join('')}
+        ${points.map(([x,y,photo,h,p],i)=>`<button class="point" style="left:${x}%;top:${y}%" data-do="point" aria-expanded="false" aria-controls="p${i}" aria-label="${h}">${icon('plus',19)}</button>
+          <div class="bubble" id="p${i}" style="--x:${x}%;--y:${y}%" hidden>
+            <div class="point-photo"><img class="${photo==='01-fit'?'anchor-detail':''}" src="${asset(photo)}" alt=""></div><b>${h}</b>${p}
+          </div>`).join('')}
       </div>
     </div>
     <a id="find" href="#design" aria-haspopup="dialog">
