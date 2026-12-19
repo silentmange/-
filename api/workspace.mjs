@@ -16,7 +16,7 @@ const destination=path=>'/admin'+(path==='home'?'':'/'+path)
 function notice(res,status,message){
  res.setHeader('Content-Type','text/html; charset=utf-8')
  res.setHeader('Content-Security-Policy',"default-src 'none'; style-src 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'")
- res.status(status).end('<!doctype html><html lang="ka"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>მოარგე · მართვის პანელი</title><style>body{font:16px/1.7 system-ui;color:#152445;background:#eff4ff;display:grid;place-items:center;min-height:90vh}main{max-width:390px;padding:32px;background:#fff;border-radius:22px}h1{font-size:22px}a{background:#1954ed;color:white;display:inline-block;text-decoration:none;padding:12px 22px;border-radius:13px}</style><main><b>MOARGE</b><h1>მართვის პანელი</h1><p>'+message+'</p><a href="/admin/home">შესვლა</a></main></html>')
+ res.status(status).end('<!doctype html><html lang="ka"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>მოარგე · მართვის პანელი</title><style>body{font:16px/1.7 system-ui;color:#152445;background:#eff4ff;display:grid;place-items:center;min-height:90vh}main{max-width:390px;padding:32px;background:#fff;border-radius:22px}h1{font-size:22px}a{background:#1954ed;color:white;display:inline-block;text-decoration:none;padding:12px 22px;border-radius:13px}</style><main><b>MOARGE</b><h1>მართვის პანელი</h1><p>'+message+'</p><a href="/admin">'+(status===403?'პანელზე დაბრუნება':'შესვლა')+'</a></main></html>')
 }
 function start(res,host,path,query){
  const verifier=nonce(),challenge=digest(verifier),until=Date.now()+600000
@@ -103,7 +103,11 @@ export default async function handler(req,res){
   const job=part?{action:'part',file:params.file,mime:params.mime,index:Number(params.index),total:Number(params.total)}:
    {action:'request',path:(path==='home'?'/admin':'/'+path)+search,method:req.method}
   const reply=await callPrivate({...job,...auth},body)
-  if(page&&reply.status===401)return start(res,host,path,search)
+  if(page&&[401,403].includes(reply.status)){
+   await reply.body?.cancel()
+   if(reply.status===401)return start(res,host,path,search)
+   return notice(res,403,'ამ განყოფილებაზე წვდომა არ გაქვთ. ხელმისაწვდომი ფუნქციების სანახავად დაბრუნდით პანელში.')
+  }
   return await respond(res,reply,path)
  }catch{
   if(res.headersSent)return res.end()

@@ -23,6 +23,14 @@
       }
     },
     {
+      "src": "/api/cabinet(?:[.]mjs)?/?",
+      "status": 410,
+      "headers": {
+        "Cache-Control": "private, no-store",
+        "X-Robots-Tag": "noindex, nofollow"
+      }
+    },
+    {
       "src": "/(.*)",
       "has": [
         {
