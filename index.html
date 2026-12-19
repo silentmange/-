@@ -589,8 +589,89 @@ nav{background:#0a1528;box-shadow:0 1px 0 #ffffff18}
 .holiday-offer__fallback{display:flex;justify-content:center;align-items:center;min-height:44px;color:#fff;text-underline-offset:3px;font-size:14px;text-align:center}
 .holiday-offer a:focus-visible,.holiday-offer button:focus-visible{outline:2px solid #fff;outline-offset:4px}
 @media(max-width:620px){.holiday-offer__inner{grid-template-columns:1fr;gap:16px}.holiday-offer__actions a{width:100%}}
-</style><link rel="stylesheet" href="/new-year-offer.css"><script src="/site-metrics.js" defer></script><script src="/new-year-offer.js" defer></script></head>
+/* Retail homepage */
+.skip-retail{position:absolute;left:12px;top:-100px;z-index:1200;padding:12px;background:#ffe04b;color:#0a1528;border-radius:8px;font-weight:800}
+.skip-retail:focus{position:fixed;top:10px}
+
+.hero-layout{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);gap:clamp(22px,5vw,68px);align-items:center}
+.hero-kicker,.quote-kicker{color:#ffe04b;font-size:13px;font-weight:900;letter-spacing:.04em;margin-bottom:10px}
+.home-range h1{margin:0 0 13px;text-wrap:initial;letter-spacing:-.025em;font-size:clamp(30px,4.5vw,55px)}
+.range-actions{margin-bottom:13px}.range-actions a{min-height:48px}
+.hero-proof{font-size:14px;color:#e9effd;line-height:1.55}
+.hero-photo{position:relative;overflow:hidden;isolation:isolate;margin:0;border-radius:22px;aspect-ratio:1.4;background:#101f37;border:1px solid #a5c3ff55}
+.hero-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 58%}
+.hero-photo figcaption{position:absolute;inset:auto 12px 12px auto;background:#0a1528ed;color:#fff;padding:7px 11px;border-radius:9px;font-size:13px;font-weight:750}
+.retail-offer{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 18px;padding:9px 15px;margin:clamp(18px,2.5vw,32px) 0 0;background:#1b2c49;border:1px solid #daae2a9e;border-left:4px solid #ffe04b;border-radius:12px}
+.retail-offer[hidden],#quote-offer[hidden],#quote-design[hidden],#quote .studio[hidden],#material-quote-preview[hidden]{display:none!important}
+.retail-offer strong{color:#ffe04b;font-size:16px}.retail-offer-location{margin-inline-start:12px;color:#f0f4fd;font-size:14px}
+.retail-offer a{display:inline-flex;align-items:center;gap:5px;min-height:44px;color:white;font-weight:800;text-underline-offset:4px}
+.retail-materials{background:#f4f7fc;color:#122344;padding:clamp(32px,5vw,66px) max(5vw,(100vw - 1190px)/2);scroll-margin-top:95px}
+.retail-section-intro{margin-bottom:20px}.retail-section-intro h2,.retail-reviews h2{font-size:clamp(23px,3vw,35px);line-height:1.3}
+.retail-section-intro p,.retail-reviews p{margin-top:5px;color:#475b7a;line-height:1.55}
+.retail-material{display:grid;grid-template-rows:auto 1fr;overflow:hidden;min-width:0;background:#fff;border:1px solid #dbe5f4;border-radius:17px}
+.material-photo{aspect-ratio:2.35;overflow:hidden;background:#0b182b}.material-photo img{display:block;width:100%;height:100%;object-fit:cover}
+.material-copy{padding:16px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.material-copy h3{font-size:22px;line-height:1.2}.material-copy p{color:#3b5071;font-size:15px;line-height:1.55;margin:0 0 3px}
+.material-links{display:flex;align-items:center;flex-wrap:wrap;gap:8px 18px;margin-top:auto}
+.material-links a,.retail-review-links a{display:inline-flex;align-items:center;gap:5px;min-height:44px;color:#173c8b;font-weight:850;text-underline-offset:4px}
+.material-links .material-more{font-weight:650}
+#quote{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:start}
+#quote.quote-no-visual{grid-template-columns:minmax(0,640px);justify-content:center}
+#price-request{grid-column:2;grid-row:1}
+#quote.quote-no-visual #price-request{grid-column:1}
+.quote-heading h2{margin:0 0 6px;font-size:clamp(24px,3vw,35px)!important;line-height:1.18}
+.quote-heading .quote-kicker{color:#27519a;margin:0 0 7px}.quote-heading p:last-child{color:#3b5071;line-height:1.52}
+#details{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+#details label{font-weight:750}#details .quote-material{grid-column:1/-1}
+#details :is(input,select){min-height:46px;background:#f6f8fc}
+#details input::placeholder{color:#586a85;opacity:1}
+#quote-design{border:1px solid #dce5f4;border-radius:12px;background:#f7f9fd}
+#quote-design summary{min-height:48px;padding:12px;cursor:pointer;font-weight:800}
+#quote-design summary small{font-weight:500;margin-inline-start:4px}
+.quote-design-fields{display:grid;gap:16px;padding:4px 12px 12px}.quote-design-fields .extras{border-bottom:0;padding-bottom:0}
+#price-request .quote-design-fields input[type=radio]{width:clamp(26px,8vw,42px);min-width:0;flex-shrink:1}
+#price-request .quote-design-fields fieldset{flex-wrap:wrap;gap:8px;justify-content:flex-start}
+#price-request :is(button,summary,select,input):focus-visible,.material-links a:focus-visible,.retail-review-links a:focus-visible{outline:3px solid #275bb4;outline-offset:3px}
+#price-request button[type=submit]{min-height:52px;border-radius:12px}
+#material-quote-preview{grid-row:1;grid-column:1;margin:0;color:white;background:#152b4d;border-radius:18px;overflow:hidden}
+#material-quote-preview img{display:block;width:100%;height:auto;aspect-ratio:1.4;object-fit:cover}
+#material-quote-preview figcaption{padding:12px 16px;font-weight:850}
+#quote-offer{background:#fff6c1;padding:5px 10px;border-radius:9px;color:#282222;font-weight:800;font-size:14px}
+#quote #remove-quote-offer{border:0;background:transparent;text-decoration:underline;padding:10px;min-height:44px}
+#tbc-in-store{padding-top:8px;border-top:1px solid #e1e7f0}
+.retail-reviews{text-align:center;padding-inline:18px}.retail-review-links{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 22px;margin-top:8px}
+.retail-review-links a{padding:0 16px;background:#fff;border:1px solid #dbe5f4;border-radius:10px}
+.retail-offer a:focus-visible,.range-actions a:focus-visible,.order-bar a:focus-visible{outline:3px solid white;outline-offset:3px}
+@media(max-width:900px){
+ .hero-layout{gap:22px}.hero-photo{border-radius:17px}
+ #quote,#quote.quote-no-visual{grid-template-columns:minmax(0,600px);padding:24px 5%;gap:22px}
+ #price-request,#quote.quote-no-visual #price-request{grid-column:1;grid-row:1}
+ #quote .studio,#material-quote-preview{grid-column:1;grid-row:2}
+}
+@media(max-width:650px){
+ .hero-layout{display:contents}.hero-copy{order:0}
+ .home-range{display:flex;flex-direction:column;padding:22px 5% 19px}.home-range h1{max-width:17ch}
+ .range-intro{margin-bottom:13px;font-size:15px}.range-actions{gap:8px;margin-bottom:10px}
+ .range-actions a{flex:1 1 auto;padding-inline:8px;font-size:13px}
+ .hero-photo{order:2;margin-top:12px;aspect-ratio:2.48}
+ .hero-photo figcaption{font-size:11px;inset:auto 7px 7px auto}
+ .retail-offer{order:1;margin-top:12px;padding:7px 9px;gap:0 10px}
+ .retail-offer-location{display:block;margin:0}.retail-offer a{font-size:13px}
+ .retail-offer strong{font-size:14px}
+ .retail-materials .range-grid{gap:11px}
+ .retail-material{grid-template-columns:clamp(78px,25vw,125px) minmax(0,1fr);grid-template-rows:auto}
+ .material-photo{aspect-ratio:auto}.material-copy{padding:12px;gap:5px}.material-copy h3{font-size:20px}
+ .material-copy p{font-size:14px;line-height:1.43}.material-links a{font-size:14px}
+}
+@media(max-width:768px){
+ .order-bar{padding-inline:max(12px,env(safe-area-inset-left)) max(12px,env(safe-area-inset-right))}
+ .order-bar a{display:flex;align-items:center;justify-content:center;gap:10px;font-size:16px}
+ body.quote-action-visible .order-bar,body:has(#quote :is(input,select):focus) .order-bar,body:has(#preview[open]) .order-bar{display:none}
+}
+
+</style><script src="/site-metrics.js" defer></script></head>
 <body>
+<a class="skip-retail" href="#main"><span class="ge-text">შინაარსზე გადასვლა</span><span class="en-text">Skip to content</span></a>
 
 <nav>
     <a href="#" class="nav-logo" style="text-decoration: none;">
@@ -603,7 +684,7 @@ nav{background:#0a1528;box-shadow:0 1px 0 #ffffff18}
         <li><a id="businessLink" href="/business"><span class="ge-text">კორპორატიული</span><span class="en-text">For Business</span></a></li>
         <li><a href="#offers"><span class="ge-text">შეთავაზება</span><span class="en-text">Offer</span></a></li>
         <li><a href="#contact"><span class="ge-text">კონტაქტი</span><span class="en-text">Contact</span></a></li>
-        <li><a href="#quote" class="nav-cta"><span class="ge-text">შეკვეთა</span><span class="en-text">Order Now</span></a></li>
+        <li><a href="#quote" class="nav-cta"><span class="ge-text">მოითხოვე ფასი</span><span class="en-text">Get a quote</span></a></li>
         <li><button id="langBtn" class="lang-btn">EN</button></li>
     </ul>
     <button type="button" class="burger-menu" id="burgerBtn" aria-label="მენიუ" aria-controls="navLinks" aria-expanded="false">
@@ -613,20 +694,53 @@ nav{background:#0a1528;box-shadow:0 1px 0 #ffffff18}
     </button>
 </nav>
 
+<main id="main" tabindex="-1">
 <section class="home-range" id="products" aria-labelledby="range-title">
-  <h1 id="range-title"><span class="ge-text">EVA ხალიჩები შენი მანქანისთვის</span><span class="en-text">EVA mats tailored to your car</span></h1>
-  <p class="range-intro"><span class="ge-text">თბილისში ვამზადებთ სალონისა და საბარგულის ხალიჩებს. ფერს და კანტს შენ ირჩევ.</span><span class="en-text">Made in Tbilisi for your cabin and boot. You choose the colour and edging.</span></p>
-  <div class="range-actions">
-    <a class="btn-primary" href="#quote"><span class="ge-text">მოარგე ჩემს მანქანას</span><span class="en-text">Design mats for my car</span> ↓</a>
-    <a class="btn-secondary" href="/business" data-catalog><span class="ge-text">სამივე პროდუქტის კატალოგი</span><span class="en-text">Browse all three products</span> →</a>
+  <div class="hero-layout">
+    <div class="hero-copy">
+      <p class="hero-kicker">MOARGE <span aria-hidden="true">/</span> <span class="ge-text">თბილისი და გორი</span><span class="en-text">Tbilisi &amp; Gori</span></p>
+      <h1 id="range-title"><span class="ge-text">შენს მანქანაზე მორგებული ავტოხალიჩები</span><span class="en-text">Car mats tailored to your vehicle</span></h1>
+      <p class="range-intro"><span class="ge-text">სალონისა და საბარგულისთვის. შეადარე EVA, Classic და Rubber ან მოგვწერე შენი მანქანის მონაცემები ფასის გასაგებად.</span><span class="en-text">For your cabin and boot. Compare EVA, Classic and Rubber, or tell us about your car for a quote.</span></p>
+      <div class="range-actions">
+        <a class="btn-primary" href="#quote"><span class="ge-text">მოითხოვე ფასი</span><span class="en-text">Get a quote</span> <span aria-hidden="true">↓</span></a>
+        <a class="btn-secondary" href="#materials"><span class="ge-text">შეადარე მასალები</span><span class="en-text">Compare materials</span> <span aria-hidden="true">↓</span></a>
+      </div>
+      <p class="hero-proof"><span class="ge-text">EVA: დამზადება 30–40 წუთში · 2-წლიანი გარანტია</span><span class="en-text">EVA: made in 30–40 minutes · 2-year warranty</span></p>
+    </div>
+    <figure class="hero-photo">
+      <img src="/works/7.jpg" alt="" fetchpriority="high" decoding="async">
+      <figcaption><span class="ge-text">მოარგეს ნამუშევარი</span><span class="en-text">Made by MOARGE</span> <span aria-hidden="true">·</span> BMW F30</figcaption>
+    </figure>
   </div>
-  <div class="range-grid">
-    <a class="range-card range-eva" href="/eva"><img src="/business/eva.jpg" alt="" fetchpriority="high"><div><strong>MOARGE EVA</strong><small><span class="ge-text">ფიჭისებრი უჯრედები</span><span class="en-text">Honeycomb surface</span></small></div><span aria-hidden="true">↗</span></a>
-    <a class="range-card range-classic" href="/business#classic" data-catalog><img src="/business/classic-surface.webp" alt="" decoding="async"><div><strong>MOARGE Classic</strong><small><span class="ge-text">რბილი ტექსტილის ზედაპირი</span><span class="en-text">Soft textile surface</span></small></div><span aria-hidden="true">↗</span></a>
-    <a class="range-card range-rubber" href="/business#rubber" data-catalog><img src="/business/rubber-surface.webp" alt="" decoding="async"><div><strong>MOARGE Rubber</strong><small><span class="ge-text">რელიეფური ზედაპირი</span><span class="en-text">Textured surface</span></small></div><span aria-hidden="true">↗</span></a>
+  <div id="retail-offer" class="retail-offer" hidden>
+    <div><strong><span class="ge-text">საახალწლოდ 15% ფასდაკლება</span><span class="en-text">15% off for New Year</span></strong><span class="retail-offer-location"><span class="ge-text">მხოლოდ თბილისში</span><span class="en-text">Tbilisi only</span></span></div>
+    <a href="#quote" id="retail-offer-link"><span class="ge-text">აქციით სარგებლობა</span><span class="en-text">Claim the offer</span> <span aria-hidden="true">→</span></a>
   </div>
 </section>
 
+<section class="retail-materials" id="materials" aria-labelledby="materials-title">
+  <div class="retail-section-intro">
+    <h2 id="materials-title"><span class="ge-text">შეადარე სამი მასალა</span><span class="en-text">Compare the three materials</span></h2>
+    <p><span class="ge-text">აირჩიე ზედაპირი, რომელიც შენს მანქანას და ყოველდღიურობას უხდება.</span><span class="en-text">Choose the finish that suits your vehicle and daily use.</span></p>
+  </div>
+  <div class="range-grid">
+    <article class="retail-material">
+      <div class="material-photo"><img src="/business/eva.jpg" alt="" width="640" height="400" loading="lazy" decoding="async"></div>
+      <div class="material-copy"><h3>EVA</h3><p><span class="ge-text">მაქსიმალური დაფარვა და მარტივი მოვლა. ფიჭისებრ უჯრედებში წყალი და ჭუჭყი გროვდება.</span><span class="en-text">Maximum coverage and easy cleaning. The honeycomb cells collect water and dirt.</span></p>
+      <div class="material-links"><a href="#quote" data-material="EVA"><span class="ge-text">აირჩიე EVA</span><span class="en-text">Choose EVA</span> →</a><a class="material-more" href="/eva" id="eva-more"><span class="ge-text">ვრცლად</span><span class="en-text">Details</span></a></div></div>
+    </article>
+    <article class="retail-material">
+      <div class="material-photo"><img src="/business/classic-surface.webp" alt="" width="640" height="400" loading="lazy" decoding="async"></div>
+      <div class="material-copy"><h3>Classic</h3><p><span class="ge-text">რბილი ტექსტილი. ფორმა უფრო მეტად ქარხნულ ზომებზეა ორიენტირებული.</span><span class="en-text">Soft textile with a shape closer to original factory dimensions.</span></p>
+      <div class="material-links"><a href="#quote" data-material="Classic"><span class="ge-text">აირჩიე Classic</span><span class="en-text">Choose Classic</span> →</a></div></div>
+    </article>
+    <article class="retail-material">
+      <div class="material-photo"><img src="/business/rubber-backing.webp" alt="" width="640" height="400" loading="lazy" decoding="async"></div>
+      <div class="material-copy"><h3>Rubber</h3><p><span class="ge-text">6 მმ რეზინი ფიჭისებრი ზედაპირითა და შიპებიანი ძირით. იჭრება ავტომობილის ფორმაზე.</span><span class="en-text">6 mm rubber with a honeycomb surface and textured backing, cut to your vehicle’s shape.</span></p>
+      <div class="material-links"><a href="#quote" data-material="Rubber"><span class="ge-text">აირჩიე Rubber</span><span class="en-text">Choose Rubber</span> →</a></div></div>
+    </article>
+  </div>
+</section>
 
 <section class="eva-compare" id="eva-comparison" data-before="works/eva-reference-before.jpg" data-after="works/eva-reference-after.jpg" aria-labelledby="eva-comparison-title" hidden>
   <div class="eva-compare__head">
@@ -642,10 +756,10 @@ nav{background:#0a1528;box-shadow:0 1px 0 #ffffff18}
     <input class="eva-compare__range" type="range" min="0" max="100" value="50" aria-labelledby="eva-comparison-title" aria-describedby="eva-comparison-help">
   </div>
 </section>
-<section id="quote">
+<section id="quote" aria-labelledby="quote-title">
 <div class="studio">
     <strong>MOARGE &nbsp; / &nbsp; EVA</strong>
-    <h2><span class="ge-text">შექმენი შენი EVA ხალიჩა</span><span class="en-text">Design your EVA mat</span></h2>
+    <h2><span class="ge-text">ნახე შენი EVA დიზაინი</span><span class="en-text">Preview your EVA design</span></h2>
     <p><span class="ge-text">დამზადება 30–40 წუთში · 2 წლიანი გარანტია</span><span class="en-text">Made in 30–40 minutes · 2-year warranty</span></p>
     <svg id="quote-preview" viewBox="0 0 480 430" aria-hidden="true">
         <defs>
@@ -727,7 +841,17 @@ nav{background:#0a1528;box-shadow:0 1px 0 #ffffff18}
     <small><span class="ge-text">ფორმა და ლოგო ნიმუშებია. ზუსტ ფორმასა და ფერების მარაგს შეკვეთისას დავაზუსტებთ.</span><span class="en-text">Shape and logo are illustrative. We’ll confirm the fit and available colours when you order.</span></small>
 </div>
 <form id="price-request">
-    <h2><span class="ge-text">აირჩიე დიზაინი</span><span class="en-text">Choose your design</span></h2>
+    <header class="quote-heading"><p class="quote-kicker"><span class="ge-text">მოარგე შენს მანქანას</span><span class="en-text">Tailored to your car</span></p><h2 id="quote-title"><span class="ge-text">მოითხოვე ფასი</span><span class="en-text">Get a quote</span></h2><p><span class="ge-text">მიუთითე მანქანის მონაცემები. დიზაინის არჩევა სავალდებულო არ არის.</span><span class="en-text">Tell us your car details. Customising the design is optional.</span></p></header>
+    <p id="quote-offer" hidden><span class="ge-text">მოთხოვნა 15%-იან აქციაზე · მხოლოდ თბილისში</span><span class="en-text">15% offer enquiry · Tbilisi only</span> <button type="button" id="remove-quote-offer"><span class="ge-text">მოხსნა</span><span class="en-text">Remove</span></button></p>
+    <div id="details">
+        <label><span class="ge-text">მარკა და მოდელი</span><span class="en-text">Make and model</span><input required maxlength="80" name="car" placeholder="მაგ. Toyota Prius"></label>
+        <label><span class="ge-text">გამოშვების წელი</span><span class="en-text">Model year</span><input required name="year" type="number" inputmode="numeric" min="1900" max="2100" placeholder="მაგ. 2019"></label>
+        <label><span class="ge-text">კომპლექტი</span><span class="en-text">Coverage</span><select name="kit"><option data-ka="სალონი" data-en="Cabin">სალონი</option><option data-ka="საბარგული" data-en="Boot">საბარგული</option><option data-ka="ორივე" data-en="Both">ორივე</option></select></label>
+        <label class="quote-material"><span class="ge-text">მასალა</span><span class="en-text">Material</span><select name="material">
+          <option value="EVA" data-ka="EVA" data-en="EVA">EVA</option><option value="Classic" data-ka="Classic" data-en="Classic">Classic</option><option value="Rubber" data-ka="Rubber" data-en="Rubber">Rubber</option><option value="unsure" data-ka="ჯერ არ ამირჩევია" data-en="Not sure yet">ჯერ არ ამირჩევია</option>
+        </select></label>
+    </div>
+    <details id="quote-design"><summary><span class="ge-text">ფერი, კანტი და აქსესუარები</span><span class="en-text">Colours, edging and accessories</span> <small><span class="ge-text">არაა სავალდებულო</span><span class="en-text">Optional</span></small></summary><div class="quote-design-fields">
     <div id="chosen" hidden><img alt=""><span></span><button type="button"><span class="ge-text">ამოშლა</span><span class="en-text">Remove</span></button></div>
     <fieldset><legend><span class="ge-text">ხალიჩა</span><span class="en-text">Mat</span> · <output id="mat"></output></legend>
 <input type="radio" name="mat" value="#292e36" data-ka="შავი" data-en="Black" aria-label="შავი / Black" style="background:#292e36" checked>
@@ -751,17 +875,14 @@ nav{background:#0a1528;box-shadow:0 1px 0 #ffffff18}
                 <option value="2" data-ka="2 · ორივე წინა" data-en="2 · Both front mats">2 · ორივე წინა</option>
             </select>
         </label>
-        <label><input type="checkbox" name="heel" checked> <span class="ge-text">საქუსლე</span><span class="en-text">Heel pad</span></label>
+        <label><input type="checkbox" name="heel"> <span class="ge-text">საქუსლე</span><span class="en-text">Heel pad</span></label>
     </div>
-    <div id="details">
-        <label><span class="ge-text">მარკა და მოდელი</span><span class="en-text">Make and model</span><input required maxlength="80" name="car" placeholder="Toyota Prius"></label>
-<label><span class="ge-text">წელი</span><span class="en-text">Year</span><input required name="year" type="number" inputmode="numeric" min="1900" max="2100" placeholder="2019"></label>
-<label><span class="ge-text">კომპლექტი</span><span class="en-text">Coverage</span><select name="kit"><option data-ka="სალონი" data-en="Cabin">სალონი</option><option data-ka="საბარგული" data-en="Trunk">საბარგული</option><option data-ka="ორივე" data-en="Both">ორივე</option></select></label>
-    </div>
-    <small id="tbc-in-store"><span class="ge-text">თიბისი განაწილება ხელმისაწვდომია მხოლოდ ადგილზე.</span><span class="en-text">TBC Split is available in store only.</span></small>
+    </div></details>
     <button type="submit"><span class="ge-text">მოითხოვე ფასი WhatsApp-ში</span><span class="en-text">Get a quote via WhatsApp</span> ↗</button>
-    <small><span class="ge-text">გაგზავნამდე შეძლებ ტექსტის შეცვლას.</span><span class="en-text">Review the message before sending.</span></small>
+    <small><span class="ge-text">გაიხსნება მზა ტექსტი. შეტყობინებას შენ აგზავნი.</span><span class="en-text">WhatsApp opens with a draft. Nothing is sent until you send it.</span></small>
+    <small id="tbc-in-store"><span class="ge-text">თიბისი განაწილება ხელმისაწვდომია მხოლოდ ადგილზე.</span><span class="en-text">TBC Split is available in store only.</span></small>
 </form>
+<figure id="material-quote-preview" hidden><img alt="" width="640" height="400"><figcaption></figcaption></figure>
 </section>
 
 <section class="catalog" id="catalog">
@@ -872,49 +993,13 @@ nav{background:#0a1528;box-shadow:0 1px 0 #ffffff18}
         <a class="work-link" href="#quote"><span class="ge-text">მინდა ასეთი</span><span class="en-text">Choose this design</span> →</a>
     </dialog>
 </section>
-<section class="reviews" id="reviews">
-    <div class="section-title">
-        <h2><span class="ge-text">რას ამბობენ <span>მძღოლები</span>?</span><span class="en-text">What Do <span>Drivers</span> Say?</span></h2>
-        <div class="title-line"></div>
-    </div>
-    <div class="reviews-grid">
-        <div class="review-card">
-            <div class="stars">★★★★★</div>
-            <p class="review-text ge-text">"ძალიან კმაყოფილი ვარ. ზუსტად 35 წუთში დამიმზადეს, მანქანაში იდეალურად ჩაჯდა, ფეხი საერთოდ არ სრიალებს და მტვერს საერთოდ არ აჩენს."</p>
-            <p class="review-text en-text">"Very satisfied. They made it in exactly 35 minutes, it fits perfectly in the car, my foot doesn't slip at all and it doesn't show dust."</p>
-            <div class="reviewer-info">
-                <div class="reviewer-avatar">გ</div>
-                <div class="reviewer-details">
-                    <h4><span class="ge-text">გიორგი ბ.</span><span class="en-text">Giorgi B.</span></h4>
-                    <p><span class="ge-text">Toyota Prius-ის მფლობელი</span><span class="en-text">Toyota Prius Owner</span></p>
-                </div>
-            </div>
-        </div>
-        <div class="review-card">
-            <div class="stars">★★★★★</div>
-            <p class="review-text ge-text">"ხარისხი არის უმაღლესი, წყალი და ტალახი ერთ ადგილას გროვდება ფორებში და მანქანა სულ სუფთაა. ყველას ვურჩევ მოარგეს!"</p>
-            <p class="review-text en-text">"The quality is top-notch, water and mud gather in one place in the cells and the car is always clean. Highly recommend Moarge!"</p>
-            <div class="reviewer-info">
-                <div class="reviewer-avatar">ლ</div>
-                <div class="reviewer-details">
-                    <h4><span class="ge-text">ლაშა ტ.</span><span class="en-text">Lasha T.</span></h4>
-                    <p><span class="ge-text">BMW E60-ის მფლობელი</span><span class="en-text">BMW E60 Owner</span></p>
-                </div>
-            </div>
-        </div>
-        <div class="review-card">
-            <div class="stars">★★★★★</div>
-            <p class="review-text ge-text">"საუკეთესო სერვისი აქვთ, სწრაფი მორგება და 2 წლიანი გარანტია ნამდვილად დიდი პლუსია. ფასიც ძალიან მისაღებია ხარისხთან შედარებით."</p>
-            <p class="review-text en-text">"They have the best service, fast fitting and a 2-year warranty is a big plus. The price is also very acceptable compared to the quality."</p>
-            <div class="reviewer-info">
-                <div class="reviewer-avatar">ნ</div>
-                <div class="reviewer-details">
-                    <h4><span class="ge-text">ნიკა მ.</span><span class="en-text">Nika M.</span></h4>
-                    <p>Mercedes-Benz C-Class</p>
-                </div>
-            </div>
-        </div>
-    </div>
+<section class="reviews retail-reviews" id="reviews" aria-labelledby="review-title">
+  <h2 id="review-title"><span class="ge-text">შეფასებები Google-ზე</span><span class="en-text">Read reviews on Google</span></h2>
+  <p><span class="ge-text">ნახე რას წერენ მომხმარებლები თბილისის და გორის ფილიალებზე.</span><span class="en-text">See what customers say about the Tbilisi and Gori branches.</span></p>
+  <div class="retail-review-links">
+    <a href="https://www.google.com/maps/search/?api=1&amp;query=Moarge%20Tbilisi&amp;query_place_id=ChIJtZXR8M5tREARi57DP0bSyIE" target="_blank" rel="noopener noreferrer"><span class="ge-text">თბილისი</span><span class="en-text">Tbilisi</span> ↗</a>
+    <a href="https://www.google.com/maps/search/?api=1&amp;query=Moarge%20Gori&amp;query_place_id=ChIJ-dSzTAyfREARL8-7lpb_owU" target="_blank" rel="noopener noreferrer"><span class="ge-text">გორი</span><span class="en-text">Gori</span> ↗</a>
+  </div>
 </section>
 
 <section id="offers" class="holiday-offer" aria-labelledby="offer-title">
@@ -946,7 +1031,7 @@ nav{background:#0a1528;box-shadow:0 1px 0 #ffffff18}
     <details id="pickup-faq"><summary><span class="ge-text">როგორ მივიღო შეკვეთა?</span><span class="en-text">How can I get my order?</span></summary><p><span class="ge-text">შეკვეთის გატანაზე დაგვიკავშირდი თბილისის ან გორის ფილიალში. მიწოდება საქართველოს მასშტაბითაც შეგიძლია მოითხოვო.</span><span class="en-text">Contact our Tbilisi or Gori branch about pickup, or ask us about delivery across Georgia.</span></p></details>
     <details id="why"><summary><span class="ge-text">როგორ ერგება და როგორ გავწმინდო?</span><span class="en-text">How do the mats fit, and how do I clean them?</span></summary><p><span class="ge-text">ფორმას და სამაგრებს შენი მანქანის მოდელის მიხედვით ვაზუსტებთ. EVA ხალიჩის გასაწმენდად ამოიღე, ჩამორეცხე და გააშრე.</span><span class="en-text">We confirm the shape and fasteners for your specific vehicle. To clean EVA mats, take them out, rinse and dry them.</span></p></details>
     <details id="warranty-faq"><summary><span class="ge-text">რა გარანტია აქვს?</span><span class="en-text">What’s the warranty?</span></summary><p><span class="ge-text">EVA ხალიჩებზე გვაქვს 2-წლიანი გარანტია. პირობები და გამონაკლისები შეკვეთამდე დაგიზუსტდება.</span><span class="en-text">EVA mats come with a two-year warranty. We’ll confirm terms and exclusions before you order.</span></p></details>
-    <a class="home-faq__quote" href="#quote"><span class="ge-text">მოარგე ჩემს მანქანას</span><span class="en-text">Design mats for my car</span> →</a>
+    <a class="home-faq__quote" href="#quote"><span class="ge-text">მოითხოვე ფასი</span><span class="en-text">Get a quote</span> →</a>
   </div>
 </section>
 
@@ -1026,29 +1111,54 @@ nav{background:#0a1528;box-shadow:0 1px 0 #ffffff18}
 </div>
 
 
+</main>
 <aside class="order-bar">
-    <a href="tel:+995599979565"><span class="ge-text">დარეკვა</span><span class="en-text">Call</span></a>
-    <a href="https://m.me/moargeauto" target="_blank" rel="noopener">Messenger</a>
-    <a href="#quote"><span class="ge-text">შეკვეთა</span><span class="en-text">Get a quote</span></a>
+    <a href="#quote"><span class="ge-text">მოითხოვე ფასი</span><span class="en-text">Get a quote</span> <span aria-hidden="true">↓</span></a>
 </aside>
 <footer>
     <p>&copy; 2024 <span>მოარგე</span>. <span class="ge-text">ყველა უფლება დაცულია.</span><span class="en-text">All rights reserved.</span></p>
 </footer>
 
-<a href="https://m.me/moargeauto" target="_blank" class="chat-widget">
-    <div class="pulse"></div>
-    <div class="chat-tooltip">
-        <span class="ge-text">მოგვწერეთ Messenger-ში</span>
-        <span class="en-text">Message us on Messenger</span>
-    </div>
-    <button class="chat-button">
-        <svg viewBox="0 0 36 36"><path d="M18 2C9.163 2 2 8.815 2 17.222c0 4.8 2.302 9.055 5.89 11.872v4.83a1 1 0 0 0 1.55.832l4.475-2.613c1.3.36 2.673.553 4.085.553 8.837 0 16-6.815 16-15.222C34 8.815 26.837 2 18 2zm1.096 20.403l-4.14-4.417-8.08 4.417 8.86-9.39 4.28 4.417 7.94-4.417-8.86 9.39z"/></svg>
-    </button>
-</a>
-
 <script>
 const form = document.querySelector('#price-request');
 const controls = form.elements;
+const designOptions = document.getElementById('quote-design');
+const materialPreview = document.getElementById('material-quote-preview');
+const quoteSection = document.getElementById('quote');
+const seasonalDeadline = Date.parse('2027-01-02T00:00:00+04:00');
+const seasonalBanner = document.getElementById('retail-offer');
+const seasonalRequest = document.getElementById('quote-offer');
+let usesOffer = false;
+let customDesign = false;
+function refreshOffer() {
+    seasonalBanner.hidden = Date.now() >= seasonalDeadline;
+    if (seasonalBanner.hidden) usesOffer = false;
+    seasonalRequest.hidden = !usesOffer;
+}
+refreshOffer();
+if (!seasonalBanner.hidden) window.setTimeout(refreshOffer, seasonalDeadline-Date.now());
+document.addEventListener('visibilitychange',refreshOffer);
+document.getElementById('retail-offer-link').addEventListener('click', () => {
+    usesOffer = true;
+    refreshOffer();
+});
+document.getElementById('remove-quote-offer').addEventListener('click', () => {
+    usesOffer = false;
+    refreshOffer();
+    controls.car.focus({preventScroll:true});
+});
+const visibleQuoteActions = new Map();
+const quoteVisibility = new IntersectionObserver(entries => {
+    for (const entry of entries) visibleQuoteActions.set(entry.target,entry.isIntersecting);
+    document.body.classList.toggle('quote-action-visible', [...visibleQuoteActions.values()].some(Boolean));
+}, {rootMargin:'0px 0px -74px 0px'});
+quoteVisibility.observe(form);
+quoteVisibility.observe(document.querySelector('.hero-copy .btn-primary'));
+document.querySelectorAll('[data-material]').forEach(link => link.addEventListener('click', () => {
+    controls.material.value = link.dataset.material;
+    document.getElementById('chosen').hidden = true;
+    refreshDesign();
+}));
 const quotePreviewNarrow = matchMedia('(max-width: 680px)');
 function showPart(id, visible) {
     document.getElementById(id).style.display = visible ? '' : 'none';
@@ -1059,6 +1169,18 @@ function refreshDesign() {
         document.querySelector('#'+key).textContent = radio.dataset[document.documentElement.lang];
         document.querySelector('#quote').style.setProperty('--'+key,radio.value);
     }
+    const material = controls.material.value;
+    const eva = material === 'EVA';
+    const photo = {Classic:'/business/classic-finish.webp',Rubber:'/business/rubber-backing.webp'}[material];
+    designOptions.hidden = !eva;
+    designOptions.querySelectorAll('input, select').forEach(input => {input.disabled = !eva;});
+    quoteSection.classList.toggle('quote-no-visual', !eva && !photo);
+    quoteSection.querySelector('.studio').hidden = !eva;
+    materialPreview.hidden = !photo;
+    if (photo) {
+        materialPreview.querySelector('img').src = photo;
+        materialPreview.querySelector('figcaption').textContent = 'MOARGE ' + material;
+    }
     const kitIndex = controls.kit.selectedIndex;
     const both = kitIndex === 2;
     const front = kitIndex !== 1;
@@ -1067,7 +1189,7 @@ function refreshDesign() {
     document.getElementById('quote').classList.toggle('quote-cabin', front && !both);
     document.getElementById('quote-preview').setAttribute('viewBox', both ? (narrow ? '0 0 480 690' : '0 0 960 430') : (front ? '0 0 480 430' : '0 0 480 310'));
     document.getElementById('cargo').setAttribute('transform', both ? (narrow ? 'translate(240 551) rotate(-6)' : 'translate(720 215) rotate(-6)') : 'translate(240 154) rotate(-6)');
-    controls.heel.disabled = controls.logo.disabled = !front;
+    controls.heel.disabled = controls.logo.disabled = !front || !eva;
     showPart('front', front);
     showPart('cargo', !front || both);
     showPart('pad', front && controls.heel.checked);
@@ -1075,7 +1197,8 @@ function refreshDesign() {
     showPart('rightBadge', front && controls.logo.value === '2');
 }
 form.addEventListener('change',event => {
-    if (['mat','trim'].includes(event.target.name)) chosen.hidden = true;
+    if (['mat','trim','material'].includes(event.target.name)) chosen.hidden = true;
+    if (['mat','trim','logo','heel'].includes(event.target.name)) customDesign = true;
     refreshDesign();
 });
 window.addEventListener('pageshow',refreshDesign);
@@ -1085,6 +1208,8 @@ const preview = document.querySelector('#preview');
 const chosen = document.querySelector('#chosen');
 let currentWork;
 function selectWork(photo) {
+    controls.material.value = 'EVA';
+    designOptions.open = true;
     const colours = {
         '7.jpg':['Black','Red'], '0.jpg':['Black','Black'], '17.jpg':['Red','Black'],
         '25.jpg':['Black','Blue'], 'lexus-ct200-driver.jpg':['Black','Red'], '15.jpg':['Black','Beige'], 'toyota-camry-3.jpg':['Black','Black'], 'honda-civic-3.jpg':['Red','Black'], 'toyota-rav4-2.jpg':['Black','Black'], 'tesla-model-s-2.jpg':['Black','Black'], 'subaru-forester-3.jpg':['Black','Grey'], 'ford-fusion-2.jpg':['Black','Blue'], 'bmw-f10-1.jpg':['Black','Black'], 'hyundai-tucson-2.jpg':['Black','Blue'], 'mazda-cx5-2.jpg':['Black','Black'], 'toyota-chr-4.jpg':['Black','Grey'], 'toyota-corolla-2.jpg':['Black','Black'], 'kia-k5-3.jpg':['Black','Grey'], 'mercedes-glb-1.jpg':['Black','Red'], 'toyota-prado-2.jpg':['Black','Grey']
@@ -1094,8 +1219,8 @@ function selectWork(photo) {
         ['mat','trim'].forEach((key,i) => {
             form.querySelector('input[name="'+key+'"][data-en="'+palette[i]+'"]').checked = true;
         });
-        refreshDesign();
     }
+    refreshDesign();
     chosen.hidden = false;
     chosen.querySelector('img').src = photo.src;
     chosen.querySelector('span').textContent = photo.alt;
@@ -1152,24 +1277,32 @@ preview.querySelector('a').onclick = () => {
 };
 chosen.querySelector('button').onclick = () => { chosen.hidden = true; };
 
+controls.car.addEventListener('input',()=>controls.car.setCustomValidity(''));
 document.querySelector('#price-request [name=year]').max = new Date().getFullYear()+1;
 document.getElementById('price-request').addEventListener('submit',e=>{
  e.preventDefault();
  const data=new FormData(e.currentTarget);
  const en=document.documentElement.lang==='en';
  const car=data.get('car').trim();
- if(!car){e.currentTarget.elements.car.focus();return}
- const yesNo = value => en ? (value?'Yes':'No') : (value?'კი':'არა');
- const kit=data.get('kit')
-    + (en?' · Mat: ':' · ხალიჩა: ')+document.querySelector('#mat').textContent
-    + (en?' · Edging: ':' · კანტი: ')+document.querySelector('#trim').textContent
-    + (controls.logo.disabled ? '' : (en?' · Car logos: ':' · ლოგო: ') +
-        (en ? ['None','1 (driver)','2 (one per front mat)'] :
-            ['გარეშე','1 (მძღოლის ხალიჩაზე)','2 (ორივე წინა ხალიჩაზე თითო)'])[controls.logo.value])
-    + (controls.heel.disabled?'':(en?' · Heel pad: ':' · საქუსლე: ')+yesNo(data.has('heel')));
- const message=(en?'Hi, please quote EVA mats for ':'გამარჯობა, მაინტერესებს EVA ხალიჩების ფასი. ')+car+', '+data.get('year')+' · '+kit
-    + (chosen.hidden ? '' : (en ? ' · Design: ' : ' · დიზაინი: ') + chosen.querySelector('img').src)
-    + (window.moargeMetrics?.sourceNote(en) ?? '');
+ if(!car){
+   controls.car.setCustomValidity(en?'Enter your car’s make and model.':'მიუთითე მანქანის მარკა და მოდელი.');
+   controls.car.reportValidity();
+   return;
+ }
+ const material = data.get('material');
+ const bits = [en?'Hi, I’d like a quote for car mats.':'გამარჯობა, მაინტერესებს ავტოხალიჩების ფასი.',
+   (en?'Car: ':'ავტომობილი: ')+car+', '+data.get('year'),
+   (en?'Coverage: ':'კომპლექტი: ')+controls.kit.selectedOptions[0].textContent,
+   (en?'Material: ':'მასალა: ')+(material==='unsure'?(en?'Not sure yet':'ჯერ არ ამირჩევია'):material)];
+ if (material==='EVA' && (customDesign || !chosen.hidden)) {
+   bits.push((en?'Mat: ':'ხალიჩა: ')+document.querySelector('#mat').textContent
+     +(en?' · Edging: ':' · კანტი: ')+document.querySelector('#trim').textContent);
+ }
+ if (material==='EVA' && data.has('heel')) bits.push(en?'Heel pad: Yes':'საქუსლე: კი');
+ if (material==='EVA' && Number(data.get('logo'))>0) bits.push((en?'Logos: ':'ლოგო: ')+data.get('logo'));
+ if (!chosen.hidden && material==='EVA') bits.push((en?'Design: ':'დიზაინი: ')+chosen.querySelector('img').src);
+ if (usesOffer && Date.now()<seasonalDeadline) bits.push(en?'Tbilisi New Year offer: 15%':'თბილისის საახალწლო აქცია: 15%');
+ const message=bits.join('\n')+(window.moargeMetrics?.sourceNote(en) ?? '');
  window.moargeMetrics?.whatsappClick('quote');
  window.open('https://wa.me/995599979565?text='+encodeURIComponent(message),'_blank','noopener,noreferrer');
 });
@@ -1205,7 +1338,7 @@ document.getElementById('price-request').addEventListener('submit',e=>{
     langBtn.addEventListener('click', () => {
         const english = document.body.classList.toggle('en-mode');
         burgerBtn.setAttribute('aria-label', english ? 'Menu' : 'მენიუ');
-        const evaCard = document.querySelector('.range-card.range-eva');
+        const evaCard = document.getElementById('eva-more');
         evaCard.setAttribute('href', english ? '/business?lang=en#eva' : '/eva');
         window.moargeMetrics?.refreshLinks();
         document.getElementById('businessLink').href = document.body.classList.contains('en-mode') ? '/business?lang=en' : '/business';
@@ -1226,6 +1359,9 @@ document.getElementById('price-request').addEventListener('submit',e=>{
         for (const option of document.querySelectorAll('#price-request select option')) {
             option.textContent = option.dataset[document.documentElement.lang];
         }
+        controls.car.placeholder = english ? 'e.g. Toyota Prius' : 'მაგ. Toyota Prius';
+        controls.year.placeholder = english ? 'e.g. 2019' : 'მაგ. 2019';
+        window.moargeMetrics?.refreshLinks();
         refreshDesign();
     });
     if (new URLSearchParams(location.search).get('lang') === 'en') langBtn.click();
