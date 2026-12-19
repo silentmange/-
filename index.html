@@ -475,7 +475,6 @@ nav{background:#0a1528;box-shadow:0 1px 0 #ffffff18}
 #corporate .corp-actions{display:flex;align-items:center;flex-wrap:wrap;gap:5px 14px}
 #corporate .corp-actions a{display:inline-flex;justify-content:center;align-items:center;min-height:44px;text-align:center;font-size:15px;font-weight:850}
 #corporate .corp-actions .btn-primary{padding:10px 17px}
-#corporate .corp-catalog-link{color:#fff;text-underline-offset:4px;text-decoration:underline}
 #corporate .corp-chinese-link{display:inline-flex;align-items:center;min-height:44px;margin-top:1px;color:#dce9ff;font-size:14px;text-underline-offset:4px}
 #corporate a:focus-visible{outline:2px solid #fff;outline-offset:3px}
 #corporate .corp-visual{margin:0;position:relative;min-height:100%;background:#172e50}
@@ -956,11 +955,10 @@ nav{background:#0a1528;box-shadow:0 1px 0 #ffffff18}
         <div class="corp-copy">
             <span class="corp-kicker"><span class="ge-text">ავტოცენტრებისა და ავტოპარკებისთვის</span><span class="en-text">For dealerships and fleets</span></span>
             <h2 id="corp-title"><span class="ge-text">ჯერ ერთ მანქანაზე გამოსცადეთ</span><span class="en-text">Try a set on one vehicle first</span></h2>
-            <p><span class="ge-text">მოითხოვეთ თქვენს მოდელზე მორგებული საცდელი კომპლექტი, სანამ პარტიას შეუკვეთავთ.</span><span class="en-text">Request a sample set fitted to your model before placing a bulk order.</span></p>
+            <p><span class="ge-text">შეადარეთ სამი მასალა და შემდეგ მოითხოვეთ თქვენს მოდელზე მორგებული საცდელი კომპლექტი.</span><span class="en-text">Compare the three materials, then request a sample fitted to your model.</span></p>
             <ul class="corp-materials"><li>EVA</li><li>Classic</li><li>Rubber</li></ul>
             <div class="corp-actions">
-                <a class="btn-primary" href="/business#request" data-catalog><span class="ge-text">მოითხოვეთ საცდელი კომპლექტი</span><span class="en-text">Request a sample set</span></a>
-                <a id="catalogLink" href="/business" class="corp-catalog-link"><span class="ge-text">ნახეთ კატალოგი</span><span class="en-text">View catalogue</span></a>
+                <a class="btn-primary" id="catalogLink" href="/business#materials" data-catalog><span class="ge-text">შეადარეთ მასალები</span><span class="en-text">Compare materials</span></a>
             </div>
             <a class="corp-chinese-link" href="/business#chinese-cars"><span class="ge-text">ჩინური ავტომობილებისთვის</span><span class="en-text">For Chinese vehicles</span></a>
         </div>
@@ -1210,7 +1208,7 @@ document.getElementById('price-request').addEventListener('submit',e=>{
         const evaCard = document.querySelector('.range-card.range-eva');
         evaCard.setAttribute('href', english ? '/business?lang=en#eva' : '/eva');
         window.moargeMetrics?.refreshLinks();
-        document.getElementById('catalogLink').href = document.getElementById('businessLink').href = document.body.classList.contains('en-mode') ? '/business?lang=en' : '/business';
+        document.getElementById('businessLink').href = document.body.classList.contains('en-mode') ? '/business?lang=en' : '/business';
         document.querySelector('.corp-chinese-link').href = english ? '/business?lang=en#chinese-cars' : '/business#chinese-cars';
         document.getElementById('contactBusinessLink').href = english ? '/business?lang=en' : '/business';
         
