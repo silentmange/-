@@ -1,3 +1,4 @@
+import {withBusinessContact} from '../lib/contact-address.mjs'
 import {readFileSync} from 'node:fs'
 import {live,readJson,releasePath} from '../lib/production.mjs'
 const templates={
@@ -45,6 +46,6 @@ export default async function handler(req,res){
  res.setHeader('Content-Type','text/html; charset=utf-8')
  res.setHeader('Cache-Control',state==='fallback'?'no-store':'public,s-maxage=15,max-age=0,must-revalidate')
  res.setHeader('X-Moarge-Content',state)
- try{return res.status(200).send(render(section,lang==='en'?'en':'ka',city==='gori'?'gori':'tbilisi',data))}
- catch{return res.status(200).send(templates[section]||templates.home)}
+ try{return res.status(200).send(withBusinessContact(render(section,lang==='en'?'en':'ka',city==='gori'?'gori':'tbilisi',data)))}
+ catch{return res.status(200).send(withBusinessContact(templates[section]||templates.home))}
 }

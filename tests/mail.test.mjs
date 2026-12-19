@@ -93,12 +93,12 @@ test('browser scripts contain no provider key and both use Workflow, parse witho
 })
 import {render} from '../api/site.mjs'
 import {businessEmail,withBusinessContact} from '../lib/contact-address.mjs'
-test('public email stays off, approved variant includes schema and contact links across all pages',()=>{
+test('public contact enabled for both languages, rollback restores original markup',()=>{
  for(const lang of ['ka','en'])for(const page of ['home','gallery','contact','eva','rubber','classic','business']){
   const html=render(page,lang,'tbilisi',{})
-  assert.equal(withBusinessContact(html),html)
+  assert.equal(withBusinessContact(html,false),html)
   assert.ok(!html.includes(businessEmail))
-  const ready=withBusinessContact(html,true)
+  const ready=withBusinessContact(html)
   assert.ok(ready.includes('mailto:'+businessEmail),page)
   assert.ok(ready.includes('application/ld+json'))
   if(page==='business')assert.ok(ready.split('mailto:'+businessEmail).length>=3)
