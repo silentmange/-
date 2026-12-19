@@ -1,4 +1,4 @@
-import {loadPrices} from '../lib/price-store.mjs'
+import {hasPriceStorage,loadPrices} from '../lib/price-store.mjs'
 import {validateRequest,estimate} from '../lib/corporate-prices.mjs'
 
 export default async function handler(req,res){
@@ -10,6 +10,7 @@ export default async function handler(req,res){
   try{
     request=validateRequest(req.body)
   }catch{return res.status(400).json({error:'invalid-order'})}
+  if(!hasPriceStorage())return res.status(200).json({quote:null,mode:'manual'})
   try{
     const quote=estimate(await loadPrices(),request)
     return res.status(200).json({quote})

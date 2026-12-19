@@ -1,0 +1,66 @@
+.new-year-card {
+  position: fixed;
+  z-index: 998;
+  left: 18px;
+  bottom: 20px;
+  width: min(378px, calc(100% - 36px));
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
+  padding: 16px;
+  border: 1px solid #ffffff30;
+  border-radius: 18px;
+  background: linear-gradient(135deg,#23396d,#101c38);
+  color: #fff;
+  box-shadow: 0 10px 34px #0b173749;
+  text-align: start;
+}
+.new-year-card[hidden], body:has(#quote:focus-within) .new-year-card { display: none; }
+.new-year-card h2 {
+  padding-inline-end: 40px;
+  color: #fff;
+  font: 900 clamp(19px,4.4vw,25px)/1.28 'Noto Sans Georgian',sans-serif;
+  margin: 0 0 6px;
+}
+.new-year-card h2 b { color: var(--yellow,#f5d800); white-space: nowrap; }
+.new-year-card p { color: #eef3ff; font-size: 14px; line-height: 1.48; margin: 0 0 12px; }
+.new-year-card__close {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 12px;
+  color: white;
+  background: transparent;
+  cursor: pointer;
+  font: 27px/1 system-ui,sans-serif;
+}
+.new-year-card__close:hover { background: #ffffff16; }
+.new-year-card__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 15px;
+  border-radius: 10px;
+  background: var(--yellow,#f5d800);
+  color: #131c30;
+  font-size: 15px;
+  font-weight: 900;
+  text-decoration: none;
+}
+.new-year-card :is(a,button):focus-visible { outline: 2px solid white; outline-offset: 3px; }
+@media(max-width:768px) {
+  .new-year-card {
+    left: max(8px,env(safe-area-inset-left));
+    bottom: calc(76px + env(safe-area-inset-bottom));
+    width: min(380px,calc(100% - max(16px, env(safe-area-inset-left) + env(safe-area-inset-right))));
+    max-height: calc(100dvh - 90px - env(safe-area-inset-bottom));
+    padding: 13px;
+  }
+  .new-year-card__link { width: 100%; }
+  body:has(#quote input:focus, #quote select:focus, #quote textarea:focus) .new-year-card { display: none; }
+}

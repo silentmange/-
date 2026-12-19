@@ -6,6 +6,7 @@ let english = params.get('lang')==='en';
 const t = (ka,en)=>english?en:ka;
 const kaTitle = document.title;
 const icons = {
+  zoom:'M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Zm-2 5 6 6M7 10h6m-3-3v6',
   minus:'M5 12h14',
   seat:'M8 8 7 3H4l1 5Zm-3 3 2 8h12a2 2 0 0 0 0-4h-8l-1-4a2.6 2.6 0 0 0-5 0ZM8 22h10',
   boot:'M3 12l2-7c.2-1 1-1.5 2-1.5h10q1.5 0 2 1.5l2 7v7H3Zm0 0h18M3 15h4m10 0h4M5 19v2m14-2v2M10 15h4',
@@ -156,7 +157,7 @@ function translate(){
   document.title=t(kaTitle,'Car mats for dealerships, importers and fleets | MOARGE');
   $('#print').href='output/pdf/moarge-'+t('ka','en')+'.pdf';
   for(const link of all('.home')){
-    link.href=((params.get('source')==='fit'||location.protocol==='file:')?'../mockups/fit.html':'../')+t('','?lang=en');
+    link.href=(location.protocol==='file:'?'../index.html':'/')+t('','?lang=en');
   }
   localise(document);
   syncRows();
@@ -311,27 +312,65 @@ form.onsubmit=async e=>{
   textarea.readOnly=false;
   updateMessage();
 };
-const pictures=[
+const albums={
+ EVA:[
+  ['../materials/eva.jpg','EVA · ფიჭისებრი ზედაპირი','EVA · Honeycomb texture'],
   ['eva.jpg','წითელი EVA','Red EVA'],['light.jpg','ღია ფერის EVA','Light EVA'],['../works/7.jpg','BMW F30'],
   ['../works/25.jpg','BMW X5'],['../works/6.jpg','Lexus CT 200'],['../works/15.jpg','Volkswagen Passat']
-];
+ ],
+ Classic:[
+  ['classic-surface.webp','Classic · შავი ქსოვილი და კანტი','Classic · Textile and edging'],
+  ['classic-finish.webp','Classic · ზედაპირი და ძირი','Classic · Face and backing'],
+  ['classic-layers.webp','Classic · მასალის ფენები','Classic · Layers'],
+  ['classic-fastener.webp','Classic · სამაგრი','Classic · Fastener']
+ ],
+ Rubber:[
+  ['rubber-backing.webp','Rubber · ზედაპირი და ძირი','Rubber · Face and backing'],
+  ['rubber-surface.webp','Rubber · რელიეფი','Rubber · Texture'],
+  ['rubber-edge.webp','Rubber · კიდე','Rubber · Edge']
+ ]
+};
+let pictures=albums.EVA;
 let index=0;
 function showImage(n){
   index=(n+pictures.length)%pictures.length;
   const [src,ka,en=ka]=pictures[index];
-  $('#gallery img').src=src;
-  $('#gallery img').alt=t(ka,en);
+  $('#galleryImage').src=src;
+  $('#galleryImage').alt=t(ka,en);
+  const buttons=all('.gallery-strip button');
+  buttons.forEach((button,i)=>button.setAttribute('aria-pressed',i===index));
+  buttons[index].scrollIntoView({block:'nearest',inline:'nearest'});
   $('.gallery-bar span').textContent=t(ka,en)+' · '+(index+1)+' / '+pictures.length;
 }
-$('#galleryOpen').onclick=()=>{showImage(0);$('#gallery').showModal()};
+function openAlbum(name,n=0){
+  pictures=albums[name];
+  const modal=$('#gallery');
+  modal.setAttribute('aria-label','MOARGE '+name);
+  $('.gallery-strip').replaceChildren(...pictures.map(([src,ka,en=ka],i)=>{
+    const button=document.createElement('button');
+    const image=new Image();
+    image.alt=t(ka,en);
+    image.src=src.replace(/\.webp$/,'-thumb.webp');
+    button.append(image);
+    button.onclick=()=>showImage(i);
+    return button;
+  }));
+  modal.showModal();
+  showImage(n);
+}
+$('#galleryOpen').onclick=()=>openAlbum('EVA',1);
+document.addEventListener('click',event=>{
+  const button=event.target.closest('[data-gallery]');
+  if(button)openAlbum(button.dataset.gallery);
+});
 $('#next').onclick=()=>showImage(index+1);
 $('#prev').onclick=()=>showImage(index-1);
 $('#gallery').onkeydown=e=>{
   if(e.key==='ArrowLeft'||e.key==='ArrowRight')showImage(index+(e.key==='ArrowLeft'?-1:1));
 };
 let start;
-$('#gallery img').ontouchstart=e=>{start=e.touches[0].clientX};
-$('#gallery img').ontouchend=e=>{
+$('#galleryImage').ontouchstart=e=>{start=e.touches[0].clientX};
+$('#galleryImage').ontouchend=e=>{
   const delta=e.changedTouches[0].clientX-start;
   if(Math.abs(delta)>50) showImage(index+(delta<0?1:-1));
 };

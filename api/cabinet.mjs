@@ -1,7 +1,7 @@
 ﻿import {createCipheriv,createDecipheriv,createHash,randomBytes} from 'node:crypto'
 import {overview,ranges} from '../lib/overview.mjs'
-import {loadPrices,savePrices} from '../lib/price-store.mjs'
-import {validatePrices} from '../lib/corporate-prices.mjs'
+import {hasPriceStorage,loadPrices,savePrices} from '../lib/price-store.mjs'
+import {emptyPrices,validatePrices} from '../lib/corporate-prices.mjs'
 const origin='https://www.moarge.ge'
 const callback=origin+'/api/cabinet'
 const {GOOGLE_CLIENT_ID:client_id, GOOGLE_CLIENT_SECRET:client_secret, OWNER_EMAIL, ORDERS_ID, MAIN_ID}=process.env
@@ -51,7 +51,7 @@ export default async function handler(req,res){
   try{
     if(pricing){
       if(!state?.token||state.email?.toLowerCase()!==OWNER_EMAIL.toLowerCase())return fail(401)
-      if(req.method==='GET')return res.status(200).json(await loadPrices())
+      if(req.method==='GET')return res.status(200).json(hasPriceStorage()?await loadPrices():{...emptyPrices(),storageReady:false})
       if(req.headers.origin!==origin)return fail(403)
       if(!/^application\/json(?:;|$)/i.test(req.headers['content-type']||''))return fail(415)
       let prices

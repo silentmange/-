@@ -6,12 +6,9 @@
 <title>ავტოხალიჩები ბიზნესისთვის · EVA და Classic | მოარგე</title>
 <meta name="description" content="ავტოხალიჩები ავტოცენტრების, იმპორტიორებისა და ავტოპარკებისთვის. დღეში 40–50 სრული კომპლექტი, 300-ზე მეტი თარგი და 3-წლიანი გარანტია EVA ხალიჩებზე.">
 <link rel="canonical" href="https://www.moarge.ge/business">
+<base href="../business/">
 <script>
-  if (location.pathname.endsWith('/business')) {
-    const base = document.createElement('base');
-    base.href = location.pathname + '/';
-    document.head.appendChild(base);
-  }
+  if (location.protocol==='file:') document.querySelector('base')?.remove();
   if (new URLSearchParams(location.search).get('lang')==='en') document.documentElement.lang='en';
 </script>
 <link rel="icon" href="media/logo.webp">
@@ -60,13 +57,13 @@
     <article><i data-icon="ship" aria-hidden="true"></i><div><h3><span lang="ka">იმპორტიორებისთვის</span><span lang="en">Importers</span></h3><p><span lang="ka">გამოგვიგზავნეთ გზაში მყოფი მანქანების სია. მოდელებისა და ჩამოსვლის თარიღების მიხედვით დავგეგმავთ მიწოდებას.</span><span lang="en">Send us a list of incoming vehicles. We’ll plan delivery around the models and their arrival dates.</span></p></div></article>
     <article><i data-icon="cars" aria-hidden="true"></i><div><h3><span lang="ka">ავტოპარკებისთვის</span><span lang="en">Fleet operators</span></h3><p><span lang="ka">გააერთიანეთ სხვადასხვა მარკა და მოდელი ერთ შეკვეთაში. კომპლექტები მიიღეთ ერთიანად ან ეტაპობრივად.</span><span lang="en">Combine different makes and models in one order. Receive all sets together or in stages.</span></p></div></article>
   </section>
-  <section id="products" class="pale section"><div class="wrap">
+  <section id="products" class="pale section"><div class="wrap" id="materials">
     <div class="section-title"><div><div class="tag"><span lang="ka">პროდუქტები</span><span lang="en">Products</span></div><h2><span lang="ka">რომელი ხალიჩა უხდება თქვენს მანქანებს?</span><span lang="en">Which finish suits your vehicles?</span></h2></div>
       <a class="inline" href="#specs"><span lang="ka">შეადარეთ მახასიათებლები</span><span lang="en">Compare specifications</span><i data-icon="down" aria-hidden="true"></i></a>
     </div>
     <div class="products">
       <article id="eva">
-        <img class="macro" src="media/eva.webp" width="900" height="600" alt="EVA">
+        <button class="photo-open" data-gallery="EVA" aria-label="EVA · ფოტოების ნახვა / View photos"><img class="macro" src="media/eva.webp" width="900" height="600" alt=""><i data-icon="zoom" aria-hidden="true"></i></button>
         <div class="info">
           <h3>MOARGE <b>EVA</b></h3>
           <p><span lang="ka">ფიჭისებრ უჯრედებში გროვდება წყალი და ჭუჭყი. ხალიჩა მარტივად ირეცხება, ფერსა და კანტს კი ავტომობილის სალონს ან კომპანიის სტილს შეუხამებთ.</span><span lang="en">The honeycomb cells collect water and dirt. The mats rinse clean and you can match the surface and edging to the interior or your company colours.</span></p>
@@ -81,7 +78,7 @@
         </div>
       </article>
       <article id="classic">
-        <img class="macro" src="media/classic.webp" width="900" height="600" alt="Classic">
+        <button class="photo-open" data-gallery="Classic" aria-label="Classic · ფოტოების ნახვა / View photos"><img class="macro" src="media/classic.webp" width="900" height="600" alt=""><i data-icon="zoom" aria-hidden="true"></i></button>
         <div class="info">
           <h3>MOARGE <b>Classic</b></h3>
           <p><span lang="ka">შავი ქსოვილი შავი კანტით სალონს ქარხნულ იერს უნარჩუნებს. Classic-ით სხვადასხვა მოდელის ავტომობილებს ერთიან, სადა სტილში გააწყობთ.</span><span lang="en">Black fabric with matching black edging preserves the original look of the cabin. Choose Classic for a consistent, understated finish across different models.</span></p>
@@ -94,7 +91,7 @@
         </div>
       </article>
     </div>
-    <div id="rubber"><img src="media/rubber.webp" alt="Rubber"><div><h3>MOARGE Rubber</h3>
+    <div id="rubber"><button class="photo-open" data-gallery="Rubber" aria-label="Rubber · ფოტოების ნახვა / View photos"><img src="media/rubber.webp" alt=""><i data-icon="zoom" aria-hidden="true"></i></button><div><h3>MOARGE Rubber</h3>
       <p><span lang="ka">ასევე ხელმისაწვდომია 6 მმ სისქის რელიეფური რეზინის ხალიჩა. მას რულონიდან ავტომობილის კონტურის მიხედვით ვჭრით.</span><span lang="en">Also available in textured 6 mm rubber, cut from a roll to match the contours of each vehicle.</span></p></div>
       <a class="inline" data-product="Rubber" data-order="volume" href="#request"><span lang="ka">შეთავაზება</span><span lang="en">Get a quote</span><i data-icon="arrow" aria-hidden="true"></i></a>
     </div>
@@ -224,9 +221,12 @@
     <fieldset class="choices materials" data-choice="material">
       <legend><span lang="ka">მასალა</span><span lang="en">Material</span></legend>
       <div>
-        <label><input type="radio" value="EVA" required><span><img src="media/eva.webp" alt="">EVA</span></label>
-        <label><input type="radio" value="Classic" required><span><img src="media/classic.webp" alt="">Classic</span></label>
-        <label><input type="radio" value="Rubber" required><span><img src="media/rubber.webp" alt="">Rubber</span></label>
+        <div><label><input type="radio" value="EVA" required><span><img src="../materials/eva.jpg" loading="lazy" alt=""><b>EVA</b></span></label>
+          <button type="button" data-gallery="EVA" aria-label="EVA · გადიდება / Enlarge"><i data-icon="zoom" aria-hidden="true"></i></button></div>
+        <div><label><input type="radio" value="Classic" required><span><img src="classic-surface.webp" loading="lazy" alt=""><b>Classic</b></span></label>
+          <button type="button" data-gallery="Classic" aria-label="Classic · გადიდება / Enlarge"><i data-icon="zoom" aria-hidden="true"></i></button></div>
+        <div><label><input type="radio" value="Rubber" required><span><img src="rubber-backing.webp" loading="lazy" alt=""><b>Rubber</b></span></label>
+          <button type="button" data-gallery="Rubber" aria-label="Rubber · გადიდება / Enlarge"><i data-icon="zoom" aria-hidden="true"></i></button></div>
       </div>
     </fieldset>
     <fieldset class="choices kits" data-choice="kit">
@@ -276,8 +276,10 @@
   <a class="primary" id="send" target="_blank" rel="noopener noreferrer"><span lang="ka">გახსენით WhatsApp</span><span lang="en">Open WhatsApp</span><i data-icon="external" aria-hidden="true"></i></a>
 </div></dialog>
 <dialog id="gallery" aria-label="MOARGE EVA"><div>
-  <button class="close" aria-label="დახურვა / Close"><i data-icon="close" aria-hidden="true"></i></button><img alt="MOARGE EVA">
+  <button class="close" aria-label="დახურვა / Close"><i data-icon="close" aria-hidden="true"></i></button><img id="galleryImage" alt="">
   <div class="gallery-bar"><button aria-label="წინა / Previous" id="prev"><i data-icon="back" aria-hidden="true"></i></button><span aria-live="polite"></span><button aria-label="შემდეგი / Next" id="next"><i data-icon="arrow" aria-hidden="true"></i></button></div>
+  <div class="gallery-strip"></div>
 </div></dialog>
+<script defer src="../moarge-web-analytics.js"></script>
 </body>
 </html>

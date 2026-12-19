@@ -176,9 +176,23 @@ input[type=number]::-webkit-inner-spin-button{appearance:none}
 .choices label:hover>span,.stepper button:hover:enabled{background:#f4f8ff;color:var(--blue);border-color:#a1bdf6}
 .choices input:checked+span,.preferences label:has(input:checked){background:#eef4ff;border-color:#2d65e7;box-shadow:inset 0 0 0 .5px #2d65e7;color:#1045ba}
 .choices input:focus-visible+span,.stepper:focus-within{outline:3px solid #8fadff;outline-offset:2px}
-.materials label>span{font-size:15px;min-height:57px;gap:10px;font-weight:750}
-.materials img{width:34px;height:34px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 1px #0a254119}
-.materials input:checked+span img{outline:2px solid #3579ec;outline-offset:2px}
+.materials>div>div{position:relative;min-width:0}
+.materials label>span{font-size:15px;flex-direction:column;overflow:hidden;padding:0 0 10px;gap:9px;font-weight:750}
+.materials img{width:100%;height:clamp(106px,9.4vw,150px);object-fit:cover}
+.materials [value=Classic]+span img{object-position:50% 75%;filter:brightness(1.24)}
+.materials [value=Rubber]+span img{object-position:45% 54%;filter:brightness(1.16)}
+.materials input:checked+span{box-shadow:0 0 0 1px var(--blue)}
+.materials input:checked+span b:before{content:"✓";display:inline-block;margin-right:5px}
+.materials button,.photo-open i{display:grid;place-items:center;width:34px;height:34px;right:6px;top:6px;position:absolute;border-radius:50%;background:#fffffff5;box-shadow:0 2px 8px #0411232e;color:var(--ink)}
+.materials button:hover,.photo-open:hover i{background:var(--blue);color:white}
+.materials button svg,.photo-open svg{width:17px;height:17px}
+.photo-open{position:relative;display:block;overflow:hidden}
+.products .photo-open{width:100%}
+#rubber .photo-open{flex:none;border-radius:10px}
+.photo-open i{top:12px;right:12px}
+#rubber .photo-open i{top:5px;right:5px;width:28px;height:28px}
+.photo-open:focus-visible{outline-offset:-4px}
+#classic .macro{filter:brightness(1.38)}
 .kits,.eva-options,.qty{margin-top:18px}
 .qty,.stepper,.stepper button{display:flex;align-items:center;justify-content:space-between}
 .stepper{border:1px solid #d3ddef;border-radius:12px;width:164px;padding:3px;gap:2px}
@@ -216,8 +230,10 @@ form .primary{margin-top:9px}
  .materials label>span{font-size:14px;gap:9px}
 }
 @media(max-width:565px){
- .materials label>span,.kits label>span{flex-direction:column;padding:10px 2px}
- .materials img{width:33px;height:33px}
+ .kits label>span{flex-direction:column;padding:10px 2px}
+ .materials img{height:clamp(86px,25vw,130px)}
+ .materials label>span{font-size:13px;gap:8px;padding-bottom:8px}
+ .materials button{width:32px;height:32px;right:4px;top:4px}
  .kits label>span{font-size:clamp(10.5px,3.1vw,13px)}
  .kits,.eva-options,.qty{margin-top:15px}
  [data-choice=logo]>div{grid-template-columns:1fr}
@@ -250,8 +266,13 @@ dialog h3{padding-right:34px}
 #send:not([href]){opacity:.5;pointer-events:none}
 #gallery{width:min(92vw,740px)}
 #gallery>div{padding:0}
-#gallery img{height:67dvh;object-fit:contain;background:#111620}
-.gallery-bar{justify-content:space-between;padding:14px 25px;font-size:14px;font-weight:650}
+#galleryImage{height:63dvh;object-fit:contain;background:#111620}
+.gallery-bar{justify-content:space-between;gap:8px;padding:12px 15px;font-size:14px;font-weight:650;text-align:center}
+.gallery-bar button{flex:none}
+.gallery-strip{display:flex;gap:7px;justify-content:safe center;overflow-x:auto;padding:3px 12px 16px}
+.gallery-strip button{flex:none;border-radius:9px}
+.gallery-strip button[aria-pressed=true]{box-shadow:0 0 0 2px white,0 0 0 4px var(--blue)}
+.gallery-strip img{width:clamp(47px,11vw,68px);height:48px;border-radius:9px}
 @media(max-width:1120px){
  .wrap{width:91%}
  .brand{font-size:24px}
@@ -418,7 +439,7 @@ dialog h3{padding-right:34px}
 }
 @page{size:A4;margin:13mm}
 @media print{
- .slide-buttons,.mark,.clients li[aria-hidden=true]{display:none}
+ .slide-buttons,.mark,.clients li[aria-hidden=true],.photo-open i[data-icon]{display:none}
  .clients li{flex-basis:auto}
  body{font-size:10pt;line-height:1.5}
  .wrap{width:100%}

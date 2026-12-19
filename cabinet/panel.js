@@ -88,6 +88,12 @@ async function load(){
         if(!response.ok)throw Error()
         return response.json()
       })
+      if(result.storageReady===false){
+        put('status','ფასების საცავი ჯერ არ არის დაკავშირებული. საიტზე მოქმედებს ინდივიდუალური შეთავაზება.')
+        editor.querySelector('fieldset').disabled=true
+        editor.querySelector('.save-rates button').disabled=true
+        editor.querySelector('output').textContent='შენახვა შესაძლებელი იქნება საცავის დაკავშირების შემდეგ.'
+      }
       return
     }
     show(result)
