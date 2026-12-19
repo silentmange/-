@@ -777,6 +777,22 @@ nav{background:#0a1528;box-shadow:0 1px 0 #ffffff18}
  #quote-dialog.quote-design-open #eva3d-canvas,#quote-dialog.quote-design-open #quote-preview:not([hidden]){height:clamp(63px,23dvh,130px)}
 }
 
+#quote-dialog .qc-view-switch{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:3px;margin-bottom:3px;border-radius:9px;background:#111f3b}
+#quote-dialog .qc-view-switch button{font-size:12px;line-height:1.15;min-height:32px;padding:4px;color:#e3ebf9;background:transparent;border:1px solid transparent;border-radius:7px}
+#quote-dialog .qc-view-switch button[aria-pressed=true]{color:#121d33;background:#ffe15b}
+#quote-dialog #quote-cabin-picture{margin:0;width:100%;display:block;height:clamp(104px,calc(30dvh - 78px),238px);filter:none;background:radial-gradient(ellipse,#243658,#142138 74%);border-radius:9px}
+#quote-dialog .qc-mat{fill:var(--mat,#292e36);stroke:var(--trim,#bb2034);stroke-width:3;stroke-linejoin:round}
+#quote-dialog .qc-mat-texture{fill:url(#qc-cells);stroke:none}
+#quote-dialog .qc-cabin-note{display:flex;justify-content:space-between;align-items:center;gap:4px 8px;color:#e6efff;font-size:11px;padding:4px 3px 0;line-height:1.4}
+#quote-dialog .qc-cabin-note strong{color:#ffdf5e;font-size:11px;letter-spacing:0}
+#quote-dialog .qc-cabin-note .qc-class{color:#d9e4f5}
+#quote-dialog .studio .qc-cabin-note>strong{display:inline}
+#quote-dialog .quote-design-grid #eva3d-canvas{height:clamp(104px,calc(30dvh - 78px),238px)}
+@media(max-height:590px){
+ #quote-dialog #quote-cabin-picture,#quote-dialog.quote-design-open #eva3d-canvas{height:clamp(56px,calc(23dvh - 10px),125px)}
+ #quote-dialog .qc-cabin-note{display:none}
+}
+
 </style><script src="/site-metrics.js" defer></script></head>
 <body>
 <a class="skip-retail" href="#main"><span class="ge-text">შინაარსზე გადასვლა</span><span class="en-text">Skip to content</span></a>
@@ -1531,7 +1547,7 @@ document.getElementById('price-request').addEventListener('submit',e=>{
 </script>
 <script>
 /* Hardware-accelerated sample geometry. Rotating and recolouring do not rewrite the vertex data. */
-window.makeMoargeEvaScene=({canvas,controls,fallback,fields})=>{
+window.makeMoargeEvaScene=({canvas,controls,fallback,fields,getProfile})=>{
  let gl;
  try{gl=canvas.getContext('webgl',{alpha:true,antialias:true,depth:true,powerPreference:'low-power'});}catch{}
  if(!gl)return null;
@@ -1572,9 +1588,17 @@ window.makeMoargeEvaScene=({canvas,controls,fallback,fields})=>{
      color=(edgeColor*(.56+.49*light)+vec3(.025))*fleck;
    }else if(vKind<2.5){
      color=matColor*(.34+.30*light)+vec3(.018,.024,.034);
-   }else{
+   }else if(vKind<3.5){
      float rib=smoothstep(.38,.64,.5+.5*cos(vPosition.x*182.));
      color=mix(vec3(.11,.14,.20),vec3(.63,.70,.76),rib)*(.55+.49*light);
+   }else if(vKind<4.5){
+     color=vec3(.31,.43,.59)*(.54+.68*light)+vec3(.04,.055,.08);
+   }else if(vKind<5.5){
+     color=vec3(.34,.40,.48)*(.65+.64*light);
+   }else if(vKind<6.5){
+     color=vec3(.065,.09,.14)*(.79+.70*light);
+   }else{
+     color=vec3(.21,.32,.47)*(.55+.66*light);
    }
    gl_FragColor=vec4(color,1.);
  }`;
@@ -1593,7 +1617,7 @@ window.makeMoargeEvaScene=({canvas,controls,fallback,fields})=>{
  const cargo=[[-.97,-.63],[-.70,-.92],[.70,-.92],[.97,-.63],[.89,.56],[.71,.80],[-.71,.80],[-.89,.56]];
  const pad=[[-.87,-.8],[.83,-.8],[.94,-.52],[.94,.63],[.78,.80],[-.82,.80],[-.95,.59],[-.95,-.59]];
  const contour=(c,x,z,sx,sz)=>c.map(([a,b])=>[a*sx+x,b*sz+z]);
- function mesh(kit,wantsPad,logos){
+ function mesh(kit,wantsPad,logos,profile){
     const out=[];
     const emit=(p,normal,kind)=>out.push(...p,...normal,kind);
     function triangle(a,b,c,n,k){emit(a,n,k);emit(b,n,k);emit(c,n,k);}
@@ -1617,7 +1641,7 @@ window.makeMoargeEvaScene=({canvas,controls,fallback,fields})=>{
        const x=q.reduce((sum,p)=>sum+p[0],0)/q.length,z=q.reduce((sum,p)=>sum+p[1],0)/q.length;
        const ring=(s,yy)=>q.map(([a,b])=>[(a-x)*s+x,yy,(b-z)*s+z]);
        const base=ring(.975,y-depth),side=ring(1,y-.026),rim=ring(1,y-.012),inner=ring(.949,y);
-       const bands=[[base,side,2,0],[side,rim,k===3?3:1,0],[rim,inner,k===3?3:1,.70]];
+       const bands=[[base,side,k>=4?k:2,0],[side,rim,k>=3?k:1,0],[rim,inner,k>=3?k:1,.70]];
        for(const [lower,upper,kind,rise] of bands)for(let i=0;i<q.length;i++){
           const j=(i+1)%q.length,dx=q[j][0]-q[i][0],dz=q[j][1]-q[i][1],l=Math.sqrt(cube(dx)+cube(dz));
           const n=[dz/l,rise,-dx/l];
@@ -1626,8 +1650,23 @@ window.makeMoargeEvaScene=({canvas,controls,fallback,fields})=>{
        cap(inner.map(p=>[p[0],p[2]]),y,k);
     }
     const both=kit===2,boot=kit===1;
+    const x=profile.w,rearZ=profile.tail, frontZ=profile.nose;
+    const shell=[[-x,-1.90],[-x*.88,frontZ+.18],[-x*.52,frontZ],[x*.52,frontZ],[x*.88,frontZ+.18],[x,-1.90],[x,1.83],[x*.88,rearZ-.15],[x*.55,rearZ],[-x*.55,rearZ],[-x*.88,rearZ-.15],[-x,1.83]];
+    solid(shell,-.16,4,.14);
+    const chip=(cx,cz,w,h,y,k,d)=>solid(contour(pad,cx,cz,w,h),y,k,d);
+    chip(0,.06,x*.85,2.30,-.105,6,.055);
+    chip(0,frontZ+.36,x*.78,.36,-.012,7,.09);
+    for(const side of [-1,1]){
+      chip(side*(x-.077),0,.102,1.93,-.012,4,.11);
+      chip(side*x,-1.59,.18,.36,-.10,6,.17);
+      chip(side*x,1.43,.18,.39,-.10,6,.17);
+      chip(side*.71,-.39,.46,.26,.22,5,.30);
+      chip(side*.71,-.24,.43,.09,.27,5,.34);
+    }
+    chip(0,.60,1.11,.23,.23,5,.31);
+    chip(0,-.62,.113,.61,.11,7,.18);
     if(!boot){
-       const z=both?-1.31:-.51;
+       const z=-1.31;
        solid(contour(driver,-.72,z,.59,.76),0,0);
        solid(contour(passenger,.72,z,.59,.76),0,0);
        solid(contour(rear,0,z+1.39,1.20,.53),0,0);
@@ -1635,16 +1674,16 @@ window.makeMoargeEvaScene=({canvas,controls,fallback,fields})=>{
        if(logos>=1)solid(contour(pad,-.72,z-.36,.15,.056),.017,3,.018);
        if(logos>=2)solid(contour(pad,.72,z-.36,.15,.056),.017,3,.018);
     }
-    if(boot||both)solid(contour(cargo,0,both?1.19:0,1.30,.76),0,0);
+    if(boot||both)solid(contour(cargo,0,1.28,1.25,.65),0,0);
     return new Float32Array(out);
  }
  const buffers=new Map(),loc={},attrs={};
  for(const k of ['rightAxis','upAxis','depthAxis','scale','matColor','edgeColor'])loc[k]=gl.getUniformLocation(program,k);
  for(const k of ['position','normal','kind'])attrs[k]=gl.getAttribLocation(program,k);
- function getBuffer(kit,pad,logos){
-    const key=kit+':'+pad+':'+logos;
+ function getBuffer(kit,pad,logos,profile){
+    const key=kit+':'+pad+':'+logos+':'+profile.id;
     if(!buffers.has(key)){
-       const data=mesh(kit,pad,logos),buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buffer);
+       const data=mesh(kit,pad,logos,profile),buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buffer);
        gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW);buffers.set(key,[buffer,data.length/7]);
     }
     return buffers.get(key);
@@ -1664,7 +1703,8 @@ window.makeMoargeEvaScene=({canvas,controls,fallback,fields})=>{
     const w=Math.max(1,Math.round(rect.width*dpr)),h=Math.max(1,Math.round(rect.height*dpr));
     if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}
     const aspect=w/h,kit=fields.kit.selectedIndex;
-    const usable=kit===2?Math.min(.51,aspect*.47):Math.min(.61,aspect*.58);
+    const profile=getProfile();
+    const usable=Math.min(.365,aspect*.355);
     const c=Math.cos(yaw),s=Math.sin(yaw),sp=Math.sin(pitch),cp=Math.cos(pitch);
     gl.viewport(0,0,w,h);gl.enable(gl.DEPTH_TEST);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
     gl.useProgram(program);
@@ -1673,7 +1713,7 @@ window.makeMoargeEvaScene=({canvas,controls,fallback,fields})=>{
     gl.uniform3f(loc.depthAxis,-s*cp,sp,c*cp);
     gl.uniform2f(loc.scale,usable/aspect,usable);
     gl.uniform3fv(loc.matColor,color('mat'));gl.uniform3fv(loc.edgeColor,color('trim'));
-    const [buf,count]=getBuffer(kit,kit!==1&&fields.heel.checked,kit===1?0:Number(fields.logo.value));
+    const [buf,count]=getBuffer(kit,kit!==1&&fields.heel.checked,kit===1?0:Number(fields.logo.value),profile);
     gl.bindBuffer(gl.ARRAY_BUFFER,buf);
     for(const [name,size,offset] of [['position',3,0],['normal',3,12],['kind',1,24]]){
       gl.vertexAttribPointer(attrs[name],size,gl.FLOAT,false,28,offset);gl.enableVertexAttribArray(attrs[name]);
@@ -1841,7 +1881,104 @@ window.makeMoargeEvaScene=({canvas,controls,fallback,fields})=>{
  const designGrid=document.createElement('div');designGrid.className='quote-design-grid';
  const artTools=document.createElement('div');artTools.className='eva3d-tools';
  artTools.innerHTML='<canvas id="eva3d-canvas" tabindex="0" role="img" hidden></canvas><div class="eva3d-control" hidden><p>'+pair('გადაატარე თითი დასატრიალებლად','Drag to rotate')+'</p><button type="button" id="eva3d-reset">'+pair('საწყისი ხედი','Reset view')+'</button></div>';
- art.before(artTools);
+ const viewSwitch=document.createElement('div');viewSwitch.className='qc-view-switch';viewSwitch.setAttribute('role','group');
+ viewSwitch.innerHTML='<button type="button" data-view="top">'+pair('სალონი ზემოდან','Top view')+'</button><button type="button" data-view="three">'+pair('3D სალონი','3D cabin')+'</button>';
+ const cabinTop=document.createElement('div');cabinTop.className='qc-cabin-top';
+ cabinTop.innerHTML=`<svg id="quote-cabin-picture" viewBox="0 0 690 300" role="img" aria-labelledby="quote-cabin-picture-label">
+ <title id="quote-cabin-picture-label">სალონის საჩვენებელი ზედხედი</title>
+ <defs>
+  <linearGradient id="qc-body" x2=".35" y2="1"><stop stop-color="#c7d8e8"/><stop offset=".38" stop-color="#889eb6"/><stop offset="1" stop-color="#475b76"/></linearGradient>
+  <linearGradient id="qc-glass" x2="1" y2=".4"><stop stop-color="#314f73"/><stop offset=".6" stop-color="#172544"/><stop offset="1" stop-color="#496589"/></linearGradient>
+  <linearGradient id="qc-seat" x2="1" y2="1"><stop stop-color="#8498af"/><stop offset=".43" stop-color="#657b96"/><stop offset="1" stop-color="#3b4c64"/></linearGradient>
+  <linearGradient id="qc-metal" x2="0" y2="1"><stop stop-color="#e6f0f8"/><stop offset="1" stop-color="#72889d"/></linearGradient>
+  <pattern id="qc-cells" width="8" height="13.86" patternUnits="userSpaceOnUse"><path d="M0-2.31 4-4.62 8-2.31 8 2.31 4 4.62 0 2.31Zm4 6.93 4-2.31 4 2.31 0 4.62-4 2.31-4-2.31Zm-8 0 4-2.31 4 2.31 0 4.62-4 2.31-4-2.31Z" fill="#000" fill-opacity=".15" stroke="#fff" stroke-opacity=".28" stroke-width=".63"/></pattern>
+  <path id="qc-driver" d="M173 101Q177 93 187 93H242L264 101 267 126 257 141H187L170 132Z"/>
+  <path id="qc-passenger" d="M170 178 185 161H258L267 177 264 201 248 208H184L173 199Z"/>
+  <path id="qc-backmat" d="M350 104Q351 96 360 96H426Q436 96 436 107V197Q436 206 427 206H359Q350 206 350 196V171L370 164Q385 151 370 139L350 132Z"/>
+  <path id="qc-trunkmat" d="M536 106Q542 97 551 97H586Q606 98 615 113L625 134V169L614 187Q605 203 585 204H551Q540 204 534 192Z"/>
+ </defs>
+ <ellipse cx="352" cy="154" rx="317" ry="109" fill="#071125" opacity=".57"/>
+ <g fill="#0a1120" stroke="#293a50" stroke-width="2">
+  <rect x="93" y="40" width="84" height="40" rx="15"/><rect x="93" y="220" width="84" height="40" rx="15"/>
+  <rect x="505" y="40" width="85" height="40" rx="15"/><rect x="505" y="220" width="85" height="40" rx="15"/>
+ </g>
+ <path d="M180 68 205 46Q219 42 228 50L216 74M180 232 205 254Q219 258 228 250L216 226" fill="url(#qc-body)" stroke="#b6c6d6" stroke-width="1.8"/>
+ <path id="qc-outer" d="" fill="url(#qc-body)" stroke="#d3e1f1" stroke-width="2.1"/>
+ <path id="qc-floor" d="" fill="#121c2b" stroke="#b1c6db" stroke-width="2"/>
+ <path d="M103 89 156 83 171 100 160 200 103 211 132 185 132 115Z" fill="url(#qc-glass)" stroke="#aec6e1" stroke-opacity=".6"/>
+ <path d="M62 116Q72 99 91 87L113 90 92 105Z M62 185 92 195 113 210 91 214Q72 204 62 185Z" fill="#edfbff" opacity=".85"/>
+ <path d="M621 86 643 96 653 112 634 109Z M621 214 643 204 653 188 634 191Z" fill="#f47173" opacity=".88"/>
+ <rect x="267" y="140" width="118" height="21" rx="8" fill="#344861" stroke="#60728d"/>
+ <rect x="283" y="144" width="36" height="13" rx="4" fill="#a2b2c4" opacity=".55"/>
+ <path d="M527 91V210" stroke="#63758b" stroke-width="3" stroke-dasharray="3 6" opacity=".7"/>
+ <circle cx="158" cy="114" r="12" fill="#1d2d45" stroke="#7b91a9" stroke-width="2.5"/><path d="M150 115H166 M158 116V122" stroke="#b1c3d7" stroke-width="2"/>
+ <g id="qc-front">
+  <g class="qc-mat"><use href="#qc-driver"/><use href="#qc-passenger"/><use href="#qc-backmat"/></g>
+  <g class="qc-mat-texture"><use href="#qc-driver"/><use href="#qc-passenger"/><use href="#qc-backmat"/></g>
+  <g id="qc-heel" fill="url(#qc-metal)" stroke="#bbd0e7" stroke-width="1"><rect x="176" y="109" width="29" height="17" rx="3"/><path d="M181 112v11m5-11v11m5-11v11m5-11v11" stroke="#4f6681" stroke-width="1.45"/></g>
+  <rect id="qc-logo-left" x="225" y="110" width="26" height="8" rx="2" fill="url(#qc-metal)" stroke="#dfeaf3" stroke-width="1.1"/>
+  <rect id="qc-logo-right" x="225" y="178" width="26" height="8" rx="2" fill="url(#qc-metal)" stroke="#dfeaf3" stroke-width="1.1"/>
+ </g>
+ <g id="qc-trunk"><use class="qc-mat" href="#qc-trunkmat"/><use class="qc-mat-texture" href="#qc-trunkmat"/></g>
+ <g fill="url(#qc-seat)" stroke="#9bafc3" stroke-width="1">
+  <rect x="276" y="92" width="66" height="44" rx="12"/><rect x="276" y="165" width="66" height="44" rx="12"/>
+  <rect x="326" y="97" width="19" height="33" rx="7"/><rect x="326" y="171" width="19" height="33" rx="7"/>
+  <rect x="443" y="92" width="72" height="117" rx="16"/><rect x="492" y="99" width="26" height="103" rx="8"/>
+ </g>
+ <g fill="none" stroke="#b6c7d7" stroke-opacity=".57" stroke-width="1.65">
+  <path d="M284 104h38m-38 20h38m-38 53h38m-38 20h38M443 131h50m-50 40h50"/>
+  <path d="M215 80H502m-287 141H502" stroke-width="1.4" opacity=".65"/>
+ </g>
+</svg>
+`+'<div class="qc-cabin-note"><strong class="qc-model"></strong><span class="qc-class"></span></div>';
+ const scene3d=document.createElement('div');scene3d.className='qc-scene-three';
+ art.before(viewSwitch,cabinTop,scene3d);scene3d.append(artTools,art);
+ let cabinView='top';
+ const profileData={
+   prius:{id:'prius',type:'hatch',w:1.58,nose:-2.48,tail:2.46,front:49,rear:649,hip:618,edge:53,glass:618},
+   aqua:{id:'aqua',type:'hatch',w:1.49,nose:-2.32,tail:2.26,front:64,rear:629,hip:608,edge:57,glass:603},
+   fit:{id:'fit',type:'hatch',w:1.57,nose:-2.27,tail:2.34,front:70,rear:643,hip:632,edge:48,glass:610},
+   hatch:{id:'hatch',type:'hatch',w:1.54,nose:-2.36,tail:2.34,front:60,rear:641,hip:619,edge:54,glass:607},
+   sedan:{id:'sedan',type:'sedan',w:1.60,nose:-2.52,tail:2.64,front:44,rear:669,hip:638,edge:57,glass:605},
+   suv:{id:'suv',type:'suv',w:1.73,nose:-2.56,tail:2.53,front:47,rear:661,hip:651,edge:40,glass:633},
+   sample:{id:'sample',type:'sample',w:1.61,nose:-2.48,tail:2.48,front:54,rear:650,hip:625,edge:52,glass:615}
+ };
+ function getCabinProfile(){
+    const make=(form.dataset.quoteMake||'').trim().toLowerCase(), model=fields.car.value.trim().toLowerCase();
+    if(make==='toyota'&&/^(prius(?: prime| plug-in)?)$/.test(model))return profileData.prius;
+    if(make==='toyota'&&/^(aqua|prius c)$/.test(model))return profileData.aqua;
+    if(make==='honda'&&/^(fit|jazz)$/.test(model))return profileData.fit;
+    if(/^(yaris|vitz|passo|aygo(?: x)?|swift|march|micra|leaf|i10|i20|polo|golf|fiesta|mini cooper|picanto|seagull|dolphin|clio|fabia|demio|note)$/.test(model))return profileData.hatch;
+    if(/^(camry|avalon|corolla axio|mark x|sonata|elantra|accord|altima|sentra|mazda6|model 3|model s|3 series|5 series|c-class|e-class|seal|emgrand|k5)$/.test(model))return profileData.sedan;
+    if(/^(rav4.*|cr-v|forester|outback|x[1-7]|q[2-8]|tiguan.*|touareg|cayenne.*|duster|santa fe|tucson|sportage|sorento|model [xy]|patrol|land cruiser.*|range rover.*|highlander|fortuner|cx-[3-9].*|gle.*|glc.*|gls|monjaro|coolray|song plus|sealion 7)$/.test(model))return profileData.suv;
+    return profileData.sample;
+ }
+ function syncCabin(){
+    const p=getCabinProfile(), en=document.documentElement.lang==='en';
+    const w=p.edge, f=p.front, r=p.rear, h=p.hip, g=p.glass;
+    cabinTop.dataset.profile=p.id;
+    cabinTop.querySelector('#qc-outer').setAttribute('d','M '+(f+66)+' '+w+' Q '+(f+26)+' '+(w+2)+' '+(f+11)+' '+(w+37)+' Q '+f+' 110 '+f+' 150 Q '+f+' 190 '+(f+11)+' '+(263-w)+' Q '+(f+26)+' '+(298-w)+' '+(f+66)+' '+(300-w)+' H '+(h-28)+' Q '+r+' '+(300-w)+' '+r+' 175 V125 Q '+r+' '+w+' '+(h-28)+' '+w+' Z');
+    cabinTop.querySelector('#qc-floor').setAttribute('d','M 181 '+(w+26)+' H '+(g-43)+' Q '+g+' '+(w+26)+' '+g+' 137 V163 Q '+g+' '+(274-w)+' '+(g-43)+' '+(274-w)+' H181 Q150 '+(274-w)+' 152 188 L152 112 Q150 '+(w+26)+' 181 '+(w+26)+' Z');
+    const boot=fields.kit.selectedIndex===1, both=fields.kit.selectedIndex===2, logos=Number(fields.logo.value);
+    for(const [selector,visible] of [['#qc-front',!boot],['#qc-trunk',boot||both],['#qc-heel',!boot&&fields.heel.checked],['#qc-logo-left',!boot&&logos>=1],['#qc-logo-right',!boot&&logos>=2]]){
+       cabinTop.querySelector(selector).toggleAttribute('hidden',!visible);
+    }
+    cabinTop.querySelector('#quote-cabin-picture-label').textContent=en?'Illustrative top view of the cabin':'სალონის საჩვენებელი ზედხედი';
+    cabinTop.querySelector('.qc-model').textContent=[form.dataset.quoteMake,fields.car.value.trim()].filter(Boolean).join(' ');
+    const labels=en?{hatch:'Hatchback example',sedan:'Sedan example',suv:'SUV example',sample:'Cabin example'}:{hatch:'ჰეჩბეკის ნიმუში',sedan:'სედანის ნიმუში',suv:'SUV-ის ნიმუში',sample:'სალონის ნიმუში'};
+    cabinTop.querySelector('.qc-class').textContent=labels[p.type];
+    viewSwitch.setAttribute('aria-label',en?'Cabin view':'სალონის ხედის არჩევა');
+    viewSwitch.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===cabinView)));
+    cabinTop.hidden=cabinView!=='top';scene3d.hidden=cabinView!=='three';
+    if(step===4&&dialog.open&&cabinView==='three'){
+       if(!eva3d)eva3d=window.makeMoargeEvaScene?.({canvas:artTools.querySelector('canvas'),controls:artTools.querySelector('.eva3d-control'),fallback:art,fields,getProfile:getCabinProfile});
+       eva3d?.refresh();
+    }
+ }
+ viewSwitch.addEventListener('click',e=>{
+    const button=e.target.closest('button[data-view]');if(!button)return;
+    cabinView=button.dataset.view;syncCabin();
+ });
  panels[4].append(designGrid);designGrid.append(studio,design);design.before(chosen);design.open=true;
  const summary=design.querySelector('summary');summary.hidden=true;
  const styleControls=document.createElement('div');styleControls.className='quote-style-controls';
@@ -1891,8 +2028,7 @@ window.makeMoargeEvaScene=({canvas,controls,fallback,fields})=>{
    }
    if(step===4&&dialog.open){
       refreshDesign();
-      if(!eva3d) eva3d=window.makeMoargeEvaScene?.({canvas:artTools.querySelector('canvas'), controls:artTools.querySelector('.eva3d-control'), fallback:art, fields});
-      eva3d?.refresh();
+      syncCabin();
    }
    if(focus){
       body.scrollTop=0;
