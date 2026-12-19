@@ -1,0 +1,63 @@
+.cabinet-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0}
+.cabinet-tabs[hidden],#price-editor[hidden]{display:none}
+.cabinet-tabs a{padding:10px 15px;border-radius:12px;text-decoration:none;color:#374c65;font-weight:600}
+.cabinet-tabs a[aria-current=page]{background:#142f61;color:white}
+#price-editor{margin:20px 0 60px;font:14px/1.6 "Segoe UI",Arial,sans-serif;color:#142640;background:white}
+#price-editor fieldset{border:0;padding:0;margin:0;min-width:0}
+#price-editor h2,#price-editor h3,#price-editor h4{margin:0;font-weight:700}
+#price-editor h2{font-size:21px}
+#price-editor h3{font-size:22px}
+#price-editor h4{margin:19px 0 8px;font-size:14px}
+#price-editor p{line-height:1.7;color:#506077;margin:12px 0;font-size:14px}
+#price-editor label{display:block;font-weight:550;font-size:13px}
+#price-editor input,#price-editor select,#price-editor button{font:inherit;max-width:100%;border:1px solid #d1ddeb;border-radius:9px;padding:10px;background:white;min-width:0;color:inherit}
+#price-editor input[type=number]{width:100%;display:block;margin-top:7px;font:500 16px/1.4 "Segoe UI",Arial,sans-serif}
+#price-editor input[readonly]{background:#eef2f8;color:#5b697c}
+#price-editor section{padding:20px;border:1px solid #dae4f2;border-radius:16px;margin-top:20px}
+.rate-heading,.save-rates,#price-editor .visibility{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.rate-heading,.save-rates{justify-content:space-between}
+#price-editor .visibility{cursor:pointer;min-height:38px}
+#price-editor .master{background:#eaf1ff;color:#174baa;border-radius:50px;padding:8px 16px}
+#price-editor input[type=checkbox]{appearance:none;width:42px;height:24px;cursor:pointer;margin:0;border:none;padding:3px;border-radius:30px;background:#8b9bb4;flex:none}
+#price-editor input[type=checkbox]:before{content:"";display:block;background:white;width:18px;height:18px;border-radius:50%;box-shadow:0 1px 4px #12285138}
+#price-editor input[type=checkbox]:checked{background:#1959d9}
+#price-editor input[type=checkbox]:checked:before{transform:translateX(18px)}
+#price-editor input[type=number]{appearance:textfield}
+#price-editor input[type=number]::-webkit-inner-spin-button{appearance:none}
+#price-editor .tax legend{font-size:14px;font-weight:650;padding:0;margin-bottom:8px}
+#price-editor .tax>div{display:flex;gap:7px;flex-wrap:wrap}
+#price-editor .tax label{display:flex;position:relative;align-items:center;cursor:pointer}
+#price-editor .tax input{position:absolute;opacity:0;margin:0;padding:0;width:1px;height:1px}
+#price-editor .tax span{display:flex;align-items:center;min-height:44px;padding:8px 14px;gap:9px;border-radius:11px;border:1px solid #d3ddef;color:#43546f}
+#price-editor .tax span:before{content:"";width:15px;height:15px;border:1px solid #95a8c5;border-radius:50%;background:white;flex:none}
+#price-editor .tax input:checked+span{background:#edf4ff;border-color:#2761da;color:#1149b1}
+#price-editor .tax input:checked+span:before{background:#1856e4;border-color:#1856e4;box-shadow:inset 0 0 0 3px white}
+#price-editor .tax input:focus-visible+span,#price-editor input:focus-visible{outline:3px solid #91affb;outline-offset:2px}
+#period{appearance:none;cursor:pointer;padding-right:34px;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='m4 7 5 5 5-5' stroke='%231854c1' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") right 10px center/18px no-repeat}
+#period,#month{min-height:44px;color:#17335b;background-color:#fff;border-radius:11px}
+.rate-row,.supplements{display:grid;grid-template-columns:1fr 1fr 1fr 1.25fr 36px;align-items:end;gap:12px;margin-top:16px}
+.supplements{grid-template-columns:repeat(3,minmax(0,1fr))}
+#price-editor button{cursor:pointer;font-weight:600}
+#price-editor button:disabled{cursor:default;opacity:.55}
+#price-editor .new-rate{color:#1756c9;background:none;border:none;padding:13px 0}
+#price-editor .drop-rate{color:#af3544;font-size:20px;line-height:1;padding:10px 4px}
+.sample-rate{padding:16px 0;margin:0;border-top:1px solid #e6ebf4;background:#f8fafe}
+.sample-rate>span{align-self:center;padding:0 8px;font-weight:620}
+.save-rates{position:sticky;bottom:0;padding:15px;background:#fff;box-shadow:0 -8px 20px #2038600b;border-top:1px solid #dfe7f2;z-index:1}
+#price-editor .save-rates button{background:#1754cc;color:white;border:none;padding:13px 18px}
+#price-editor output{font-size:13px;color:#3f526e}
+@media(max-width:740px){
+ #price-editor section{padding:13px}
+ .rate-row,.supplements{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .rate-row+.rate-row{border-top:1px dashed #ccd7e8;padding-top:16px}
+ .save-rates{padding:10px 0}
+ .save-rates button{width:100%}
+ #price-editor .drop-rate{grid-column:2;justify-self:end;width:40px}
+ .cabinet-tabs a{font-size:13px;padding:9px}
+}
+@media(max-width:460px){
+ .supplements{grid-template-columns:1fr}
+ #price-editor label{font-size:12px}
+ #price-editor .tax>div{display:grid}
+ #price-editor .tax span{width:100%}
+}

@@ -15,10 +15,13 @@ small,p{color:#5d6c80}article:first-child small{color:#d2e3ff}.lower{display:gri
 #days{max-height:340px;overflow:auto}#status{margin:16px 0}#notice{color:#855312}
 @media(max-width:800px){.grid{grid-template-columns:1fr 1fr;gap:9px}.lower{grid-template-columns:1fr}article,section{padding:14px}h1{font-size:21px;margin:0}.line{font-size:13px}article{font-size:13px}strong{overflow-wrap:anywhere}}
 </style>
+<link rel="stylesheet" href="/cabinet/prices.css">
 <header><div><span><b>MOARGE</b>　 /　 კაბინეტი</span><button id="exit" hidden>გასვლა</button></div></header>
 <main>
 <section id="login" hidden><h1>პირადი კაბინეტი</h1><p>შეკვეთები და ფინანსები</p><a href="/api/cabinet?action=login">Google-ით შესვლა</a></section>
 <p role="status" id="status">იტვირთება…</p>
+<nav class="cabinet-tabs" hidden><a id="overview-tab" href="#overview">მიმოხილვა</a><a id="prices-tab" href="#prices">კორპორატიული ფასები</a></nav>
+<section id="price-editor" hidden></section>
 <div id="view" hidden>
 <div class="row"><h1>მიმოხილვა</h1><div><input aria-label="თვე" id="month" type="month" min="2026-01" max="2026-12"> <select aria-label="პერიოდი" id="period"><option value="">მთელი თვე</option></select> <button id="refresh">განახლება</button></div></div>
 <div class="grid">
@@ -33,4 +36,5 @@ small,p{color:#5d6c80}article:first-child small{color:#d2e3ff}.lower{display:gri
 <p id="notice"></p>
 <details><summary>როგორ ითვლება მონაცემები?</summary><p>GB და G2 ფურცლებზე თითო ტიპიანი ჩანაწერი დადებითი თანხით ერთ შეკვეთად ითვლება. შეკვეთების ღირებულება შემოსვლას არ ემატება. ფულადი ნაკადი ითვლება Moarge Main-ის Sum სვეტით. ცარიელი ჯამის შემთხვევაში იკრიბება Cash, Card, სალარო და G2. ვალი ცალკეა. ნაშთი ყოველთვის მიმდინარეა.</p></details>
 </div></main>
+<script src="/cabinet/prices.js"></script>
 <script src="/cabinet/panel.js"></script></html>

@@ -1,5 +1,7 @@
 ﻿import {createCipheriv,createDecipheriv,createHash,randomBytes} from 'node:crypto'
 import {overview,ranges} from '../lib/overview.mjs'
+import {loadPrices,savePrices} from '../lib/price-store.mjs'
+import {validatePrices} from '../lib/corporate-prices.mjs'
 const origin='https://www.moarge.ge'
 const callback=origin+'/api/cabinet'
 const {GOOGLE_CLIENT_ID:client_id, GOOGLE_CLIENT_SECRET:client_secret, OWNER_EMAIL, ORDERS_ID, MAIN_ID}=process.env
@@ -42,10 +44,21 @@ export default async function handler(req,res){
   if(req.method==='POST'&&params.get('action')==='logout'&&req.headers.origin===origin){
     cookie('',0);return res.status(204).end()
   }
-  if(req.method!=='GET')return fail(405)
+  const pricing=params.get('action')==='prices'
+  if(req.method!=='GET'&&!(pricing&&req.method==='POST'))return fail(405)
   if(![client_id,client_secret,OWNER_EMAIL,ORDERS_ID,MAIN_ID].every(Boolean))return fail(503)
   const state=unseal(req.headers.cookie?.match(/(?:^|; )__Host-moarge=([^;]+)/)?.[1])
   try{
+    if(pricing){
+      if(!state?.token||state.email?.toLowerCase()!==OWNER_EMAIL.toLowerCase())return fail(401)
+      if(req.method==='GET')return res.status(200).json(await loadPrices())
+      if(req.headers.origin!==origin)return fail(403)
+      if(!/^application\/json(?:;|$)/i.test(req.headers['content-type']||''))return fail(415)
+      let prices
+      try{prices=validatePrices(req.body)}catch{return fail(400)}
+      await savePrices(prices)
+      return res.status(200).json(prices)
+    }
     if(params.get('action')==='login'){
       const nonce=bytes(),verifier=bytes()
       cookie(seal({nonce,verifier,until:Date.now()+600000}),600)

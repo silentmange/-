@@ -46,23 +46,58 @@ function show(result){
   render()
 }
 let current
+const tabs=document.querySelector('.cabinet-tabs')
+const editor=el('price-editor')
+function showTabs(pricing){
+  tabs.hidden=false
+  el('login').hidden=true
+  el('exit').hidden=false
+  el('prices-tab').setAttribute('aria-current',pricing?'page':'false')
+  el('overview-tab').setAttribute('aria-current',!pricing?'page':'false')
+}
+function signIn(){
+  tabs.hidden=editor.hidden=el('exit').hidden=true
+  editor.replaceChildren()
+  el('login').hidden=false
+  put('status','')
+}
 async function load(){
   current?.abort()
   current=new AbortController()
   const previous=el('period').value
   el('view').hidden=true
+  editor.hidden=true
+  editor.replaceChildren()
   put('status','იტვირთება…')
+  const pricing=location.hash==='#prices'
   try{
-    const r=await fetch('/api/cabinet?month='+encodeURIComponent(el('month').value),{cache:'no-store',signal:current.signal})
-    if(r.status===401){el('login').hidden=false;put('status','');return}
+    const path=pricing?'/api/cabinet?action=prices':'/api/cabinet?month='+encodeURIComponent(el('month').value)
+    const signal=current.signal
+    const r=await fetch(path,{cache:'no-store',signal})
+    if(r.status===401){signIn();return}
     if(!r.ok)throw Error()
-    show(await r.json())
+    const result=await r.json()
+    if(signal.aborted)return
+    showTabs(pricing)
+    if(pricing){
+      put('status','')
+      editor.hidden=false
+      priceEditor(editor,result,async prices=>{
+        const response=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(prices),signal})
+        if(response.status===401){signIn();throw Error()}
+        if(!response.ok)throw Error()
+        return response.json()
+      })
+      return
+    }
+    show(result)
     if(previous.startsWith(data.period)){el('period').value=previous;render()}
     el('exit').hidden=false
     put('status','განახლდა '+new Date().toLocaleTimeString('ka-GE'))
-  }catch(e){if(e.name!=='AbortError')put('status','მონაცემები ვერ ჩაიტვირთა. გადაამოწმე კავშირი და ავტორიზაცია.')}
+  }catch(e){if(e.name!=='AbortError')put('status',pricing?'ფასები ვერ ჩაიტვირთა. გადაამოწმეთ ფასების საცავთან კავშირი.':'მონაცემები ვერ ჩაიტვირთა. გადაამოწმე კავშირი და ავტორიზაცია.')}
 }
-el('exit').onclick=async()=>{current?.abort();el('view').remove();await fetch('/api/cabinet?action=logout',{method:'POST'});location.replace('/cabinet/')}
+el('exit').onclick=async()=>{current?.abort();el('view').remove();editor.remove();await fetch('/api/cabinet?action=logout',{method:'POST'});location.replace('/cabinet/')}
+window.addEventListener('hashchange',load)
 el('month').onchange=el('refresh').onclick=load
 el('period').onchange=render
 window.onpageshow=e=>{if(e.persisted)location.reload()}
