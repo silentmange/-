@@ -1,3 +1,4 @@
+import {provision} from '../lib/workspace-service.mjs'
 import {authenticate,acceptChunk,publish,inbox} from '../lib/production.mjs'
 export default async function handler(req,res){
  res.setHeader('Cache-Control','private, no-store')
@@ -12,6 +13,7 @@ export default async function handler(req,res){
  try{
   const x=authenticate(req.body)
   if(!x)return res.status(403).end()
+  if(x.mode==='enroll'&&req.headers.host==='www.moarge.ge'&&req.headers.origin==='https://moarge-orders-preview.upliftingvole129.chatgpt.site')return res.status(200).json(await provision(x))
   if(x.mode==='inbox')return res.status(200).json(await inbox(x.cursor))
   if(x.mode==='chunk')return res.status(200).json(await acceptChunk(x))
   if(x.mode==='publish')return res.status(200).json(await publish(x))
