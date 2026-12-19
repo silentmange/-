@@ -1,0 +1,20 @@
+{
+  "id": "/admin",
+  "name": "Moarge Admin",
+  "short_name": "Moarge Admin",
+  "description": "MOARGE-ის მართვის პანელი",
+  "start_url": "/admin",
+  "scope": "/admin",
+  "display": "standalone",
+  "background_color": "#f5f8fe",
+  "theme_color": "#101c33",
+  "lang": "ka",
+  "icons": [
+    {
+      "src": "/admin/moarge-admin-180.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

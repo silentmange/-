@@ -15,8 +15,8 @@ const pages=['home','orders','cashflow','templates','site-statistics','preview',
 const destination=path=>'/admin'+(path==='home'?'':'/'+path)
 function notice(res,status,message){
  res.setHeader('Content-Type','text/html; charset=utf-8')
- res.setHeader('Content-Security-Policy',"default-src 'none'; style-src 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'")
- res.status(status).end('<!doctype html><html lang="ka"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>მოარგე · მართვის პანელი</title><style>body{font:16px/1.7 system-ui;color:#152445;background:#eff4ff;display:grid;place-items:center;min-height:90vh}main{max-width:390px;padding:32px;background:#fff;border-radius:22px}h1{font-size:22px}a{background:#1954ed;color:white;display:inline-block;text-decoration:none;padding:12px 22px;border-radius:13px}</style><main><b>MOARGE</b><h1>მართვის პანელი</h1><p>'+message+'</p><a href="/admin">'+(status===403?'პანელზე დაბრუნება':'შესვლა')+'</a></main></html>')
+ res.setHeader('Content-Security-Policy',"default-src 'none'; style-src 'unsafe-inline'; manifest-src 'self'; img-src 'self'; frame-ancestors 'none'; base-uri 'none'")
+ res.status(status).end('<!doctype html><html lang="ka"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Moarge Admin</title><meta name="apple-mobile-web-app-title" content="Moarge Admin"><link rel="apple-touch-icon" sizes="180x180" href="/admin/moarge-admin-180.png"><link rel="manifest" href="/admin/app.webmanifest"><style>body{font:16px/1.7 system-ui;color:#152445;background:#eff4ff;display:grid;place-items:center;min-height:90vh}main{max-width:390px;padding:32px;background:#fff;border-radius:22px}h1{font-size:22px}a{background:#1954ed;color:white;display:inline-block;text-decoration:none;padding:12px 22px;border-radius:13px}</style><main><b>MOARGE</b><h1>მართვის პანელი</h1><p>'+message+'</p><a href="/admin">'+(status===403?'პანელზე დაბრუნება':'შესვლა')+'</a></main></html>')
 }
 function start(res,host,path,query){
  const verifier=nonce(),challenge=digest(verifier),until=Date.now()+600000
@@ -49,7 +49,7 @@ async function respond(res,upstream,path){
  if(isHtml&&!pages.includes(path))return fail(res,502,'unavailable')
  for(const key of ['content-type','content-disposition','content-security-policy','cross-origin-resource-policy']){
   const value=upstream.headers.get(key)
-  if(value)res.setHeader(key,value)
+  if(value)res.setHeader(key,key==='content-security-policy'&&isHtml&&pages.includes(path)?value+"; manifest-src 'self'":value)
  }
  if(path==='studio/lens'&&upstream.ok){
   const selected=/^(editor|branch|viewer|off)$/.exec(upstream.headers.get('x-moarge-lens')||'')?.[1]

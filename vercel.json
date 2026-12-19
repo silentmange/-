@@ -6,6 +6,14 @@
   },
   "routes": [
     {
+      "src": "/admin/(moarge-admin-180[.]png|app[.]webmanifest)",
+      "dest": "/admin-app/$1",
+      "headers": {
+        "Cache-Control": "public, max-age=3600",
+        "X-Robots-Tag": "noindex, nofollow"
+      }
+    },
+    {
       "src": "/admin/?",
       "dest": "/api/workspace?__work=home"
     },

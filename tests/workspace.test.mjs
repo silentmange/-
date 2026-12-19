@@ -36,3 +36,21 @@ test('workspace route mapping preserves public URLs, JSON and signed CMS destina
  assert.ok(!html.includes('/admin/admin/'))
  assert.ok(!readFileSync('vercel.json','utf8').includes('orders.moarge.ge'))
 })
+test('Home Screen resources do not require account cookies or match private API routes',()=>{
+ const path='/admin/moarge-admin-180.png'
+ const markup=rewriteHTML('<html><head><link rel="apple-touch-icon" href="/moarge-home.png"></head></html>')
+ assert.ok(markup.includes('href="'+path+'"'))
+ assert.ok(markup.includes('href="/admin/app.webmanifest"'))
+ const routes=JSON.parse(readFileSync('vercel.json')).routes
+ const asset=routes.find(r=>new RegExp('^'+r.src+'$').test(path))
+ assert.equal(asset.dest,'/admin-app/$1')
+ assert.equal(new RegExp('^'+asset.src+'$').test('/admin/orders'),false)
+ assert.equal(new RegExp('^'+asset.src+'$').test('/admin/app.webmanifest'),true)
+ const manifest=JSON.parse(readFileSync('admin-app/app.webmanifest'))
+ assert.equal(manifest.name,'Moarge Admin')
+ assert.equal(manifest.short_name,manifest.name)
+ assert.equal(manifest.icons[0].src,path)
+ assert.equal(manifest.start_url,'/admin')
+ const png=readFileSync('admin-app/moarge-admin-180.png')
+ assert.deepEqual([png.readUInt32BE(16),png.readUInt32BE(20)],[180,180])
+})
