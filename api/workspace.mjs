@@ -1,7 +1,7 @@
 import {mailbox} from '../lib/mail-preview.mjs'
 import {teamPage} from '../lib/team-page.mjs'
 import {screen} from '../lib/login-view.mjs'
-import {emailLogin,finishInvitation} from '../lib/admin-mail.mjs'
+import {emailLogin,finishInvitation,passwordLogin} from '../lib/admin-mail.mjs'
 import {randomBytes} from 'node:crypto'
 import {Readable} from 'node:stream'
 import {pipeline} from 'node:stream/promises'
@@ -86,6 +86,9 @@ export default async function handler(req,res){
  if(search.length>1700)return fail(res,400,'invalid')
  const page=get&&pages.includes(path)
  try{
+  if(get&&path==='register')return screen(res,'request')
+  if(get&&path==='set-password')return screen(res,valid(jar[sessionCookie])?'setup':'request')
+  if(req.method==='POST'&&['password','set-password'].includes(path))return await passwordLogin(req,res,host,path)
   if(get&&path==='login')return screen(res)
   if(get&&path==='verify')return screen(res,jar['__Host-moa_mail']?'code':'email')
   if(req.method==='POST'&&['send-code','verify-code'].includes(path))return await emailLogin(req,res,host,path)
@@ -128,6 +131,6 @@ export default async function handler(req,res){
   return await respond(res,reply,path)
  }catch{
   if(res.headersSent)return res.end()
-  return page||['finish','send-code','verify-code'].includes(path)?notice(res,503,'სერვერი დროებით მიუწვდომელია. სცადეთ ხელახლა.'):fail(res,503,'unavailable')
+  return page||['finish','send-code','verify-code','password','set-password'].includes(path)?notice(res,503,'სერვერი დროებით მიუწვდომელია. სცადეთ ხელახლა.'):fail(res,503,'unavailable')
  }
 }

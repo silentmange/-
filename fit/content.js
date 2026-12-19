@@ -91,9 +91,9 @@
     const raw=b.phone.replace(/^\+995(\d{3})(\d\d)(\d\d)(\d\d)$/,'+995 $1 $2 $3 $4')
     text($('span',anchor),raw);anchor.hidden=!b.phone
    }
-   for(const [selector,v] of [['a[href*="/maps/"]',b.map],['a[href*="wa.me"]',b.whatsapp]]){
+   for(const [selector,v] of [['a[href*="/maps/"],a[href*="maps.app.goo.gl/"]',b.map],['a[href*="wa.me"]',b.whatsapp]]){
     const a=$(selector,card)
-    if(a){if(v)a.href=v;else a.hidden=true}
+    if(a){if(v){a.href=v;if(selector.includes("maps/")&&city==="tbilisi"&&v.includes("172%20Davit%20Aghmashenebeli"))a.href="https://maps.app.goo.gl/L1RBS76tz64ihZfaA"}else a.hidden=true}
     else if(v){const link=document.createElement('a');link.href=v;link.textContent='WhatsApp';card.append(link)}
    }
   }

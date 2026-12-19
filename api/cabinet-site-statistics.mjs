@@ -1,14 +1,11 @@
+import {readJson,saveWindow} from '../lib/production.mjs'
 import { createHmac, timingSafeEqual } from 'node:crypto';
 
 const ORIGINS = ['https://moarge-orders-preview.upliftingvole129.chatgpt.site','https://moarge.ge','https://www.moarge.ge'];
 const ACCOUNT = '6ce78d8fc6fa67f01eb2a0899189ed6f';
 const SITE = 'c65c308a1424468cbfa54cc1b781eae8';
 const periods = new Set(['1','7','30']);
-const query = `query MoargeStats($account:string!,$f:AccountRumPageloadEventsAdaptiveGroupsFilter_InputObject!){
- viewer { accounts(filter:{accountTag:$account}){
- total:rumPageloadEventsAdaptiveGroups(limit:1,filter:$f){count sum{visits}}
- pages:rumPageloadEventsAdaptiveGroups(limit:6,orderBy:[count_DESC],filter:$f){count dimensions{requestPath}}
- }} }`;
+
 function validToken(authorization, days, key, now) {
  const parsed = /^Bearer (1|7|30)\.([0-9]{10})\.([0-9a-f]{64})$/.exec(authorization || '');
  if (!parsed || parsed[1] !== days || +parsed[2] < now || +parsed[2] > now + 90) return false;
@@ -36,12 +33,56 @@ export default async function handler(req,res) {
  if (!/^[a-f0-9]{64}$/.test(key) || !cfToken) return res.status(503).json({error:'not_connected'});
  if (!validToken(req.headers.authorization,days,key,Math.floor(Date.now()/1000))) return res.status(403).json({error:'not_authorized'});
  try {
-  const now=Date.now(), fmt=t=>new Date(t).toISOString().slice(0,19)+'Z';
-  const upstream=await fetch('https://api.cloudflare.com/client/v4/graphql',{method:'POST', headers:{'Authorization':'Bearer '+cfToken,'Content-Type':'application/json'},body:JSON.stringify({query,variables:{account:ACCOUNT,f:{siteTag:SITE,datetime_geq:fmt(now-Number(days)*864e5),datetime_lt:fmt(now)}}}),signal:AbortSignal.timeout(7000),redirect:'error'});
-  if(!upstream.ok) throw Error('http');
-  const body=await upstream.json(),row=body?.data?.viewer?.accounts?.[0];
-  if(body?.errors?.length || !Array.isArray(row?.total) || !Array.isArray(row?.pages)) throw Error('response');
-  const total=row.total[0];
-  return res.status(200).json({visits:total?count(total.sum?.visits):0,pageViews:total?count(total.count):0,pages:row.pages.filter(x=>typeof x.dimensions?.requestPath==='string'&&/^\/(?:eva\/?|business\/?)?$/.test(x.dimensions.requestPath)).map(x=>({path:x.dimensions.requestPath.replace(/\/$/,'')||'/',pageViews:count(x.count)}))});
- } catch { return res.status(502).json({error:'analytics_unavailable'}); }
+  const end=Math.floor(Date.now()/300000)*300000
+  const key='analytics/window-1/'+end+'.json'
+  const previous=await readJson(key)
+  let periods=previous?.body
+  if(!periods){
+   const fresh=await fetchPeriods(cfToken,end)
+   try{await saveWindow(key,fresh);periods=fresh}
+   catch{periods=(await readJson(key))?.body;if(!periods)throw Error('cache')}
+  }
+  return res.status(200).json(periods[days])
+ }catch{return res.status(502).json({error:'analytics_unavailable'})}
+}
+
+// Query non-overlapping windows together, then compute the 7 and 30 day
+// roll-ups from the very same results for both admin screens.
+const slots=[[0,1],[1,7],[7,30]]
+const type='AccountRumPageloadEventsAdaptiveGroupsFilter_InputObject!'
+const query=`query MoargeStats($account:string!,${slots.map((_,i)=>'$w'+i+':'+type).join(',')}){
+ viewer { accounts(filter:{accountTag:$account}){
+ ${slots.map((_,i)=>`window${i}:rumPageloadEventsAdaptiveGroups(limit:500,orderBy:[count_DESC],filter:$w${i}){count sum{visits} dimensions{requestPath}}`).join('\n')}
+ }} }`
+function canonical(path){
+ const p=String(path||'/').split(/[?#]/)[0].replace(/\/index\.html$/i,'/').replace(/\/+$/,'')||'/'
+ return /^\/(?:business|eva|classic|rubber|gallery|contact)?$/.test(p)?p:'/other'
+}
+export function periodsOf(rows,end){
+ const out={},pages=new Map()
+ let visits=0
+ const d=new Date(end+14400000)
+ const until=d.toISOString().slice(0,10).split('-').reverse().join('.')+' '+d.toISOString().slice(11,16)+' (თბილისი)'
+ for(const [index,slot] of slots.entries()){
+  const period=rows?.['window'+index]
+  if(!Array.isArray(period)||period.length>=500)throw Error('window')
+  for(const v of period){
+   const path=canonical(v.dimensions?.requestPath)
+   visits+=count(v.sum?.visits)
+   pages.set(path,(pages.get(path)||0)+count(v.count))
+  }
+  const list=Array.from(pages,([path,pageViews])=>({path,pageViews})).sort((a,b)=>b.pageViews-a.pageViews)
+  out[slot[1]]={until,visits,pageViews:list.reduce((n,x)=>n+x.pageViews,0),pages:list}
+ }
+ return out
+}
+async function fetchPeriods(token,end){
+ const fmt=days=>new Date(end-days*86400000).toISOString().slice(0,19)+'Z'
+ const variables={account:ACCOUNT}
+ slots.forEach(([to,from],i)=>{variables['w'+i]={siteTag:SITE,datetime_geq:fmt(from),datetime_lt:fmt(to)}})
+ const upstream=await fetch('https://api.cloudflare.com/client/v4/graphql',{method:'POST',headers:{'Authorization':'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({query,variables}),signal:AbortSignal.timeout(7000),redirect:'error'})
+ if(!upstream.ok)throw Error('http')
+ const body=await upstream.json()
+ if(body?.errors?.length)throw Error('response')
+ return periodsOf(body?.data?.viewer?.accounts?.[0],end)
 }

@@ -57,7 +57,7 @@ const closeLabel = () => t('დახურვა','Close');
 const menuLabel = () => t('მენიუ','Menu');
 const tel = '+995 599 97 95 65';
 const phone = `<a class="phone" href="tel:+995599979565">${icon('phone',17)}<span>${tel}</span></a>`;
-const direction = 'https://www.google.com/maps/dir/?api=1&amp;destination=MOARGE%2C%20172%20Davit%20Aghmashenebeli%20Alley%2C%20Tbilisi';
+const direction = 'https://maps.app.goo.gl/L1RBS76tz64ihZfaA';
 const wa=window.__moargeSite.contacts.find(x=>!x.hidden&&x.city===window.__moargeSite.city&&x.whatsapp)?.whatsapp||window.__moargeSite.contacts.find(x=>!x.hidden&&x.city==='tbilisi')?.whatsapp||'';
 function brand() {
   return `<a class="brand" href="#top" aria-label="${t('მოარგე · მთავარი','MOARGE · Home')}"><img src="business/media/logo.webp" alt="">${t('მოარგე','Moarge')}</a>`;
