@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {createHash,randomUUID} from 'node:crypto'
-import {mailbox,mailIdentity,emptyBox,edit,receive,visibleFile,reserve,deliver,accept,allowed,storeWith} from '../lib/mail-preview.mjs'
+import {proofOfReceipt,mailbox,mailIdentity,emptyBox,edit,receive,visibleFile,reserve,deliver,accept,allowed,storeWith} from '../lib/mail-preview.mjs'
 import {teamPage} from '../lib/team-page.mjs'
 import {mailPage} from '../lib/mail-page.mjs'
 const profile=(who,extra={})=>({email:who+'@example.test',owner:who==='alex',a:{},...extra})
@@ -91,3 +91,25 @@ test('browser scripts contain no provider key and both use Workflow, parse witho
   new Function(res.html.match(/<script nonce="[^"]+">([\s\S]*)<\/script>/)[1])
  }
 })
+import {render} from '../api/site.mjs'
+import {businessEmail,withBusinessContact} from '../lib/contact-address.mjs'
+test('public email stays off, approved variant includes schema and contact links across all pages',()=>{
+ for(const lang of ['ka','en'])for(const page of ['home','gallery','contact','eva','rubber','classic','business']){
+  const html=render(page,lang,'tbilisi',{})
+  assert.equal(withBusinessContact(html),html)
+  assert.ok(!html.includes(businessEmail))
+  const ready=withBusinessContact(html,true)
+  assert.ok(ready.includes('mailto:'+businessEmail),page)
+  assert.ok(ready.includes('application/ld+json'))
+  if(page==='business')assert.ok(ready.split('mailto:'+businessEmail).length>=3)
+ }
+})
+test('receipt must be at the test recipient and match the same outgoing message',()=>{
+ const p={id:randomUUID(),to:'customer@ianoantoi.resend.app',subject:'Re: demo',body:'hello',files:[],at:new Date().toISOString()}
+ const proof={from:'pilot@auth.moarge.ge',to:[p.to],text:p.body,subject:p.subject,created_at:p.at}
+ assert.equal(proofOfReceipt(p,proof),true)
+ assert.equal(proofOfReceipt(p,{...proof,to:['outsider@example.test']}),false)
+ assert.equal(proofOfReceipt(p,{...proof,headers:{'x-moarge-workflow':randomUUID()}}),false)
+ assert.equal(proofOfReceipt(p,{...proof,text:'another message'}),false)
+})
+
