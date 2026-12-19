@@ -464,10 +464,31 @@ nav{background:#0a1528;box-shadow:0 1px 0 #ffffff18}
 .studio svg{filter:drop-shadow(0 18px 14px #0007)}
 #price-request{box-shadow:0 18px 54px #030a1844}
 #price-request button[type=submit]{border-radius:28px}
-#corporate .corp-banner{background:#09162b linear-gradient(90deg,#09162bf5,#09162bd9 60%,#09162bc9);background-image:linear-gradient(90deg,#09162bf5,#09162bd9 60%,#09162bc9),url('/works/7.jpg');background-position:center,center 60%;background-size:cover;text-align:left}
-#corporate .corp-banner h3{color:#fff;font-size:clamp(1.35rem,4.8vw,1.8rem);line-height:1.3;overflow-wrap:anywhere}
-#corporate .corp-banner p{color:#eaf1ff;margin-left:0;max-width:640px}
-@media(max-width:560px){#corporate .corp-banner{padding:30px 20px}#corporate .corp-banner p{font-size:1rem}}
+#corporate{padding-block:clamp(30px,5vw,65px)}
+#corporate .corp-banner{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(220px,.85fr);align-items:stretch;overflow:hidden;padding:0;border:1px solid #243c63;border-radius:22px;background:linear-gradient(135deg,#14284b,#09162b 78%);text-align:left;box-shadow:0 14px 30px #10234426}
+#corporate .corp-copy{min-width:0;padding:clamp(23px,4vw,48px)}
+#corporate .corp-kicker{display:block;color:#ffdf32;font-size:14px;font-weight:800;margin-bottom:9px}
+#corporate .corp-banner h2{color:#fff;font-size:clamp(1.45rem,3vw,2.25rem);line-height:1.24;overflow-wrap:anywhere;text-wrap:balance;margin:0 0 10px}
+#corporate .corp-banner p{color:#edf2ff;font-size:1rem;line-height:1.55;margin:0 0 13px}
+#corporate .corp-materials{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:0 0 17px}
+#corporate .corp-materials li{border:1px solid #62799e;background:#ffffff0d;color:#edf2ff;border-radius:24px;padding:4px 10px;font-size:14px;font-weight:750;line-height:1.3}
+#corporate .corp-actions{display:flex;align-items:center;flex-wrap:wrap;gap:5px 14px}
+#corporate .corp-actions a{display:inline-flex;justify-content:center;align-items:center;min-height:44px;text-align:center;font-size:15px;font-weight:850}
+#corporate .corp-actions .btn-primary{padding:10px 17px}
+#corporate .corp-catalog-link{color:#fff;text-underline-offset:4px;text-decoration:underline}
+#corporate .corp-chinese-link{display:inline-flex;align-items:center;min-height:44px;margin-top:1px;color:#dce9ff;font-size:14px;text-underline-offset:4px}
+#corporate a:focus-visible{outline:2px solid #fff;outline-offset:3px}
+#corporate .corp-visual{margin:0;position:relative;min-height:100%;background:#172e50}
+#corporate .corp-visual::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#09162b44,transparent 35%);pointer-events:none}
+#corporate .corp-visual img{display:block;width:100%;height:100%;position:absolute;inset:0;object-fit:cover;object-position:center 62%}
+@media(max-width:620px){
+ #corporate .corp-banner{grid-template-columns:minmax(0,1fr)}
+ #corporate .corp-visual{min-height:clamp(112px,35vw,180px);grid-row:1}
+ #corporate .corp-visual::after{background:linear-gradient(0deg,#0c1b32a0,transparent 56%)}
+ #corporate .corp-copy{padding:17px 17px 9px}
+ #corporate .corp-actions .btn-primary{flex:1 1 100%}
+ #corporate .corp-chinese-link{margin-top:0}
+}
 @media(min-width:1281px){.nav-links{gap:clamp(14px,1.5vw,26px)}}
 @media(max-width:1280px){nav .nav-links{background:#0a1528;overflow-y:auto;gap:14px;padding:20px 0 100px}}
 
@@ -930,12 +951,20 @@ nav{background:#0a1528;box-shadow:0 1px 0 #ffffff18}
   </div>
 </section>
 
-<section class="corporate" id="corporate">
+<section class="corporate" id="corporate" aria-labelledby="corp-title">
     <div class="corp-banner">
-        <h3><span class="ge-text">ავტოცენტრებისა და ავტოპარკებისთვის</span><span class="en-text">For dealerships and fleets</span></h3>
-        <p><span class="ge-text">შეადარეთ სამი მასალა და მოითხოვეთ ნიმუში ან ფასი ავტოპარკისთვის.</span><span class="en-text">Compare three materials and request a sample or a fleet quote.</span></p>
-        <a id="catalogLink" href="/business" class="btn-primary"><span class="ge-text">კატალოგის ნახვა</span><span class="en-text">View catalogue</span> →</a>
-        <a class="corp-chinese-link" href="/business#chinese-cars"><span class="ge-text">ჩინური ავტომობილებისთვის</span><span class="en-text">For Chinese vehicles</span> →</a>
+        <div class="corp-copy">
+            <span class="corp-kicker"><span class="ge-text">ავტოცენტრებისა და ავტოპარკებისთვის</span><span class="en-text">For dealerships and fleets</span></span>
+            <h2 id="corp-title"><span class="ge-text">ჯერ ერთ მანქანაზე გამოსცადეთ</span><span class="en-text">Try a set on one vehicle first</span></h2>
+            <p><span class="ge-text">მოითხოვეთ თქვენს მოდელზე მორგებული საცდელი კომპლექტი, სანამ პარტიას შეუკვეთავთ.</span><span class="en-text">Request a sample set fitted to your model before placing a bulk order.</span></p>
+            <ul class="corp-materials"><li>EVA</li><li>Classic</li><li>Rubber</li></ul>
+            <div class="corp-actions">
+                <a class="btn-primary" href="/business#request" data-catalog><span class="ge-text">მოითხოვეთ საცდელი კომპლექტი</span><span class="en-text">Request a sample set</span></a>
+                <a id="catalogLink" href="/business" class="corp-catalog-link"><span class="ge-text">ნახეთ კატალოგი</span><span class="en-text">View catalogue</span></a>
+            </div>
+            <a class="corp-chinese-link" href="/business#chinese-cars"><span class="ge-text">ჩინური ავტომობილებისთვის</span><span class="en-text">For Chinese vehicles</span></a>
+        </div>
+        <figure class="corp-visual"><img src="/works/7.jpg" alt="" loading="lazy" decoding="async"></figure>
     </div>
 </section>
 
