@@ -1,3 +1,5 @@
+import {screen} from '../lib/login-view.mjs'
+import {emailLogin,mailConfigured,finishInvitation,sendEmail} from '../lib/admin-mail.mjs'
 import {randomBytes} from 'node:crypto'
 import {Readable} from 'node:stream'
 import {pipeline} from 'node:stream/promises'
@@ -82,8 +84,12 @@ export default async function handler(req,res){
  if(search.length>1700)return fail(res,400,'invalid')
  const page=get&&pages.includes(path)
  try{
+  if(get&&path==='login')return screen(res)
+  if(get&&path==='verify')return screen(res,jar['__Host-moa_mail']?'code':'email')
+  if(req.method==='POST'&&['send-code','verify-code'].includes(path))return await emailLogin(req,res,host,path)
+  if(get&&path==='recovery')return start(res,host,'home','')
   if(get&&path==='finish')return await finish(res,host,jar[startCookie],params.ref)
-  if(get&&path==='signed-out')return notice(res,200,'პანელიდან გამოხვედით. საზიარო მოწყობილობაზე დაასრულეთ ChatGPT-ის სესიაც.')
+  if(get&&path==='signed-out')return screen(res,'logout')
   if(get&&path==='site'){
    const section=['classic','rubber','business','eva','gallery','contact'].includes(params.page)?params.page:''
    query.delete('page')
@@ -91,10 +97,22 @@ export default async function handler(req,res){
   }
   if(!valid(jar[sessionCookie]))return page?start(res,host,path,search):fail(res,401,'expired')
   const auth={host,session:digest(jar[sessionCookie]),lens:jar.moarge_test_view||''}
+  if(path==='delivery-check'&&host==='https://moarge.ge'&&['GET','POST'].includes(req.method)){
+   const verified=await callPrivate({...auth,action:'request',path:'/studio/me',method:'GET'})
+   if(!verified.ok)return fail(res,403,'forbidden')
+   const me=await verified.json()
+   if(!me.owner||me.lens||!me.email)return fail(res,403,'forbidden')
+   res.setHeader('Content-Security-Policy',"default-src 'none'; frame-ancestors 'none'; form-action 'self'; base-uri 'none'")
+   res.setHeader('Referrer-Policy','same-origin')
+   res.setHeader('Content-Type','text/html; charset=utf-8')
+   if(get)return res.status(200).end('<!doctype html><html lang="ka"><meta charset="utf-8"><title>Moarge Admin</title><h1>გამგზავნის შემოწმება</h1>'+(mailConfigured()?'<form action="/admin/delivery-check" method="post"><button>მფლობელისთვის ერთი სატესტო წერილის გაგზავნა</button></form>':'ელფოსტა არ არის დაკავშირებული')+'</html>')
+   const sent=await sendEmail(me.email,'check','owner-20261220')
+   return res.status(sent?200:503).end('<!doctype html><html lang="ka"><meta charset="utf-8"><title>Moarge Admin</title><p>'+(sent?'წერილი გაგზავნილია.':'წერილის გაგზავნა ვერ მოხერხდა.')+'</p></html>')
+  }
   if(req.method==='POST'&&path==='logout'){
    const result=await callPrivate({...auth,action:'logout'})
    if(!result.ok)return fail(res,503,'unavailable')
-   res.setHeader('Set-Cookie',[cookie(startCookie,'',0),cookie(sessionCookie,'',0),cookie('moarge_test_view','',0)])
+   res.setHeader('Set-Cookie',[cookie(startCookie,'',0),cookie(sessionCookie,'',0),cookie('moarge_test_view','',0),cookie('__Host-moa_mail','',0)])
    return res.status(200).json({ok:true})
   }
   const part=path==='media-part'&&req.method==='POST',body=payload(req,part)
@@ -108,9 +126,10 @@ export default async function handler(req,res){
    if(reply.status===401)return start(res,host,path,search)
    return notice(res,403,'ამ განყოფილებაზე წვდომა არ გაქვთ. ხელმისაწვდომი ფუნქციების სანახავად დაბრუნდით პანელში.')
   }
+  if(req.method==='POST'&&path==='studio/team'&&reply.ok)return await finishInvitation(reply,res)
   return await respond(res,reply,path)
  }catch{
   if(res.headersSent)return res.end()
-  return page||path==='finish'?notice(res,503,'სერვერი დროებით მიუწვდომელია. სცადეთ ხელახლა.'):fail(res,503,'unavailable')
+  return page||['finish','send-code','verify-code'].includes(path)?notice(res,503,'სერვერი დროებით მიუწვდომელია. სცადეთ ხელახლა.'):fail(res,503,'unavailable')
  }
 }
