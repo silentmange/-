@@ -1,3 +1,4 @@
+import {claimLead,live} from '../lib/production.mjs'
 import {checkBotId} from 'botid/server'
 import {validateRequest} from '../lib/corporate-prices.mjs'
 
@@ -65,6 +66,18 @@ export function createHandler({env=process.env, send=globalThis.fetch, verify=ve
       if(verdict.isBot!==false || verdict.isHuman!==true || verdict.isVerifiedBot || verdict.bypassed)
         return res.status(422).json({status:'verification_required'})
     }catch{return res.status(503).json({status:'unavailable'})}
+    const id=req.headers['x-moarge-submission']
+    let claim
+    if(live()&&typeof id==='string'&&/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/.test(id)){
+      try{
+        claim=await claimLead(id,typeof req.body==='string'?JSON.parse(req.body):req.body,data.message)
+        if(claim.previous)return claim.previous==='sent'?res.status(200).json({status:'sent'}):res.status(409).json({status:'not_confirmed'})
+      }catch{return res.status(503).json({status:'unavailable'})}
+    }
+    const finish=async(code,status)=>{
+      if(claim)try{await claim.finish(status)}catch{console.error('Corporate inbox write failed')}
+      return res.status(code).json({status})
+    }
     const address={chat_id:cfg.chat}
     if(cfg.topic)address.message_thread_id=Number(cfg.topic)
     let method='sendMessage', headers={'Content-Type':'application/json'}
@@ -83,11 +96,11 @@ export function createHandler({env=process.env, send=globalThis.fetch, verify=ve
         method:'POST',headers,body,redirect:'error',signal:AbortSignal.timeout(6500)
       })
       const result=await response.json()
-      if(!response.ok || !result.ok)return res.status(response.status===429?429:502).json({status:'not_confirmed'})
+      if(!response.ok || !result.ok)return finish(response.status===429?429:502,'not_confirmed')
       if(String(result.result?.chat?.id)!==cfg.chat || !Number.isSafeInteger(result.result?.message_id))
-        return res.status(502).json({status:'not_confirmed'})
-      return res.status(200).json({status:'sent'})
-    }catch{return res.status(502).json({status:'not_confirmed'})}
+        return finish(502,'not_confirmed')
+      return finish(200,'sent')
+    }catch{return finish(502,'not_confirmed')}
   }
 }
 export default createHandler()

@@ -165,7 +165,7 @@ function translate(){
 }
 addVehicle();
 translate();
-$('#lang').onclick=()=>{english=!english;translate()};
+$('#lang').onclick=()=>{if(window.MoargeSkin){const u=new URL(location.href);u.searchParams.set('lang',english?'ka':'en');location.assign(u)}else{english=!english;translate()}};
 function toggleMenu(open){
   $('#menu').classList.toggle('shown',open);
   $('#menuButton').setAttribute('aria-expanded',open);
@@ -297,6 +297,11 @@ function fullEnquiry(){
     sample:sample(),rows:readRows(),notes:form.elements.notes.value.trim(),
     options:all('[name=option]:checked:enabled',form).map(i=>i.value)};
 }
+async function requestId(key){
+ const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(key))),n=>n.toString(16).padStart(2,'0')).join('')
+ const slot='quote:'+hash
+ try{const id=sessionStorage.getItem(slot)||crypto.randomUUID();sessionStorage.setItem(slot,id);return id}catch{return crypto.randomUUID()}
+}
 function submissionKey(){return JSON.stringify(fullEnquiry())}
 async function deliverCorporate(key){
   corporate.pending=true;
@@ -305,7 +310,7 @@ async function deliverCorporate(key){
   button.disabled=true;
   try{
     const response=await fetch('/api/corporate-enquiry',{
-      method:'POST',headers:{'Content-Type':'application/json'},signal:AbortSignal.timeout(13000),
+      method:'POST',headers:{'Content-Type':'application/json','X-Moarge-Submission':await requestId(key)},signal:AbortSignal.timeout(26000),
       body:key
     });
     const result=await response.json();

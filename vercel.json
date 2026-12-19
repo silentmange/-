@@ -1,13 +1,33 @@
 {
-  "headers": [
+  "functions": {
+    "api/site.mjs": {
+      "includeFiles": "{index.html,business/index.html,eva/index.html,lib/presentation.json}"
+    }
+  },
+  "routes": [
     {
-      "source": "/cabinet(.*)",
-      "headers": [
-        {"key":"Cache-Control","value":"private, no-store"},
-        {"key":"Referrer-Policy","value":"no-referrer"},
-        {"key":"Content-Security-Policy","value":"default-src 'self'; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"},
-        {"key":"X-Robots-Tag","value":"noindex, nofollow"}
-      ]
+      "src": "/(?:admin|cabinet)(?:/.*)?",
+      "status": 307,
+      "headers": {
+        "Location": "https://orders.moarge.ge/admin",
+        "Cache-Control": "private, no-store",
+        "X-Robots-Tag": "noindex, nofollow"
+      }
+    },
+    {
+      "src": "/uploads/([a-f0-9-]{36})",
+      "dest": "/api/photo?mediaId=$1"
+    },
+    {
+      "src": "/(?:index[.]html)?",
+      "dest": "/api/site?section=home"
+    },
+    {
+      "src": "/(business|eva|classic|rubber|contact|gallery)(?:/|/index[.]html)?",
+      "dest": "/api/site?section=$1"
+    },
+    {
+      "handle": "filesystem"
     }
   ]
 }
