@@ -93,7 +93,7 @@ function reviewMessage() {
     summary.append(term,description);
   }
   const lines=[t('გამარჯობა, მაინტერესებს ავტოხალიჩების ფასი.','Hello, please quote me for these car mats.'),...rows.map(([label,answer])=>label+' — '+answer)];
-  if(material==='EVA'&&reference!==null)lines.push(window.__moargeSite.gallery[reference].image);
+  if(material==='EVA'&&reference!==null)lines.push(new URL(window.__moargeSite.gallery[reference].image,location.origin).href);
   if(!wa){$('#whatsapp').hidden=true;return}$('#whatsapp').href=wa+'?text='+encodeURIComponent(lines.join('\n'));
 }
 function setMenu(open) {

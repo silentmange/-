@@ -15,6 +15,22 @@
       }
     },
     {
+      "src": "/media/01-fit[.]webp",
+      "dest": "/fit/assets/01-fit.webp"
+    },
+    {
+      "src": "/media/(classic|eva|fleet|rubber|logo)[.]webp",
+      "dest": "/business/media/$1.webp"
+    },
+    {
+      "src": "/media/bmw-f10-1[.]jpg",
+      "dest": "/works/bmw-f10-1.jpg"
+    },
+    {
+      "src": "/(?:contact|gallery)/fit/(.*)",
+      "dest": "/fit/$1"
+    },
+    {
       "src": "/uploads/([a-f0-9-]{36})",
       "dest": "/api/photo?mediaId=$1"
     },
