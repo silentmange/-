@@ -18,13 +18,20 @@ function count(value) {
 }
 export default async function handler(req,res) {
  res.setHeader('Cache-Control','private, no-store');
- res.setHeader('Vary','Origin');
+ res.setHeader('Vary','Origin, Sec-Fetch-Site');
  res.setHeader('X-Content-Type-Options','nosniff');
  res.setHeader('X-Robots-Tag','noindex, nofollow');
- if (!ORIGINS.includes(req.headers.origin)) return res.status(403).json({error:'not_authorized'});
- res.setHeader('Access-Control-Allow-Origin',req.headers.origin);
- res.setHeader('Access-Control-Allow-Methods','GET, OPTIONS');
- res.setHeader('Access-Control-Allow-Headers','Authorization');
+ // Browsers normally omit Origin on a same-origin GET from the www admin.
+ // Only that request can skip CORS. The signed period ticket is always required.
+ const {origin,host}=req.headers;
+ const localRead=req.method==='GET' && origin===undefined && host==='www.moarge.ge' &&
+  req.headers['sec-fetch-site']==='same-origin';
+ if (!localRead) {
+  if (!ORIGINS.includes(origin)) return res.status(403).json({error:'not_authorized'});
+  res.setHeader('Access-Control-Allow-Origin',origin);
+  res.setHeader('Access-Control-Allow-Methods','GET, OPTIONS');
+  res.setHeader('Access-Control-Allow-Headers','Authorization');
+ }
  if (req.method === 'OPTIONS') return res.status(204).end();
  if (req.method !== 'GET') return res.status(405).json({error:'method_not_allowed'});
  const days = new URL(req.url,'https://www.moarge.ge').searchParams.get('days');
