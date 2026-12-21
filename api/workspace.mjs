@@ -1,3 +1,4 @@
+import {sms} from '../lib/sms.mjs'
 import {webhook} from '../lib/mail-hook.mjs'
 import {mailbox,ingestEvent} from '../lib/mail-preview.mjs'
 import {teamPage} from '../lib/team-page.mjs'
@@ -18,7 +19,7 @@ const valid=s=>typeof s==='string'&&/^[a-f0-9]{64}$/.test(s)
 const cookie=(name,value,seconds)=>name+'='+value+'; Path=/; Secure; HttpOnly; SameSite=Lax; Max-Age='+seconds
 const fail=(res,status,error)=>res.status(status).json({error})
 const go=(res,url)=>{res.setHeader('Location',url);res.status(303).end()}
-const pages=['mail','mail-preview','team','home','orders','cashflow','templates','site-statistics','preview','published-view']
+const pages=['sms','mail','mail-preview','team','home','orders','cashflow','templates','site-statistics','preview','published-view']
 const destination=path=>'/admin'+(path==='home'?'':'/'+path)
 function notice(res,status,message){
  res.setHeader('Content-Type','text/html; charset=utf-8')
@@ -129,6 +130,7 @@ export default async function handler(req,res){
   if(body.length>3200000)return fail(res,413,'large')
   if(path==='studio/confirm')return fail(res,410,'retired')
   const request=(route,method='GET',data)=>callPrivate({...auth,action:'request',path:route,method},data)
+  if(['sms','sms/data','sms/access'].includes(path))return await sms(req,res,path,auth,request)
   if(path==='order-payment'||path==='order-payments'){
    if(req.method!=='POST')return fail(res,405,'method')
    if(body.length>(path==='order-payments'?2048:1024))return fail(res,413,'large')
