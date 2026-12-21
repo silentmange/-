@@ -9,6 +9,7 @@ import {pipeline} from 'node:stream/promises'
 import {live,sign} from '../lib/production.mjs'
 import {callPrivate,digest,source} from '../lib/workspace-service.mjs'
 import {rewriteHTML} from '../lib/workspace-view.mjs'
+import {batchPayments,bulkJournalPage} from '../lib/journal-bulk.mjs'
 import {journalPage,journalResponse,recordPayment} from '../lib/journal-payments.mjs'
 
 const startCookie='__Host-moa_start',sessionCookie='__Host-moa_session'
@@ -65,7 +66,8 @@ async function respond(res,upstream,path){
  res.statusCode=upstream.status
  if(isHtml){
   if(!upstream.headers.has('content-security-policy'))return notice(res,503,'სერვერთან კავშირი დროებით შეწყდა.')
-  return res.end(rewriteHTML(journalPage(await upstream.text(),path),['preview','published-view'].includes(path)))
+  const html=journalPage(await upstream.text(),path)
+  return res.end(rewriteHTML(path==='orders'?bulkJournalPage(html):html,['preview','published-view'].includes(path)))
  }
  if(upstream.body)await pipeline(Readable.fromWeb(upstream.body),res)
  else res.end()
@@ -127,12 +129,13 @@ export default async function handler(req,res){
   if(body.length>3200000)return fail(res,413,'large')
   if(path==='studio/confirm')return fail(res,410,'retired')
   const request=(route,method='GET',data)=>callPrivate({...auth,action:'request',path:route,method},data)
-  if(path==='order-payment'){
+  if(path==='order-payment'||path==='order-payments'){
    if(req.method!=='POST')return fail(res,405,'method')
-   if(body.length>1024)return fail(res,413,'large')
+   if(body.length>(path==='order-payments'?2048:1024))return fail(res,413,'large')
    let data
    try{data=JSON.parse(body.toString())}catch{return fail(res,400,'invalid')}
-   return await respond(res,await recordPayment(data,request),path)
+   const save=path==='order-payments'?batchPayments:recordPayment
+   return await respond(res,await save(data,request),path)
   }
   const job=part?{action:'part',file:params.file,mime:params.mime,index:Number(params.index),total:Number(params.total)}:
    {action:'request',path:(path==='home'?'/admin':'/'+path)+search,method:req.method}
