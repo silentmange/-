@@ -28,7 +28,6 @@
     try { return sessionStorage.getItem(dismissed) === '1'; } catch { return false; }
   }
   const active = () => Date.now() >= starts && Date.now() < ends && !wasDismissed();
-  if (!active()) return;
 
   function show() {
     if (!active() || document.getElementById('holiday-offer')) return;
@@ -131,5 +130,32 @@
     timer = window.setInterval(tick, 1000);
     tick();
   }
-  window.setTimeout(show, 900);
+  // A tab opened before launch must start the offer without a reload.
+  // Recheck on visibility/pageshow because background timers can be delayed.
+  let launchTimer;
+  function stopWaiting() {
+    window.clearTimeout(launchTimer);
+    document.removeEventListener('visibilitychange', checkLaunch);
+    window.removeEventListener('pageshow', checkLaunch);
+  }
+  function checkLaunch() {
+    window.clearTimeout(launchTimer);
+    const now = Date.now();
+    if (now >= ends || wasDismissed()) {
+      stopWaiting();
+      return;
+    }
+    if (now >= starts) {
+      stopWaiting();
+      show();
+      return;
+    }
+    // Browsers cap a timeout at a signed 32-bit integer in milliseconds.
+    launchTimer = window.setTimeout(checkLaunch, Math.min(starts - now, 2147483647));
+  }
+  if (Date.now() >= ends || wasDismissed()) return;
+  document.addEventListener('visibilitychange', checkLaunch);
+  window.addEventListener('pageshow', checkLaunch);
+  if (Date.now() < starts) checkLaunch();
+  else launchTimer = window.setTimeout(checkLaunch, 900);
 })();
