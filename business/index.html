@@ -13,6 +13,8 @@
 </script>
 <link rel="icon" href="media/logo.webp">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="corporate-slider.css?v=20261223">
+<script defer src="corporate-slider.js?v=20261223"></script>
 <script defer src="../mobile-fields.js"></script>
 <script defer src="app.js?v=corporate-enquiry-2"></script>
 </head>
@@ -42,9 +44,28 @@
           <a class="primary" href="#request" data-order="volume"><span lang="ka">მიიღეთ შეთავაზება</span><span lang="en">Request a quote</span><i data-icon="arrow" aria-hidden="true"></i></a>
           <a class="secondary" href="#request" data-order="sample"><span lang="ka">ნიმუშის მოთხოვნა</span><span lang="en">Request a sample</span><i data-icon="box" aria-hidden="true"></i></a>
         </div>
-        <div class="sample-credit"><i data-icon="check" aria-hidden="true"></i><span lang="ka">ნიმუშის ღირებულებას პირველი პარტიის საფასურს გამოვაკლებთ.</span><span lang="en">We’ll credit the cost of your sample towards your first bulk order.</span></div>
       </div>
-      <figure><img src="media/fleet.webp" width="1536" height="1024" alt="MOARGE · EVA, Classic, Rubber" fetchpriority="high"></figure>
+      <figure class="hero-gallery" role="region" aria-label="მოარგეს წარმოება და მასალები / MOARGE production and materials">
+        <div class="hero-stage">
+          <div class="hero-slide"><img src="media/fleet.webp?v=20261223" width="1440" height="1080" alt="MOARGE · EVA, Classic, Rubber" fetchpriority="high"></div>
+          <div class="hero-slide" hidden><img src="media/corporate/production.webp" width="1440" height="1080" alt="ხალიჩის კანტის შეკერვა / Mat edging" decoding="async"></div>
+          <div class="hero-slide" hidden><img src="media/corporate/fit.webp" width="1440" height="1080" alt="ხალიჩის მორგება სალონში / Fitting mats inside a car" decoding="async"></div>
+          <div class="hero-slide" hidden><img src="media/corporate/backing.webp" width="1440" height="1080" alt="მასალების ქვედა ზედაპირი / Material backing" decoding="async"></div>
+          <div class="hero-slide" hidden><video muted playsinline preload="none" poster="media/corporate/production-poster.webp" aria-label="წარმოება / Production"><source src="media/corporate/production.mp4" type="video/mp4"></video></div>
+        </div>
+        <div class="slide-buttons hero-gallery-controls" hidden>
+          <button type="button" data-hero-step="-1" aria-label="წინა ფოტო / Previous slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+          <div class="hero-gallery-dots" aria-label="კადრები / Slides">
+            <button type="button" data-hero-slide="0" aria-label="მასალები / Materials" aria-current="true"></button>
+            <button type="button" data-hero-slide="1" aria-label="წარმოება / Production"></button>
+            <button type="button" data-hero-slide="2" aria-label="მორგება / Fit"></button>
+            <button type="button" data-hero-slide="3" aria-label="ქვედა ზედაპირი / Backing"></button>
+            <button type="button" data-hero-slide="4" aria-label="ვიდეო / Video"></button>
+          </div>
+          <button type="button" data-hero-step="1" aria-label="შემდეგი ფოტო / Next slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+          <button type="button" data-hero-play aria-label="სლაიდერის შეჩერება / Pause slideshow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14m8-14v14"/></svg></button>
+        </div>
+      </figure>
     </div>
   </section>
   <dl class="wrap capacity">
@@ -116,7 +137,7 @@
   <section id="partnership" class="section"><div class="wrap two-col">
     <div><div class="tag"><span lang="ka">თანამშრომლობის პირობები</span><span lang="en">How we work</span></div>
       <h2><span lang="ka">ჯერ ერთი მანქანა,</span><span lang="en">Start with one vehicle,</span><br><span lang="ka">შემდეგ მთელი პარტია</span><span lang="en">then equip the rest</span></h2>
-      <p><span lang="ka">ნიმუშის შეფასების შემდეგ თავად გადაწყვეტთ, შეუკვეთოთ თუ არა პარტია. თუ თანამშრომლობას გავაგრძელებთ, საცდელი კომპლექტის ღირებულებას პირველი პარტიის საფასურს გამოვაკლებთ.</span><span lang="en">We’ll credit the cost of your trial set towards your first bulk order. Trying a sample does not commit you to a larger purchase.</span></p>
+      <p><span lang="ka">ნიმუშის შეფასების შემდეგ თავად გადაწყვეტთ, შეუკვეთოთ თუ არა პარტია.</span><span lang="en">Trying a sample does not commit you to a larger purchase.</span></p>
       <a href="#request" class="primary" data-order="sample"><span lang="ka">მოითხოვეთ ნიმუში</span><span lang="en">Request a sample</span><i data-icon="arrow" aria-hidden="true"></i></a>
     </div>
     <ol>

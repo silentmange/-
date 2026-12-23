@@ -1,0 +1,20 @@
+.hero .hero-gallery{height:auto;min-width:0;align-self:center}
+.hero-stage{position:relative;aspect-ratio:4/3;overflow:hidden;border-radius:26px;background:#dde5ef}
+.hero-stage .hero-slide{position:absolute;inset:0;width:100%;height:100%}
+.hero-stage .hero-slide img,.hero-stage .hero-slide video{display:block;width:100%;height:100%;aspect-ratio:auto;object-fit:cover;object-position:center;border-radius:0}
+.hero-gallery-controls{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:9px}
+.hero-gallery-controls button{display:grid;place-items:center;flex:none;width:42px;height:42px;border:1px solid #cfdbee;border-radius:50%;background:#fff;color:var(--ink)}
+.hero-gallery-controls button:hover,.hero-gallery-controls button:focus-visible{border-color:var(--blue);color:var(--blue)}
+.hero-gallery-dots{display:flex;justify-content:center;align-items:center;gap:2px}
+.hero-gallery-dots button{border:0;width:26px;height:42px;background:transparent;border-radius:12px}
+.hero-gallery-dots button:before{content:"";width:8px;height:8px;border-radius:20px;background:#8fa3c2;transition:width .2s}
+.hero-gallery-dots button[aria-current="true"]:before{background:var(--blue);width:19px}
+@media(max-width:740px){
+ .hero .hero-gallery{margin:0}
+ .hero-stage{aspect-ratio:1.54;border-radius:17px}
+ .hero-gallery-controls{gap:5px;margin-top:7px}
+ .hero-gallery-controls button{width:39px;height:39px}
+ .hero-gallery-dots button{width:24px;height:39px}
+}
+@media(prefers-reduced-motion:reduce){.hero-gallery-dots button:before{transition:none}}
+@media print{.hero .hero-gallery{display:none!important}}
