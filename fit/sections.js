@@ -31,6 +31,28 @@ function fitHero() {
     </a>
   </div></section>`;
 }
+function evaProcess() {
+  return `<section class="section eva-process" id="eva-process" aria-labelledby="eva-process-title"><div class="wrap">
+    <div class="eva-process-card">
+      <div class="eva-process-copy">
+        <div class="kicker">${t('დამზადების პროცესი','How it is made')}</div>
+        <h2 id="eva-process-title">${t('როგორ მზადდება შენი EVA ხალიჩა?','How is your EVA mat made?')}</h2>
+        <p>${t('3D ვიდეოში ნახავ, როგორ იქცევა შენი ავტომობილის თარგი ზუსტად მორგებულ EVA ხალიჩად: ზომის აღებიდან, გამოჭრიდან და კანტის შეკერვიდან ფერისა და საქუსლის არჩევამდე.','See in 3D how your car’s pattern becomes a tailored EVA mat: from measuring, cutting and stitching the edging to choosing the colours and heel pad.')}</p>
+        <span class="eva-process-duration">${icon('clock',17)} ${t('42 წამი · 3D ვიზუალიზაცია','42 sec · 3D visualisation')}</span>
+      </div>
+      <figure class="eva-process-player">
+        <video controls muted playsinline preload="none" width="720" height="1280" poster="fit/assets/eva-process-poster.webp" aria-label="${t('როგორ მზადდება EVA ხალიჩა · ვიდეო','How an EVA mat is made · video')}">
+          <source src="fit/assets/eva-process.mp4" type="video/mp4">
+          ${t('ვიდეოს ჩამოსატვირთად','To watch the video')} <a href="fit/assets/eva-process.mp4">${t('დააჭირე აქ','click here')}</a>
+        </video>
+        <figcaption>${t('ASMR · ხმა ჩართე ვიდეოს მართვის ღილაკიდან','ASMR · Turn sound on from the video controls')}</figcaption>
+      </figure>
+      <div class="eva-process-action">
+        <a class="cta" href="#design">${t('ააწყვე შენი ხალიჩა','Design your mats')}${icon('arrow')}</a>
+      </div>
+    </div>
+  </div></section>`;
+}
 function gallery() {
   const all = t('ყველა','All');
   const controls = drive
