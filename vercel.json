@@ -81,6 +81,15 @@
       "dest": "/api/site?section=$1"
     },
     {
+      "src": "/(tbilisi|gori)/(?:index[.]html)?",
+      "status": 308,
+      "headers": { "Location": "/$1" }
+    },
+    {
+      "src": "/(tbilisi|gori)",
+      "dest": "/$1/index.html"
+    },
+    {
       "handle": "filesystem"
     }
   ]

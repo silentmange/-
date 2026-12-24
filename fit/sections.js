@@ -49,6 +49,7 @@ function evaProcess() {
       </figure>
       <div class="eva-process-action">
         <a class="cta" href="#design">${t('ააწყვე შენი ხალიჩა','Design your mats')}${icon('arrow')}</a>
+        <a class="text-link" href="/eva" data-no-edit>${t('EVA ხალიჩები · მასალა და ნამუშევრები','EVA mats · details and examples')}${icon('arrow',16)}</a>
       </div>
     </div>
   </div></section>`;
@@ -102,9 +103,9 @@ function footer() {
   const ext = (href,label)=>`<a href="${href}" target="_blank" rel="noopener noreferrer">${label} ${icon('link',15)}</a>`;
   return `<footer id="contact"><div class="wrap">
     <div class="foot-main">
-      <div>${brand()}<p>${t('ავტოხალიჩები სალონისა და საბარგულისთვის','Tailored mats for your cabin and boot')}</p></div>
-      <div id="contact-tbilisi"><h3>${t('თბილისი','Tbilisi')}</h3>${phone}<address>${t('აღმაშენებლის ხეივანი 172','172 Davit Aghmashenebeli Alley')}</address>${ext(direction,t('მარშრუტი','Directions'))}${ext(wa,'WhatsApp')}${ext('https://search.google.com/local/writereview?placeid=ChIJtZXR8M5tREARi57DP0bSyIE',t('შეგვაფასე Google-ზე','Review us on Google'))}</div>
-      <div id="contact-gori"><h3>${t('გორი','Gori')}</h3><a class="phone" href="tel:+995599412115">${icon('phone',17)}<span>+995 599 41 21 15</span></a><address>${t('კომბინატი, ლომონოსოვის 5','5 Mikheil Lomonosov Street')}</address>${ext('https://www.google.com/maps/dir/?api=1&amp;destination=Moarge%2C%205%20Mikheil%20Lomonosov%20Street%2C%20Gori&amp;destination_place_id=ChIJ-dSzTAyfREARL8-7lpb_owU&amp;travelmode=driving',t('მარშრუტი','Directions'))}${ext('https://search.google.com/local/writereview?placeid=ChIJ-dSzTAyfREARL8-7lpb_owU',t('შეგვაფასე Google-ზე','Review us on Google'))}</div>
+      <div>${brand()}<p>${t('ავტოხალიჩები სალონისა და საბარგულისთვის','Tailored mats for your cabin and boot')}</p><a href="/eva" data-no-edit>${t('EVA ხალიჩები · დეტალურად','EVA mats · details')} ${icon('arrow',15)}</a></div>
+      <div id="contact-tbilisi"><h3>${t('თბილისი','Tbilisi')}</h3>${phone}<address>${t('აღმაშენებლის ხეივანი 172','172 Davit Aghmashenebeli Alley')}</address>${ext(direction,t('მარშრუტი','Directions'))}${ext(wa,'WhatsApp')}${ext('https://search.google.com/local/writereview?placeid=ChIJtZXR8M5tREARi57DP0bSyIE',t('შეგვაფასე Google-ზე','Review us on Google'))}<a href="/tbilisi" data-no-edit>${t('თბილისის ფილიალი · დეტალურად','Tbilisi branch · details')} ${icon('arrow',15)}</a></div>
+      <div id="contact-gori"><h3>${t('გორი','Gori')}</h3><a class="phone" href="tel:+995599412115">${icon('phone',17)}<span>+995 599 41 21 15</span></a><address>${t('კომბინატი, ლომონოსოვის 5','5 Mikheil Lomonosov Street')}</address>${ext('https://www.google.com/maps/dir/?api=1&amp;destination=Moarge%2C%205%20Mikheil%20Lomonosov%20Street%2C%20Gori&amp;destination_place_id=ChIJ-dSzTAyfREARL8-7lpb_owU&amp;travelmode=driving',t('მარშრუტი','Directions'))}${ext('https://search.google.com/local/writereview?placeid=ChIJ-dSzTAyfREARL8-7lpb_owU',t('შეგვაფასე Google-ზე','Review us on Google'))}<a href="/gori" data-no-edit>${t('გორის ფილიალი · დეტალურად','Gori branch · details')} ${icon('arrow',15)}</a></div>
       <a class="round" href="#top" aria-label="${t('დასაწყისში დაბრუნება','Back to top')}">${icon('up')}</a>
     </div>
     <div class="foot-line"><span>© ${new Date().getFullYear()} MOARGE</span>${ext(businessLink(),t('ავტოცენტრებისა და ავტოპარკებისთვის','For dealerships and fleets'))}

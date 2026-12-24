@@ -1,0 +1,39 @@
+/* City landing pages reuse the retail EVA design tokens. */
+.local-top .top-links{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.local-top .top-links a{min-height:44px;display:inline-flex;align-items:center}
+.local-hero{padding-block:clamp(30px,5vw,66px)}
+.local-hero .hero-grid{grid-template-columns:minmax(0,1.14fr) minmax(0,.86fr)}
+.local-hero .hero-image img{aspect-ratio:5/4}
+.local-kicker{display:inline-flex;gap:8px;align-items:center}
+.local-kicker::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--yellow)}
+.local-hero .intro{max-width:60ch}
+.local-hero .contact-sub{font-size:14px;color:#e6edff;margin-top:14px}
+.local-hero .contact-sub a{text-underline-offset:3px}
+.local-path{display:flex;flex-wrap:wrap;align-items:center;gap:9px;font-size:13px;padding-block:15px;color:#536380}
+.local-path a{text-underline-offset:3px}
+.local-visit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:20px;align-items:center}
+.local-contact-card{background:#fff;border:1px solid var(--rule);border-radius:18px;padding:clamp(18px,3vw,26px)}
+.local-contact-card dl{margin:0;display:grid;gap:14px}
+.local-contact-card dt{font-weight:800;margin-bottom:3px}
+.local-contact-card dd{margin:0;color:#43546f}
+.local-contact-card .phone-link{font-size:20px;color:var(--ink);font-weight:900;text-decoration:none}
+.local-contact-card .actions{margin-top:18px}
+.local-contact-card .map-link{background:#eaf0ff;color:#173b83;border:1px solid #c9d8fc}
+.local-copy{max-width:72ch;line-height:1.75}
+.local-copy p+p{margin-top:12px}
+.local-copy a,.local-links a{color:#244aa3;text-underline-offset:4px;font-weight:700}
+.local-work img{aspect-ratio:4/3}
+.local-work-note{margin-bottom:16px;color:#4c5c78}
+.local-steps{counter-reset:steps;margin:0;padding:0;display:grid;list-style:none;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.local-steps li{padding:20px;background:#fff;border:1px solid var(--rule);border-radius:17px;counter-increment:steps}
+.local-steps li::before{content:"0" counter(steps);display:block;color:#294c9a;font-weight:900;font-size:13px;margin-bottom:8px}
+.local-steps h3{margin-top:0}
+.local-faq{display:grid;gap:10px}
+.local-faq details{background:white;border:1px solid var(--rule);border-radius:12px;padding:15px 18px}
+.local-faq summary{font-weight:800;cursor:pointer;min-height:32px;line-height:1.5}
+.local-faq details p{margin-top:10px;max-width:80ch;color:#405170}
+.local-faq a{color:#244aa3}
+.local-links{padding:18px 0 30px;border-top:1px solid var(--rule);display:flex;flex-wrap:wrap;gap:12px 24px}
+.local-links a{display:inline-flex;align-items:center;min-height:44px}
+@media(max-width:740px){.local-hero .hero-grid,.local-visit{grid-template-columns:1fr}.local-steps{grid-template-columns:1fr}.local-hero .hero-image img{aspect-ratio:4/3}}
+@media(max-width:490px){.local-top nav{gap:8px}.local-top .top-links{gap:10px;font-size:12px}.local-top .brand img{width:32px;height:32px}.local-top .top-links .compact{min-height:44px;padding:7px 11px}.local-hero .actions a{flex-basis:100%}.local-contact-card .actions a{flex:1 1 100%}.local-hero .hero-image img{aspect-ratio:5/4}}

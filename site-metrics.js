@@ -13,7 +13,7 @@
       const href = link.getAttribute('href');
       if (!href.startsWith('/') || href.startsWith('//')) continue;
       const url = new URL(href, location.origin);
-      if (!['/', '/eva', '/business'].includes(url.pathname)) continue;
+      if (!['/', '/eva', '/business', '/tbilisi', '/gori'].includes(url.pathname)) continue;
       url.searchParams.set('from', 'meta-paid');
       link.setAttribute('href', url.pathname + url.search + url.hash);
     }
