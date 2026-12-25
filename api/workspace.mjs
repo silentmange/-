@@ -75,7 +75,7 @@ async function respond(res,upstream,path){
 }
 // This one public route exposes a fixed allowlist of card contact fields only.
 const publicCardOrigin='https://moarge-cotne.upliftingvole129.chatgpt.site'
-const publicCardFields={cotne:['name','phone','recipient','bog','tbc','website','facebook','instagram','tiktok','review'],giorgi:['name','role','phone','email','website','facebook','instagram','tiktok','review','corporate']}
+const publicCardFields={alex:['name','phone','recipient','personalBog','personalTbc','businessBog','businessTbc','website','facebook','instagram','tiktok','review'],cotne:['name','phone','recipient','bog','tbc','website','facebook','instagram','tiktok','review'],giorgi:['name','role','phone','email','website','facebook','instagram','tiktok','review','corporate']}
 const vcfEscape=value=>String(value).replace(/\\/g,'\\\\').replace(/\r\n?|\n/g,'\\n').replace(/;/g,'\\;').replace(/,/g,'\\,')
 function vcfFold(line){
  let chunks=[],part='',bytes=0
@@ -101,10 +101,10 @@ export async function publicCard(req,res,host,params,read=callPrivate){
  }
  if(req.method==='OPTIONS')return origin===publicCardOrigin?res.status(204).end():fail(res,403,'forbidden')
  if(!['GET','HEAD'].includes(req.method))return fail(res,405,'method')
- if(Object.keys(params).some(k=>!['format','card'].includes(k))||params.format!==undefined&&!['json','vcf'].includes(params.format)||params.card!==undefined&&!['cotne','giorgi'].includes(params.card))return fail(res,400,'invalid')
+ if(Object.keys(params).some(k=>!['format','card'].includes(k))||params.format!==undefined&&!['json','vcf'].includes(params.format)||params.card!==undefined&&!['cotne','giorgi','alex'].includes(params.card))return fail(res,400,'invalid')
  try{
   const kind=params.card||'cotne',fields=publicCardFields[kind]
-  const reply=await read({host,action:'public-card',...(kind==='giorgi'?{card:kind}:{})})
+  const reply=await read({host,action:'public-card',...(kind!=='cotne'?{card:kind}:{})})
   if(!reply.ok)throw Error('unavailable')
   const value=await reply.json(),card=Object.fromEntries(fields.map(k=>[k,value?.[k]]))
   if(fields.some(k=>typeof card[k]!=='string'||!card[k]||card[k].length>500||/[\x00-\x1f\x7f]/.test(card[k]))||!/^\+[1-9]\d{7,14}$/.test(card.phone))throw Error('invalid')
