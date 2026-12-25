@@ -35,7 +35,7 @@ export function render(section,lang,city,releases,now=new Date(Date.now()+144000
   const share=m.image?new URL(m.image,canonical).href:'https://www.moarge.ge/logo.png'
   html=html.replace('</head>',()=>'<link rel="canonical" href="'+canonical+'"><meta property="og:url" content="'+canonical+'"><meta property="og:title" content="'+escape(m.title)+'"><meta property="og:description" content="'+escape(m.description)+'"><meta property="og:image" content="'+escape(share)+'"></head>')
  }
- return html.replace('src="fit/ui.js"','src="/fit/content-ui.js"').replace('src="fit/storefront.js"','src="/fit/content-storefront.js"').replace('</head>',()=>'<link rel="stylesheet" href="/fit/content.css"><script>window.__moargeSite='+protect(data)+'</script><script src="/fit/content.js"></script></head>')
+ return html.replace(/src="\/?fit\/(ui|storefront)\.js(?:\?[^"]*)?"/g,(_,name)=>'src="/fit/content-'+name+'.js?v=20261225-cms"').replace('</head>',()=>'<link rel="stylesheet" href="/fit/content.css"><script>window.__moargeSite='+protect(data)+'</script><script src="/fit/content.js?v=20261225-cms"></script></head>')
 }
 export default async function handler(req,res){
  const {section='home',lang,city}=req.query

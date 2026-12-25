@@ -133,6 +133,10 @@
   for(const b of [...cfg.promos].reverse())main.prepend(extra(b,l))
   contact(l)
   if(page==='home'){
+   // Native sections may be reordered by CMS releases; keep the approved
+   // non-CMS EVA process video directly before the gallery.
+   const process=$('#eva-process'),gallery=$('#work')
+   if(process&&gallery&&process.parentElement===main&&gallery.parentElement===main)gallery.before(process)
    for(const a of all('a[href^="/business"]'))a.href=internal('/business'+(a.hash||''),l)
    for(const a of all('header nav a'))if(a.hash){
     const other=$('#smallNav a[href="'+a.hash+'"]')

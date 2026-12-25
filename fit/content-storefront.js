@@ -6,7 +6,7 @@ const value = name => $('#order').elements.namedItem(name).value;
 const field = name => $('#order').elements.namedItem(name);
 function mount() {
   document.documentElement.lang = t('ka','en');
-  page.innerHTML = header()+'<main>'+fitHero()+benefits()+gallery()+compare()+faq()+'</main>'+footer()+carStudio()+'<dialog id="modal" aria-labelledby="modalTitle"></dialog>';
+  page.innerHTML = header()+'<main>'+fitHero()+benefits()+evaProcess()+gallery()+compare()+faq()+'</main>'+footer()+carStudio()+'<dialog id="modal" aria-labelledby="modalTitle"></dialog>';
   window.MoargeSkin.mount();
   initVehicleSearch();
   $('#design').addEventListener('close',()=>{
