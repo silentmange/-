@@ -73,6 +73,52 @@ async function respond(res,upstream,path){
  if(upstream.body)await pipeline(Readable.fromWeb(upstream.body),res)
  else res.end()
 }
+// This one public route exposes a fixed allowlist of card contact fields only.
+const publicCardOrigin='https://moarge-cotne.upliftingvole129.chatgpt.site'
+const publicCardFields={cotne:['name','phone','recipient','bog','tbc','website','facebook','instagram','tiktok','review'],giorgi:['name','role','phone','email','website','facebook','instagram','tiktok','review','corporate']}
+const vcfEscape=value=>String(value).replace(/\\/g,'\\\\').replace(/\r\n?|\n/g,'\\n').replace(/;/g,'\\;').replace(/,/g,'\\,')
+function vcfFold(line){
+ let chunks=[],part='',bytes=0
+ for(const ch of line){
+  const n=Buffer.byteLength(ch)
+  if(bytes+n>75){chunks.push(part);part=' ';bytes=1}
+  part+=ch;bytes+=n
+ }
+ chunks.push(part)
+ return chunks.join('\r\n')
+}
+// The projection is deliberately explicit: even if the private server added fields later,
+// no internal IDs, metadata, credentials or other data can escape through this route.
+export async function publicCard(req,res,host,params,read=callPrivate){
+ const origin=req.headers.origin
+ res.setHeader('Cache-Control','no-store')
+ res.setHeader('Vary','Origin')
+ res.setHeader('Cross-Origin-Resource-Policy','cross-origin')
+ if(origin!==undefined&&origin!==publicCardOrigin)return fail(res,403,'forbidden')
+ if(origin===publicCardOrigin){
+  res.setHeader('Access-Control-Allow-Origin',publicCardOrigin)
+  res.setHeader('Access-Control-Allow-Methods','GET, HEAD, OPTIONS')
+ }
+ if(req.method==='OPTIONS')return origin===publicCardOrigin?res.status(204).end():fail(res,403,'forbidden')
+ if(!['GET','HEAD'].includes(req.method))return fail(res,405,'method')
+ if(Object.keys(params).some(k=>!['format','card'].includes(k))||params.format!==undefined&&!['json','vcf'].includes(params.format)||params.card!==undefined&&!['cotne','giorgi'].includes(params.card))return fail(res,400,'invalid')
+ try{
+  const kind=params.card||'cotne',fields=publicCardFields[kind]
+  const reply=await read({host,action:'public-card',...(kind==='giorgi'?{card:kind}:{})})
+  if(!reply.ok)throw Error('unavailable')
+  const value=await reply.json(),card=Object.fromEntries(fields.map(k=>[k,value?.[k]]))
+  if(fields.some(k=>typeof card[k]!=='string'||!card[k]||card[k].length>500||/[\x00-\x1f\x7f]/.test(card[k]))||!/^\+[1-9]\d{7,14}$/.test(card.phone))throw Error('invalid')
+  if(params.format==='vcf'){
+   const names=card.name.trim().split(/ +/),family=names.length>1?names.pop():'',given=names.join(' ')
+   const body=['BEGIN:VCARD','VERSION:3.0','N:'+vcfEscape(family)+';'+vcfEscape(given)+';;;','FN:'+vcfEscape(card.name),'ORG:MOARGE',...(kind==='giorgi'?['TITLE:'+vcfEscape(card.role),'EMAIL;TYPE=INTERNET,WORK:'+vcfEscape(card.email)]:[]),'TEL;TYPE=CELL,VOICE:'+vcfEscape(card.phone),'URL:'+vcfEscape(card.website),'END:VCARD'].map(vcfFold).join('\r\n')+'\r\n'
+   res.setHeader('Content-Type','text/vcard; charset=utf-8')
+   res.setHeader('Content-Disposition','attachment; filename="moarge.vcf"')
+   return res.status(200).end(req.method==='HEAD'?undefined:body)
+  }
+  if(req.method==='HEAD'){res.setHeader('Content-Type','application/json; charset=utf-8');return res.status(200).end()}
+  return res.status(200).json(card)
+ }catch{return fail(res,503,'unavailable')}
+}
 export default async function handler(req,res){
  res.setHeader('Cache-Control','private, no-store')
  res.setHeader('Referrer-Policy','no-referrer')
@@ -83,6 +129,7 @@ export default async function handler(req,res){
  const {__work:route,...params}=req.query
  if(typeof route!=='string'||!/^([a-zA-Z0-9_-]+\/)*[a-zA-Z0-9_.-]+$/.test(route)||route.includes('..')||route.length>160)return fail(res,404,'missing')
  const get=req.method==='GET',path=route
+ if(path==='card-public')return publicCard(req,res,host,params)
  if(path==='inbound'){
   if(req.headers.origin||req.headers['sec-fetch-site'])return fail(res,403,'forbidden')
   try{return await webhook(req,res,ingestEvent)}catch{return fail(res,503,'retry')}
