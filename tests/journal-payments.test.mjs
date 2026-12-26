@@ -103,3 +103,48 @@ test('mobile payment dialog shows the projected balance and never opens on a pai
   input.value='210.01';input.oninput()
   assert.equal(save.disabled,true)
 })
+test('TBC installment stays distinct, requires a receipt account, and locks partial order routing',async()=>{
+  const pending={...row,payment:'tbc_split'}
+  const {request,writes}=service(pending)
+  const choice={...pay,payment:'tbc_split',account:'tbc51'}
+  for(const input of [{...choice,account:undefined},{...choice,account:'unknown'},pay])
+    assert.equal((await recordPayment(input,request)).status,400)
+  assert.equal(writes.length,0)
+  assert.equal((await recordPayment({...choice,amount:5000},request)).status,200)
+  assert.equal(writes[0].payment,'tbc_split')
+  assert.equal(writes[0].cardTerminal,'tbc51')
+  assert.equal(writes[0].received,5000)
+  assert.equal((await recordPayment({...choice,revision:4,account:'business',amount:16000},request)).status,409)
+  assert.equal((await recordPayment({...choice,revision:4,payment:'card',amount:16000},request)).status,409)
+  assert.equal((await recordPayment({...choice,revision:4,amount:16000},request)).status,200)
+  assert.equal(writes[1].paid,'paid')
+  assert.equal(writes[1].payment,'tbc_split')
+  assert.ok(!('received' in writes[1]))
+  const normal=service()
+  assert.equal((await recordPayment(choice,normal.request)).status,200)
+  assert.equal(normal.writes[0].payment,'tbc_split')
+})
+test('TBC option is visible and its payment dialog requires a bank; existing method is selected and locked',()=>{
+  const slot='function journalConfirmation(o){/* /studio/confirm */}\nfunction actionBar(o){}'
+  const js=journalPage(slot,'orders')
+  const elements=[]
+  const document={
+    createDocumentFragment:()=>null,
+    createElement:tag=>{
+      const el={tag,style:{},options:[],add(o){this.options.push(o)},focus(){},setAttribute(){},showModal(){},
+        append(...kids){for(const child of kids)child.parentElement=this}}
+      elements.push(el);return el},
+    body:{append(){}}
+  }
+  const ui=runInNewContext(js+';journalConfirmation',{document,Option:class {constructor(text,value){this.text=text;this.value=value}},canWriteBranch:()=>true,refresh:async()=>{}})
+  ui({...row,payment:'tbc_split'}).onclick()
+  const [method,bank]=elements.filter(e=>e.tag==='select')
+  const save=elements.find(e=>e.textContent==='გადახდის შენახვა')
+  assert.ok(method.options.some(o=>o.value==='tbc_split'&&o.text==='TBC განაწილება'))
+  assert.equal(method.value,'tbc_split')
+  assert.equal(method.disabled,true)
+  assert.equal(save.disabled,true)
+  assert.equal(bank.parentElement.style.display,'block')
+  bank.value='tbc51';bank.onchange()
+  assert.equal(save.disabled,false)
+})
