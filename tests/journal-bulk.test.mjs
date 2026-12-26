@@ -25,9 +25,9 @@ function service(rows,{write=2,lens=false,reply}={}) {
   return {writes,send:input=>batchPayments(input,request)}
 }
 test('writes only selected orders and settles the remaining balance',async()=>{
-  const a=order({payment:'gb'}), b=order({paid:'partial',received:3300,payment:'card',cardTerminal:'business'})
+  const a=order({payment:'gb'}), b=order({paid:'partial',received:3300,payment:'card',cardTerminal:'bog36'})
   const {writes,send}=service([order(),a,b])
-  const input=payload([a,b],'settle','business')
+  const input=payload([a,b],'settle','bog36')
   input.items[0].price=1
   const result=await (await send(input)).json()
   assert.deepEqual(result.results,[{id:a.id,state:'saved'},{id:b.id,state:'saved'}])
@@ -35,7 +35,7 @@ test('writes only selected orders and settles the remaining balance',async()=>{
   for(const x of writes) {
     assert.equal(x.paid,'paid')
     assert.equal(x.price,9900)
-    assert.equal(x.cardTerminal,'business')
+    assert.equal(x.cardTerminal,'bog36')
     assert.ok(!('received' in x))
   }
 })
@@ -107,17 +107,67 @@ test('mount only on the filtered journal, once',()=>{
 test('bulk settlement and bank reassignment preserve TBC installment instead of turning it into generic card or cash',async()=>{
   const unpaid=order({payment:'tbc_split',cardTerminal:undefined})
   const paid=order({paid:'paid',payment:'tbc_split',cardTerminal:'tbc51'})
-  const partial=order({paid:'partial',received:3000,payment:'tbc_split',cardTerminal:'business'})
+  const partial=order({paid:'partial',received:3000,payment:'tbc_split',cardTerminal:'bog36'})
   const {send,writes}=service([unpaid,paid,partial])
   assert.equal((await send(payload([unpaid],'settle','cash'))).status,409)
   assert.equal((await send(payload([paid],'move','cash'))).status,409)
   assert.equal((await send(payload([partial],'settle','tbc51'))).status,409)
   assert.equal(writes.length,0)
-  const settled=await (await send(payload([unpaid,partial],'settle','business'))).json()
+  const settled=await (await send(payload([unpaid,partial],'settle','bog36'))).json()
   assert.ok(settled.results.every(r=>r.state==='saved'))
-  assert.ok(writes.slice(0,2).every(o=>o.payment==='tbc_split'&&o.cardTerminal==='business'&&o.paid==='paid'))
-  await send(payload([paid],'move','business'))
-  assert.equal(writes[2].payment,'tbc_split');assert.equal(writes[2].cardTerminal,'business')
+  assert.ok(writes.slice(0,2).every(o=>o.payment==='tbc_split'&&o.cardTerminal==='bog36'&&o.paid==='paid'))
+  await send(payload([paid],'move','tbc46'))
+  assert.equal(writes[2].payment,'tbc_split');assert.equal(writes[2].cardTerminal,'tbc46')
   await send(payload([paid],'undo',null))
   assert.equal(writes[3].payment,'tbc_split');assert.equal(writes[3].cardTerminal,'tbc51');assert.equal(writes[3].paid,'unpaid')
+})
+
+
+test('bulk supports explicit business accounts, historical destination retention and fixed terminal',async()=>{
+  const business=order({payment:'business'}), terminal=order({payment:'terminal'}), legacy=order({paid:'partial',received:2000,payment:'business',cardTerminal:'business'})
+  const normal=order()
+  const {send,writes}=service([business,terminal,legacy,normal])
+  for(const [row,destination] of [[business,'bog30'],[business,'business'],[normal,'business'],[terminal,'bog36'],[terminal,'cash']])
+    assert.equal((await send(payload([row],'settle',destination))).status,409)
+  assert.equal(writes.length,0)
+  assert.equal((await send(payload([business],'settle','bog36'))).status,200)
+  assert.equal(writes[0].payment,'business');assert.equal(writes[0].cardTerminal,'bog36')
+  assert.equal((await send(payload([terminal],'settle','tbc46'))).status,200)
+  assert.equal(writes[1].payment,'terminal');assert.equal(writes[1].cardTerminal,'tbc46')
+  assert.equal((await send(payload([legacy],'settle','business'))).status,200)
+  assert.equal(writes[2].cardTerminal,'business')
+  const paidTerminal=order({paid:'paid',payment:'terminal',cardTerminal:'tbc46'})
+  const paid=service([paidTerminal])
+  assert.equal((await paid.send(payload([paidTerminal],'move','bog36'))).status,409)
+  assert.equal((await paid.send(payload([paidTerminal],'undo',null))).status,200)
+  assert.equal(paid.writes[0].paid,'unpaid');assert.equal(paid.writes[0].payment,'terminal');assert.equal(paid.writes[0].cardTerminal,'tbc46')
+})
+
+test('bulk mixed settlement allocates only outstanding amount and bank moves preserve cash',async()=>{
+  const partial=order({paid:'partial',payment:'mixed',received:3000,cashReceived:1000,cardReceived:2000,cardTerminal:'bog36'})
+  const unpaid=order({payment:'mixed'})
+  const paid=order({paid:'paid',payment:'mixed',cashReceived:2500,cardReceived:7400,cardTerminal:'tbc46'})
+  const {send,writes}=service([partial,unpaid,paid])
+  assert.equal((await send(payload([partial],'settle','tbc46'))).status,409)
+  assert.equal((await send(payload([unpaid],'settle','business'))).status,409)
+  assert.equal((await send(payload([partial],'settle','cash'))).status,200)
+  assert.equal(writes[0].cashReceived,7900);assert.equal(writes[0].cardReceived,2000);assert.equal(writes[0].cardTerminal,'bog36')
+  assert.equal((await send(payload([unpaid],'settle','tbc46'))).status,200)
+  assert.equal(writes[1].cashReceived,0);assert.equal(writes[1].cardReceived,9900);assert.equal(writes[1].cardTerminal,'tbc46')
+  assert.equal((await send(payload([paid],'move','bog36'))).status,409,'full receipt amount is not the movable bank portion')
+  const move=payload([paid],'move','bog36');move.items[0].amount=paid.cardReceived
+  assert.equal((await send(move)).status,200)
+  assert.equal(writes[2].cashReceived,2500);assert.equal(writes[2].cardReceived,7400)
+  assert.equal(writes[2].cardTerminal,'bog36');assert.equal(writes[2].paid,'paid');assert.equal(writes[2].payment,'mixed')
+  assert.equal((await send(payload([paid],'undo',null))).status,200)
+  assert.equal(writes[3].paid,'unpaid');assert.equal(writes[3].payment,'mixed')
+  assert.ok(!('cashReceived'in writes[3]));assert.ok(!('cardReceived'in writes[3]));assert.ok(!('received'in writes[3]))
+})
+
+test('bulk picker contains only new explicit account destinations',()=>{
+  const slot="const host=$('orders');host.replaceChildren();li.append(head);"
+  const html=bulkJournalPage(slot)
+  assert.match(html,/choices=\{cash:'ქეში',bog30:'BOG30',tbc51:'TBC51',bog36:/)
+  assert.match(html,/tbc46:'TBC46/)
+  assert.doesNotMatch(html,/choices=\{[^}]*business:/)
 })
