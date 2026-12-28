@@ -1,0 +1,19 @@
+/* Shared model links; scoped to avoid altering the existing storefront or holiday offer. */
+@font-face{font-family:MoargeModelGeo;src:url('/business/media/geo.woff2') format('woff2');font-display:swap}
+body:has(.model-detail){font-family:MoargeModelGeo,'Noto Sans Georgian',system-ui,sans-serif}
+.crumbs{display:flex;align-items:center;gap:9px;flex-wrap:wrap;font-size:13px;margin-bottom:24px;color:#dce7ff}
+.model-index{margin-top:24px;padding:18px 0;text-align:left}
+.model-index h3{font-size:clamp(16px,2.5vw,21px);margin-bottom:10px}
+.model-links{display:flex;gap:9px;flex-wrap:wrap}
+.model-links a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;border:1px solid #cdd7e9;background:#fff;color:#102044;padding:8px 14px;border-radius:10px;text-decoration:none;font-weight:700;font-size:14px;overflow-wrap:anywhere}
+.model-links a:hover,.model-links a:focus-visible{border-color:#4169c8;color:#294c9a}
+.model-lead{margin-bottom:20px;max-width:65ch;color:#405170}
+.model-gallery .tiles{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}
+.model-photo{overflow:hidden;border:1px solid #dce4f2;border-radius:16px;background:white}
+.model-photo img,body:has(.model-detail) .hero-image img{display:block;width:100%;height:auto;aspect-ratio:auto;object-fit:contain}
+.model-detail{max-width:850px}
+.model-detail p{margin:12px 0}
+.model-detail details{background:white;border:1px solid #dce4f2;border-radius:12px;padding:12px 16px;margin:10px 0}
+.model-detail summary{cursor:pointer;font-weight:800;min-height:32px}
+@media(max-width:740px){.model-gallery .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:490px){.model-gallery .tiles{grid-template-columns:1fr}.model-links a{flex:1 1 40%;text-align:center}.model-links{gap:8px}.crumbs{margin-bottom:14px}}

@@ -5,7 +5,10 @@
     }
   },
   "routes": [
-    { "src": "/(?:lib|tests)/.*", "status": 404 },
+    {
+      "src": "/(?:lib|tests)/.*",
+      "status": 404
+    },
     {
       "src": "/admin/(moarge-admin-180[.]png|moarge-workflow-(?:192|512)[.]png|app[.]webmanifest)",
       "dest": "/admin-app/$1",
@@ -83,11 +86,24 @@
     {
       "src": "/(tbilisi|gori)/(?:index[.]html)?",
       "status": 308,
-      "headers": { "Location": "/$1" }
+      "headers": {
+        "Location": "/$1"
+      }
     },
     {
       "src": "/(tbilisi|gori)",
       "dest": "/$1/index.html"
+    },
+    {
+      "src": "/models/(toyota-chr|bmw-f30|ford-fusion|honda-civic|toyota-prius-c|lexus-ct200)/(?:index[.]html)?",
+      "status": 308,
+      "headers": {
+        "Location": "/models/$1"
+      }
+    },
+    {
+      "src": "/models/(toyota-chr|bmw-f30|ford-fusion|honda-civic|toyota-prius-c|lexus-ct200)",
+      "dest": "/models/$1/index.html"
     },
     {
       "handle": "filesystem"

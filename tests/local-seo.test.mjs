@@ -35,7 +35,7 @@ test('both static and rendered homepage navigation link EVA and both active bran
  for(const p of ['/tbilisi','/gori'])assert.ok(read('eva/index.html').includes('href="'+p+'" data-no-edit'))
  const map=read('sitemap.xml')
  const urls=Array.from(map.matchAll(/<loc>([^<]+)<\/loc>/g),m=>m[1])
- assert.deepEqual(urls,[host+'/',host+'/eva',host+'/business',host+'/tbilisi',host+'/gori'])
+ assert.deepEqual(urls,[host+'/',host+'/eva',host+'/business',host+'/tbilisi',host+'/gori',...['toyota-chr','bmw-f30','ford-fusion','honda-civic','toyota-prius-c','lexus-ct200'].map(s=>host+'/models/'+s)])
  assert.equal(new Set(urls).size,urls.length)
  const routes=JSON.parse(read('vercel.json')).routes
  assert.ok(routes.some(r=>r.src==='/(tbilisi|gori)'&&r.dest==='/$1/index.html'))

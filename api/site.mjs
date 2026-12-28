@@ -31,7 +31,7 @@ export function render(section,lang,city,releases,now=new Date(Date.now()+144000
  const m=meta[lang]
  if(releases[section]||product||section!==page){
   html=html.replace(/<title>[^<]*<\/title>/,()=>'<title>'+escape(m.title)+'</title>').replace(/<meta name="description"[^>]*>/,()=>'<meta name="description" content="'+escape(m.description)+'">').replace(/<meta property="og:(?:image|title|description|url)"[^>]*>/g,'').replace(/<link rel="canonical"[^>]*>/g,'')
-  const canonical='https://www.moarge.ge/'+(section==='home'?'':section+'/')
+  const canonical='https://www.moarge.ge/'+(section==='home'?'':section)
   const share=m.image?new URL(m.image,canonical).href:'https://www.moarge.ge/logo.png'
   html=html.replace('</head>',()=>'<link rel="canonical" href="'+canonical+'"><meta property="og:url" content="'+canonical+'"><meta property="og:title" content="'+escape(m.title)+'"><meta property="og:description" content="'+escape(m.description)+'"><meta property="og:image" content="'+escape(share)+'"></head>')
  }
