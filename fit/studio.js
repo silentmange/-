@@ -158,6 +158,13 @@ const designLinks=['#design','#quote','#materials','#products'];
 function openStudio(){
   const dialog=$('#design');
   if(dialog.open)return;
+  const query=new URLSearchParams(location.search);
+  const catalogMake=query.get('catalog_make'),catalogModel=query.get('catalog_model');
+  if(location.hash==='#quote'&&query.getAll('catalog_make').length===1&&query.getAll('catalog_model').length===1&&Object.hasOwn(cars,catalogMake)&&cars[catalogMake].includes(catalogModel)&&!value('make')&&!value('model')){
+    field('make').value=catalogMake;field('model').value=catalogModel;
+    query.delete('catalog_make');query.delete('catalog_model');
+    history.replaceState(null,'',location.pathname+(query.size?'?'+query.toString():'')+location.hash);
+  }
   refreshStudio();
   showStep('vehicle',false);
   dialog.showModal();

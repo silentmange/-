@@ -63,7 +63,7 @@ function gallery() {
     ${headline(drive?'01 / GALLERY':atelier?'03 / '+t('გალერეა','Gallery'):t('გალერეა','Gallery'),t(drive?'ჩვენი ნამუშევრები':atelier?'სხვადასხვა სალონში':'ჩვენი ნამუშევრები',atelier?'Inside the cabin':'Our work'),controls)}
     <div class="gallery-grid" aria-live="polite"></div>
     <button class="text-link more" data-do="more" aria-expanded="false">${icon('tiles',17)}${all} &nbsp;(${installs.length})</button>
-    <nav class="model-index" data-no-edit aria-label="${t('მოდელების ნამუშევრები','Work by model')}"><h3>${t('ნამუშევრები მოდელების მიხედვით','Work by model')}</h3><div class="model-links"><a href="/models/toyota-chr" data-no-edit>Toyota C-HR</a><a href="/models/bmw-f30" data-no-edit>BMW F30</a><a href="/models/ford-fusion" data-no-edit>Ford Fusion</a><a href="/models/honda-civic" data-no-edit>Honda Civic</a><a href="/models/toyota-prius-c" data-no-edit>Toyota Prius C</a><a href="/models/lexus-ct200" data-no-edit>Lexus CT 200</a></div></nav>
+    <nav class="model-index" data-no-edit aria-label="${t('მოდელების ნამუშევრები','Work by model')}"><h3>${t('ნამუშევრები მოდელების მიხედვით','Work by model')}</h3><div class="model-links"><a href="/models/toyota-chr" data-no-edit>Toyota C-HR</a><a href="/models/bmw-f30" data-no-edit>BMW F30</a><a href="/models/ford-fusion" data-no-edit>Ford Fusion</a><a href="/models/honda-civic" data-no-edit>Honda Civic</a><a href="/models/toyota-prius-c" data-no-edit>Toyota Prius C</a><a href="/models/lexus-ct200" data-no-edit>Lexus CT 200</a></div><p class="catalog-directory-link"><a class="text-link" href="/models" data-no-edit>${t('ვერ ნახე შენი მოდელი? ყველა მარკა და მოდელი','Cannot find your model? Browse all makes and models')}</a></p></nav>
   </div></section>`;
 }
 function compare() {

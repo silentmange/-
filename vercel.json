@@ -95,15 +95,26 @@
       "dest": "/$1/index.html"
     },
     {
-      "src": "/models/(toyota-chr|bmw-f30|ford-fusion|honda-civic|toyota-prius-c|lexus-ct200)/(?:index[.]html)?",
+      "src": "/models/(toyota-chr|bmw-f30|ford-fusion|honda-civic|toyota-prius-c|lexus-ct200|toyota-prius|honda-fit|nissan-leaf|kia-niro|subaru-xv|byd-song-plus|geely-coolray|hongqi-hs5)/(?:index[.]html)?",
       "status": 308,
       "headers": {
         "Location": "/models/$1"
       }
     },
     {
-      "src": "/models/(toyota-chr|bmw-f30|ford-fusion|honda-civic|toyota-prius-c|lexus-ct200)",
+      "src": "/models/(toyota-chr|bmw-f30|ford-fusion|honda-civic|toyota-prius-c|lexus-ct200|toyota-prius|honda-fit|nissan-leaf|kia-niro|subaru-xv|byd-song-plus|geely-coolray|hongqi-hs5)",
       "dest": "/models/$1/index.html"
+    },
+    {
+      "src": "/models/(?:index[.]html)?",
+      "status": 308,
+      "headers": {
+        "Location": "/models"
+      }
+    },
+    {
+      "src": "/models",
+      "dest": "/models/index.html"
     },
     {
       "handle": "filesystem"

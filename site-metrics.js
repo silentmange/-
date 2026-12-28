@@ -13,7 +13,7 @@
       const href = link.getAttribute('href');
       if (!href.startsWith('/') || href.startsWith('//')) continue;
       const url = new URL(href, location.origin);
-      if (!['/', '/eva', '/business', '/tbilisi', '/gori'].includes(url.pathname) && !/^\/models\/(?:toyota-chr|bmw-f30|ford-fusion|honda-civic|toyota-prius-c|lexus-ct200)$/.test(url.pathname)) continue;
+      if (!['/', '/eva', '/business', '/tbilisi', '/gori'].includes(url.pathname) && !/^\/models(?:\/(?:toyota-chr|bmw-f30|ford-fusion|honda-civic|toyota-prius-c|lexus-ct200|toyota-prius|honda-fit|nissan-leaf|kia-niro|subaru-xv|byd-song-plus|geely-coolray|hongqi-hs5))?$/.test(url.pathname)) continue;
       url.searchParams.set('from', 'meta-paid');
       link.setAttribute('href', url.pathname + url.search + url.hash);
     }
