@@ -6,13 +6,13 @@
     ka: {
       heading: 'საახალწლოდ', deal: '15% ფასდაკლება', close: 'შეთავაზების დახურვა',
       body: 'აქცია მოქმედებს მხოლოდ თბილისში. მოგვწერე მანქანის მარკა, მოდელი და წელი.',
-      cta: 'მოგვწერე WhatsApp-ზე',
+      cta: 'მოგვწერე Messenger-ში',
       message: 'გამარჯობა, მაინტერესებს თბილისში მოქმედი საახალწლო 15%-იანი შეთავაზება ხალიჩებზე.\nმარკა, მოდელი და წელი: \nწყარო: moarge.ge · საახალწლო ბანერი'
     },
     en: {
       heading: 'New Year offer:', deal: '15% off', close: 'Dismiss New Year offer',
       body: 'This offer is valid in Tbilisi only. Send us your car’s make, model and year.',
-      cta: 'Message us on WhatsApp',
+      cta: 'Message us on Messenger',
       message: 'Hi, I’m interested in the New Year offer for 15% off car mats in Tbilisi.\nMake, model and year: \nSource: moarge.ge · New Year banner'
     }
   };
@@ -41,7 +41,7 @@
       close.setAttribute('aria-label', t.close);
       para.textContent = t.body;
       link.textContent = t.cta;
-      link.href = 'https://wa.me/995599979565?text=' + encodeURIComponent(t.message);
+      link.href = window.moargeRetailMessenger?.destination('promo') || 'https://m.me/moargeauto?ref=moarge_website_promo';
     }
     const previousFocus = document.activeElement;
     const rootObserver = new MutationObserver(localize);

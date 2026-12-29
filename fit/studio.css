@@ -289,3 +289,9 @@ html[data-keyboard=studio] #car-list [role=option]{min-height:39px}
 @container typing (max-height:395px){
   html[data-keyboard=studio] .studio-bar{display:none}
 }
+
+/* Temporary retail Messenger copy action; manual fallback also works on mobile. */
+#retail-quote-text:not([hidden]) { display:block; width:100%; min-height:7rem; box-sizing:border-box; resize:vertical; padding:.6rem; font:inherit; border:1px solid #cbd5e1; border-radius:.5rem; }
+#retail-quote-text[hidden], #retail-copy-status:empty { display:none; }
+#retail-copy-quote { min-height:44px; }
+#retail-copy-status { font-size:.9rem; margin:.35rem 0; }

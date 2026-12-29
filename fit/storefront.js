@@ -14,6 +14,7 @@ function mount() {
   for(const link of $$('a[href="#design"]'))link.setAttribute('aria-haspopup','dialog');
   refreshGallery();
   window.moargeMetrics?.refreshLinks();
+  window.moargeRetailMessenger?.refresh();
   document.title=t('ავტოხალიჩები მანქანის მოდელის მიხედვით | მოარგე','Custom car mats for your vehicle | MOARGE');
   preview();
 }
@@ -91,7 +92,8 @@ function reviewMessage() {
   }
   const lines=[t('გამარჯობა, მაინტერესებს ავტოხალიჩების ფასი.','Hello, please quote me for these car mats.'),...rows.map(([label,answer])=>label+' — '+answer)];
   if(material==='EVA'&&reference!==null)lines.push('https://www.moarge.ge/works/'+installs[reference][1]+'.jpg');
-  $('#whatsapp').href=wa+'?text='+encodeURIComponent(lines.join('\n'));
+  if(window.moargeRetailMessenger?.affected(wa))window.moargeRetailMessenger.prepareQuote($('#whatsapp'),lines.join('\n'),english);
+  else $('#whatsapp').href=wa+'?text='+encodeURIComponent(lines.join('\n'));
 }
 function setMenu(open) {
   if(standalone) return;

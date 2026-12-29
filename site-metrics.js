@@ -27,14 +27,19 @@
   function whatsappClick(entry) {
     if (['quote', 'contact'].includes(entry)) send('whatsapp_click', entry);
   }
+  function messengerClick(entry) {
+    if (['quote','contact','promo'].includes(entry)) send('messenger_click', entry);
+  }
   window.moargeMetrics = {
     refreshLinks,
     whatsappClick,
+    messengerClick,
     sourceNote: en => en ? (paid ? '\nSource: moarge.ge (Meta ad)' : '\nSource: moarge.ge') : (paid ? '\nწყარო: moarge.ge (Meta რეკლამა)' : '\nწყარო: moarge.ge')
   };
   refreshLinks();
   document.addEventListener('click', event => {
     const link = event.target.closest('a[href]');
-    if (link && link.hostname === 'wa.me') whatsappClick('contact');
+    if (link && link.hostname === 'wa.me') whatsappClick(link.id === 'whatsapp' ? 'quote' : 'contact');
+    if (link && link.hostname === 'm.me' && link.pathname === '/moargeauto') messengerClick(link.id === 'whatsapp' ? 'quote' : link.closest('.new-year-card') ? 'promo' : 'contact');
   });
 })();

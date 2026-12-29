@@ -15,6 +15,7 @@ function mount() {
   for(const link of $$('a[href="#design"]'))link.setAttribute('aria-haspopup','dialog');
   refreshGallery();
   window.moargeMetrics?.refreshLinks();
+  window.moargeRetailMessenger?.refresh();
   document.title=window.__moargeSite.meta[english?"en":"ka"].title;
   preview();
 }
@@ -94,7 +95,8 @@ function reviewMessage() {
   }
   const lines=[t('გამარჯობა, მაინტერესებს ავტოხალიჩების ფასი.','Hello, please quote me for these car mats.'),...rows.map(([label,answer])=>label+' — '+answer)];
   if(material==='EVA'&&reference!==null)lines.push(new URL(window.__moargeSite.gallery[reference].image,location.origin).href);
-  if(!wa){$('#whatsapp').hidden=true;return}$('#whatsapp').href=wa+'?text='+encodeURIComponent(lines.join('\n'));
+  if(!wa){$('#whatsapp').hidden=true;return}if(window.moargeRetailMessenger?.affected(wa))window.moargeRetailMessenger.prepareQuote($('#whatsapp'),lines.join('\n'),english);
+  else $('#whatsapp').href=wa+'?text='+encodeURIComponent(lines.join('\n'));
 }
 function setMenu(open) {
   if(standalone) return;

@@ -110,13 +110,16 @@ function carStudio() {
         </div>
         <div data-step="request" hidden>
           <dl id="selection"></dl>
-          <p>${t('ფასის მისაღებად გაგზავნე შერჩეული მონაცემები WhatsApp-ში.','Send your selection in WhatsApp to request a quote.')}</p>
+          ${window.moargeRetailMessenger?.affected(wa) ? `<p>${t('დააკოპირე შერჩეული მონაცემები, გახსენი Messenger და ჩასვი შეტყობინებაში.','Copy your selection, open Messenger and paste it in a message.')}</p>
+          <button type="button" class="text-link" id="retail-copy-quote">${t('მონაცემების კოპირება','Copy quote details')}</button>
+          <p id="retail-copy-status" role="status" aria-live="polite"></p>
+          <textarea id="retail-quote-text" rows="5" readonly hidden aria-label="${t('მოთხოვნის ტექსტი','Quote text')}"></textarea>` : `<p>${t('ფასის მისაღებად გაგზავნე შერჩეული მონაცემები WhatsApp-ში.','Send your selection in WhatsApp to request a quote.')}</p>`}
         </div>
       </div>
       <div class="studio-actions">
         <button type="button" class="text-link" data-do="back">${icon('prev',18)}${t('უკან','Back')}</button>
         <button type="submit" class="cta" id="continue">${t('გაგრძელება','Continue')}${icon('arrow')}</button>
-        <a class="cta" id="whatsapp" target="_blank" rel="noopener noreferrer" hidden>${icon('chat')}${t('ფასის მოთხოვნა','Request a quote')}</a>
+        <a class="cta" id="whatsapp" target="_blank" rel="noopener noreferrer" hidden>${icon('chat')}${window.moargeRetailMessenger?.affected(wa)?t('გახსენი Messenger','Open Messenger'):t('ფასის მოთხოვნა','Request a quote')}</a>
       </div>
       <div id="car-list" role="listbox" aria-label="${t('ვარიანტები','Suggestions')}" hidden></div>
     </form>
