@@ -9,8 +9,8 @@ const templates={
 const fallback=JSON.parse(readFileSync('lib/presentation.json','utf8'))
 const escape=s=>String(s||'').replace(/[<>&"']/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;',"'":'&#39;'}[c]))
 const protect=obj=>JSON.stringify(obj).replace(/</g,'\\u003c').replace(/>/g,'\\u003e').replace(/&/g,'\\u0026')
-const clubLink='<a class="moarge-club-float" href="/club" aria-label="MOARGE CLUB"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M7 15h5"/></svg>MOARGE CLUB</a>'
-export const withClub=html=>html.replace('</head>','<link rel="stylesheet" href="/club/floating.css"></head>').replace('</body>',clubLink+'</body>')
+const clubLink='<a class="moarge-club-float" href="/club" aria-label="MOARGE CLUB · გახსენი საჩუქარი"><span class="moarge-club-mini-gift" aria-hidden="true"><i></i><b></b></span><span>გახსენი საჩუქარი<small>MOARGE CLUB · დემო</small></span></a>'
+export const withClub=html=>html.replace('</head>','<link rel="stylesheet" href="/club/floating.css"><link rel="stylesheet" href="/club/reveal.css"><script defer src="/club/reveal.js"></script></head>').replace('</body>',clubLink+'</body>')
 const publicBody=data=>({...data,blocks:data.blocks.map(b=>b.hidden?{type:b.type,native:b.native,hidden:true,city:b.city,ka:{},en:{}}:b)})
 export function render(section,lang,city,releases,now=new Date(Date.now()+14400000).toISOString().slice(0,16)){
  const product=['classic','rubber'].includes(section)
@@ -51,3 +51,4 @@ export default async function handler(req,res){
  try{return res.status(200).send(withBusinessContact(withClub(render(section,lang==='en'?'en':'ka',city==='gori'?'gori':'tbilisi',data))))}
  catch{return res.status(200).send(withBusinessContact(withClub(templates[section]||templates.home)))}
 }
+
