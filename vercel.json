@@ -117,6 +117,17 @@
       "dest": "/models/index.html"
     },
     {
+      "src": "/club/(?:index[.]html)?",
+      "status": 308,
+      "headers": {
+        "Location": "/club"
+      }
+    },
+    {
+      "src": "/club",
+      "dest": "/club/index.html"
+    },
+    {
       "handle": "filesystem"
     }
   ]

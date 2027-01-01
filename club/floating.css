@@ -1,0 +1,6 @@
+/* One small persistent link, no data collection or simulated reward. */
+.moarge-club-float{position:fixed;z-index:35;right:max(16px,env(safe-area-inset-right));bottom:max(16px,calc(env(safe-area-inset-bottom) + 12px));display:flex;align-items:center;gap:9px;padding:11px 15px;min-height:48px;color:#0D1726!important;background:#FFDA17;border-radius:999px;font:800 14px/1.2 Manrope,Geo,system-ui,sans-serif;box-shadow:0 6px 22px #0d172640;text-decoration:none!important;border:1px solid #d6b600;white-space:nowrap}
+.moarge-club-float:hover{background:#ffe46c}.moarge-club-float:focus-visible{outline:3px solid #0D1726;outline-offset:3px}
+.moarge-club-float svg{width:22px;height:22px;flex:none}
+body:has(dialog[open]) .moarge-club-float,html[data-keyboard] .moarge-club-float,body:has(.holiday-offer) .moarge-club-float,body:has(.new-year-card) .moarge-club-float{display:none}
+@media(max-width:760px){.moarge-club-float{right:max(12px,env(safe-area-inset-right));bottom:max(12px,calc(env(safe-area-inset-bottom) + 8px));padding:11px 13px}}
