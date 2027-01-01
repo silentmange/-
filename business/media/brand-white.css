@@ -1,0 +1,58 @@
+/* MOARGE WHITE — official identity. Existing content, actions, layouts and routes remain intact. */
+:root{--moarge-navy:#0D1726;--moarge-yellow:#FFDA17;--moarge-white:#FFFFFF;--moarge-ink:#0D192B;--moarge-muted:#465569;--moarge-panel:#F5F7F9;--moarge-line:#DEE4EA;--moarge-focus:#645500;--ink:var(--moarge-ink);--muted:var(--moarge-muted);--blue:var(--moarge-navy);--navy:var(--moarge-navy);--yellow:var(--moarge-yellow);--paper:var(--moarge-panel);--rule:var(--moarge-line);--line:var(--moarge-line);--pale:var(--moarge-panel)}
+::selection{background:var(--moarge-yellow);color:var(--moarge-navy)}
+:focus-visible,body .switch input:focus-visible+span{outline-color:var(--moarge-focus)}
+body.fit{--bg:#fff;--ink:var(--moarge-ink);--muted:var(--moarge-muted);--accent:var(--moarge-navy);--hover:#242e3c;--line:var(--moarge-line);--panel:var(--moarge-panel);--tint:#fff8d6;--foot:var(--moarge-navy);--focus:var(--moarge-focus)}
+header:has(.header-row),header:has(.bar),header.top,footer{background:var(--moarge-navy);color:var(--moarge-white);border-color:#ffffff24}
+header .brand .brand-lockup,footer .brand .brand-lockup{width:160px;height:auto;object-fit:contain;aspect-ratio:auto;flex:none}
+header .brand,footer .brand{color:white;flex-shrink:0;gap:0}
+body.fit .header-row nav a,body.fit .header-row .language,body.fit .header-row .hamburger,header:has(.bar) nav a,header:has(.bar) .tools button{color:white}
+body.fit .header-row nav a.b2b-link,body.fit .header-row nav a:hover,body.fit .header-row .language:hover,header:has(.bar) nav a:hover,header:has(.bar) .tools button:hover,footer a:hover{color:var(--moarge-yellow)}
+body.fit #smallNav,header:has(.bar) #mobileNav{background:var(--moarge-navy);color:white;border-color:#ffffff24}
+body.fit #smallNav a{color:white}
+body.fit .header-row .phone,header:has(.bar) .tel{background:var(--moarge-yellow);color:var(--moarge-navy);border:0}
+body.fit .header-row .phone:hover,header:has(.bar) .tel:hover{background:#FFE86A;color:var(--moarge-navy)}
+body.fit .fit-hero{background:white}
+body.fit .hero-text h1 em{color:var(--moarge-ink);box-shadow:inset 0 -.14em var(--moarge-yellow)}
+body.fit .hero-text .kicker{color:var(--moarge-muted)}
+body.fit .hero-text .cta{box-shadow:0 7px 20px #0d172615}
+body.fit .point{background:var(--moarge-yellow);color:var(--moarge-navy);box-shadow:0 0 0 6px #ffda1740,0 4px 14px #0002}
+body.fit .point:hover,body.fit .point[aria-expanded=true]{background:var(--moarge-navy);color:white}
+body.fit .cta:not(.secondary),body .primary:not(.danger),body .button{background:var(--moarge-yellow);color:var(--moarge-navy);border-color:var(--moarge-yellow)}
+body.fit .cta:not(.secondary):hover,body .primary:not(.danger):hover,body .button:hover{background:#FFE86A;color:var(--moarge-navy);border-color:#F4C900}
+body.fit .benefits svg{color:var(--moarge-navy)}
+body.fit .benefits>div>div{border-color:var(--moarge-line)}
+body.fit .section .kicker{color:var(--moarge-muted)}
+body.fit .section .kicker:before{content:"";display:inline-block;width:22px;height:4px;background:var(--moarge-yellow);border-radius:1px;flex:none}
+body.fit footer .brand img{filter:none}
+body.fit footer a:not(.brand):hover{color:var(--moarge-yellow)!important}
+body:not(.fit) .hero{background:white;color:var(--moarge-ink)}
+body:not(.fit) .hero .intro,body:not(.fit) .hero .intro p,body:not(.fit) .hero .contact-sub,body:not(.fit) .hero .crumbs{color:var(--moarge-muted)}
+body:not(.fit) .hero .eyebrow,body:not(.fit) .hero .tag,body:not(.fit) .hero em{color:var(--moarge-navy)}
+body:not(.fit) .hero .eyebrow:before{content:"";display:inline-block;width:20px;height:4px;background:var(--moarge-yellow);vertical-align:middle;margin-right:8px}
+body:not(.fit) .hero .outline{border-color:var(--moarge-line);color:var(--moarge-navy)}
+body:not(.fit) .hero-image{background:white;border-color:var(--moarge-line);color:var(--moarge-ink)}
+.local-contact-card .map-link{background:var(--moarge-panel);color:var(--moarge-navy);border-color:var(--moarge-line)}
+.local-copy a,.local-links a,.local-faq a,.local-steps li:before,.number,.model-links a:hover,.model-links a:focus-visible{color:var(--moarge-navy)}
+.model-links a:hover,.model-links a:focus-visible{border-color:var(--moarge-focus)}
+@media(max-width:740px){header .brand .brand-lockup,footer .brand .brand-lockup{width:132px}}
+@media(max-width:360px){header .brand .brand-lockup,footer .brand .brand-lockup{width:120px}}
+@media print{header:has(.bar),footer{background:white;color:var(--moarge-ink)}header .brand .brand-lockup[lang=ka],footer .brand .brand-lockup[lang=ka]{content:url('brand-ka-light.png')}header .brand .brand-lockup[lang=en],footer .brand .brand-lockup[lang=en]{content:url('brand-en-light.png')}}
+body.fit footer{--muted:#D5DEE8;--line:#ffffff38}
+header:has(.bar) #menu{background:var(--moarge-navy);color:white}
+header:has(.bar) #menu a{border-color:#ffffff35}
+body.fit .eva-process-card{background:var(--moarge-panel);border-color:var(--moarge-line)}
+@media(min-width:901px) and (max-width:1150px){header .brand .brand-lockup{width:132px}}
+/* Local supplied typefaces on legacy EVA/model/city pages; existing font files already served. */
+@font-face{font-family:MoargeGeo;src:url('geo.woff2') format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:MoargeManrope;src:url('manrope.woff2') format('woff2');font-weight:200 800;font-display:swap}
+body:has(header.top){font-family:MoargeManrope,MoargeGeo,'Noto Sans Georgian',system-ui,sans-serif}
+body.fit #design{--active:var(--moarge-navy)}
+body.fit #design .stage{background:radial-gradient(ellipse at 45% 35%,#fff,var(--moarge-panel))}
+body.fit #find{border-color:var(--moarge-line)}
+body.fit #find:hover .cta{background:#FFE86A;color:var(--moarge-navy)}
+body.fit #design .entry input:focus{box-shadow:0 0 0 3px #FFDA1740}
+html[data-keyboard=studio] body.fit .keyboard-done{background:var(--moarge-yellow);color:var(--moarge-navy)}
+body:not(.fit) .choices input:checked+span,body:not(.fit) .preferences label:has(input:checked){background:#FFF8D6;border-color:#E6C300;box-shadow:inset 0 0 0 .5px #E6C300;color:var(--moarge-navy)}
+body .studio-extra{background:var(--moarge-panel)}body .studio-extra.is-offer{background:var(--moarge-navy);color:white}body .studio-extra.is-offer a{background:var(--moarge-yellow);color:var(--moarge-navy)}
+body .holiday-offer{background:linear-gradient(150deg,#243141,var(--moarge-navy) 75%)}body .holiday-offer h2,body .holiday-offer__kicker{color:var(--moarge-yellow)}body .holiday-offer__cta{background:var(--moarge-yellow);color:var(--moarge-navy)}

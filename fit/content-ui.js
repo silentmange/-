@@ -60,7 +60,7 @@ const phone = `<a class="phone" href="tel:+995599979565">${icon('phone',17)}<spa
 const direction = 'https://maps.app.goo.gl/L1RBS76tz64ihZfaA';
 const wa=window.__moargeSite.contacts.find(x=>!x.hidden&&x.city===window.__moargeSite.city&&x.whatsapp)?.whatsapp||window.__moargeSite.contacts.find(x=>!x.hidden&&x.city==='tbilisi')?.whatsapp||'';
 function brand() {
-  return `<a class="brand" href="#top" aria-label="${t('მოარგე · მთავარი','MOARGE · Home')}"><img src="business/media/logo.webp" alt="">${t('მოარგე','Moarge')}</a>`;
+  return `<a class="brand" href="#top" aria-label="${t('მოარგე · მთავარი','MOARGE · Home')}"><img class="brand-lockup" src="/business/media/brand-${english?'en':'ka'}-dark.png" alt="${t('მოარგე','MOARGE')}"></a>`;
 }
 function header() {
   const links = {
