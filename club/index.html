@@ -9,6 +9,8 @@
   <link rel="canonical" href="https://www.moarge.ge/club">
   <link rel="icon" href="/business/media/brand-favicon.png">
   <link rel="stylesheet" href="/club/style.css">
+  <link rel="stylesheet" href="/club/reveal.css">
+  <script src="/club/reveal.js" defer></script>
 </head>
 <body>
 <header class="nav"><div class="nav-inner"><a href="/" aria-label="მოარგეს მთავარი გვერდი"><img src="/business/media/brand-ka-dark.svg" alt="მოარგე"></a><a class="back" href="/">მთავარი გვერდი ↗</a></div></header>
@@ -18,7 +20,7 @@
       <p class="eyebrow">MOARGE CLUB <span class="pill">მალე</span></p>
       <h1>ერთგულებას<br><span>მეტი შეუძლია.</span></h1>
       <p class="lead">გაიცანი მოარგეს ახალი კლუბი. ვამზადებთ სივრცეს, სადაც შენს ავტომობილზე ზრუნვა და მეგობრების მოწვევა დამატებით შესაძლებლობებს შექმნის.</p>
-      <a class="cta" href="#how">გაიგე როგორ იმუშავებს ↓</a>
+      <a class="cta" href="#gift">გახსენი საჩუქრის დემო ↓</a>
       <p class="notice">ეს არის კლუბის წინასწარი გაცნობა. წევრობა, ქულები და ჯილდოები ჯერ არ არის გააქტიურებული.</p>
     </div>
     <div class="member-card" aria-label="კლუბის სამომავლო წევრობის ბარათის კონცეფცია">
@@ -27,6 +29,17 @@
       <div class="card-bottom"><span>MEMBER<br><b>წევრის ბარათი</b></span><span class="status">კონცეფცია</span></div>
     </div>
   </div></section>
+  <section class="section gift-section" id="gift">
+    <div class="gift-copy"><p class="eyebrow small">MOARGE CLUB · ინტერაქტიული დემო</p><h2>გახსენი შენი პირველი საჩუქარი.</h2><p>ნახე, როგორ გამოჩნდება წევრობის საჩუქარი. ეს წინასწარი ჩვენებაა; ჯერ არ გაიცემა მოქმედი პრომოკოდი.</p>
+      <p class="gift-terms">დაგეგმილი შეთავაზება: 20 ₾ EVA Standard ან Full კომპლექტზე, 30 დღის განმავლობაში, ერთხელ დადასტურებულ წევრზე. სხვა აქციასთან არ ჯამდება. პირობები ამოქმედდება მხოლოდ კლუბის გაშვების შემდეგ.</p>
+    </div>
+    <div class="gift-panel">
+      <button type="button" class="gift-button" id="club-gift-toggle" aria-expanded="false" aria-controls="club-gift-result">
+      <span class="gift-icon" aria-hidden="true"><span class="gift-lid"></span><span class="gift-box"></span><span class="gift-ribbon"></span></span><span id="club-gift-label">გახსენი საჩუქარი</span></button>
+      <div class="gift-result" id="club-gift-result" hidden><span class="gift-demo-label">დემო · ჯერ არ მოქმედებს</span><strong>20 ₾</strong><p>EVA Standard / Full</p><span>რეალური კოდი გაიცემა მხოლოდ დადასტურებული წევრობის ჩართვის შემდეგ.</span><button type="button" id="club-share" class="share-button">კლუბის ბმულის გაზიარება</button><p class="share-status" role="status" id="club-share-status"></p><div id="club-demo-code" class="demo-code" hidden><span>საჩვენებელი კოდი · არ მოქმედებს</span><b>DEMO-20</b><small>ეს კოდი მხოლოდ დემოს ნაწილია და მაღაზიაში ვერ გამოიყენება.</small></div><button type="button" id="club-reset" class="reset-button">დემოს თავიდან ნახვა</button></div>
+      <noscript><p>დემო ანიმაცია საჭიროებს JavaScript-ს. კლუბი ჯერ არ არის გააქტიურებული.</p></noscript>
+    </div>
+  </section>
   <section class="section" id="how">
     <p class="eyebrow small">როგორ იგეგმება</p>
     <h2>შენი კლუბი. სამი მარტივი ნაბიჯი.</h2>
@@ -46,3 +59,4 @@
 <footer><span>© MOARGE</span><a href="/">moarge.ge</a></footer>
 </body>
 </html>
+
