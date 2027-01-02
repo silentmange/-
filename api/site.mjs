@@ -9,8 +9,6 @@ const templates={
 const fallback=JSON.parse(readFileSync('lib/presentation.json','utf8'))
 const escape=s=>String(s||'').replace(/[<>&"']/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;',"'":'&#39;'}[c]))
 const protect=obj=>JSON.stringify(obj).replace(/</g,'\\u003c').replace(/>/g,'\\u003e').replace(/&/g,'\\u0026')
-const clubLink="<a class=\"moarge-club-float\" href=\"/club\" aria-label=\"MOARGE CLUB · ძველი ფანჯარა აღარ გამოიყენება\">MOARGE CLUB<small>ძველი ფანჯარა აღარ გამოიყენება</small></a>"
-export const withClub=html=>html.replace('</head>','<link rel="stylesheet" href="/club/floating.css"></head>').replace('</body>',clubLink+'</body>')
 const publicBody=data=>({...data,blocks:data.blocks.map(b=>b.hidden?{type:b.type,native:b.native,hidden:true,city:b.city,ka:{},en:{}}:b)})
 export function render(section,lang,city,releases,now=new Date(Date.now()+14400000).toISOString().slice(0,16)){
  const product=['classic','rubber'].includes(section)
@@ -48,7 +46,7 @@ export default async function handler(req,res){
  res.setHeader('Content-Type','text/html; charset=utf-8')
  res.setHeader('Cache-Control',state==='fallback'?'no-store':'public,s-maxage=15,max-age=0,must-revalidate')
  res.setHeader('X-Moarge-Content',state)
- try{return res.status(200).send(withBusinessContact(withClub(render(section,lang==='en'?'en':'ka',city==='gori'?'gori':'tbilisi',data))))}
- catch{return res.status(200).send(withBusinessContact(withClub(templates[section]||templates.home)))}
+ try{return res.status(200).send(withBusinessContact(render(section,lang==='en'?'en':'ka',city==='gori'?'gori':'tbilisi',data)))}
+ catch{return res.status(200).send(withBusinessContact(templates[section]||templates.home))}
 }
 
